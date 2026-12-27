@@ -1,6 +1,6 @@
 import pytest
-from barabar.composition import Unparsed, pack_units, parse
-from barabar.match import find, load
+from stwin.composition import Unparsed, pack_units, parse
+from stwin.match import find, load
 
 PRODUCTS, SKIPPED = load()
 go = lambda text, **k: find(parse(text), PRODUCTS, **k)

@@ -1,5 +1,5 @@
 import json
-from barabar.reader import judge
+from stwin.reader import judge
 
 def raw(title, text, ing, form="tablet", **k):
     return {"title": title, "text": text, "fields": "```json\n" + json.dumps({"ingredients": ing, "form": form, **k}) + "\n```"}

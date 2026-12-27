@@ -1,4 +1,4 @@
-# Barabar (बराबर, "equal")
+# S Twin
 
 **Photograph your medicine strip and see whether the same medicine costs less, with proof from the official price list.**
 

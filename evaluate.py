@@ -1,4 +1,4 @@
-"""Barabar evaluation. One command prints every result.
+"""S Twin evaluation. One command prints every result.
 
   python evaluate.py                     score the saved Patram readings (no GPU, seconds)
   python evaluate.py --live bf16         read every photo again with Patram, then score (GPU)
@@ -7,9 +7,9 @@
 import argparse, csv, hashlib, io, json, urllib.request, zipfile
 from pathlib import Path
 
-from barabar.composition import Unparsed, parse
-from barabar.match import Result, find, load
-from barabar.reader import MODEL, Patram, fields_to_composition, first_json, judge, save_json
+from stwin.composition import Unparsed, parse
+from stwin.match import Result, find, load
+from stwin.reader import MODEL, Patram, fields_to_composition, first_json, judge, save_json
 
 HERE = Path(__file__).parent
 IMAGES = HERE / "eval" / "images"
@@ -25,7 +25,7 @@ def fetch(rows):
     """Photos are downloaded, not redistributed; each one is checked against its hash."""
     if not all((IMAGES / r["file"]).exists() for r in rows):
         print("Downloading the public strip photos (50 MB)...", flush=True)
-        blob = urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "barabar-eval"}), timeout=120).read()
+        blob = urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "stwin-eval"}), timeout=120).read()
         with zipfile.ZipFile(io.BytesIO(blob)) as z:
             for r in rows:
                 (IMAGES / r["file"]).parent.mkdir(parents=True, exist_ok=True)
@@ -56,7 +56,7 @@ def one_prompt(raw):
         return None
 
 
-def barabar(raw):
+def stwin(raw):
     r = judge(raw)
     return r.composition if r.accepted else None
 
@@ -99,7 +99,7 @@ def score(name, rows, readings, method, products):
 
 
 def _as_product(c):
-    from barabar.match import Product
+    from stwin.match import Product
     return Product("x", "x", "1's", 1.0, c)
 
 
@@ -133,7 +133,7 @@ def main():
     products, _ = load()
     print(f"Model {MODEL}, {precision}. {o.split} split: {len(rows)} photos. Price list: {len(products)} matchable products.")
     out = {"one_prompt": score("Patram, one prompt, everything trusted (baseline)", rows, readings, one_prompt, products),
-           "barabar": score("Barabar: three readings, checked by code", rows, readings, barabar, products)}
+           "stwin": score("S Twin: three readings, checked by code", rows, readings, stwin, products)}
     secs = sorted(sum(readings[r["id"]]["seconds"].values()) for r in rows)
     out["median_seconds_per_photo"] = secs[len(secs) // 2]
     print(f"\nMedian time per photo {out['median_seconds_per_photo']:.1f} s, {60 / out['median_seconds_per_photo']:.1f} photos a minute")
