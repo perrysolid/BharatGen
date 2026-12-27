@@ -48,3 +48,72 @@ s56,test,medicine-images/warfarin/images5.jpeg,2e3c9c6a036a7b884c57cdb3c7e0944df
 s57,test,medicine-images/venlafaxine/whatsapp-image-2024-12-06-at-9-52-20-am-500x500.webp,796dd674c2f9d5252b81bc94cc7d1e024a2f57eeb49b467502bbc4c9ef1bb524,Venlafaxine 150 mg (Extended release) Tablets,
 s58,test,medicine-images/terbinafine hydrochloride/250-mg-Terbinafine-Hydrochloride-Tablets.jpg,7111ca29e0e3f09b92c85726643570307300c9abf061e478b27dfbae491a818f,Terbinafine Hydrochloride 250 mg Tablets,
 s59,test,medicine-images/spironolactone/25mg-spironolactone-tablet-500x500.webp,b102d86993e979b52bb2dfe46374334989fe1cb129fc8d7ab9ae4d3d8ab5aa57,Spironolactone 25 mg Tablets,
+f000,fresh,medicine-images/fluoxetine/Flunil-Generic-Fluoxetine-Capsules-20mg.jpg,232e71401e5067a4df9eb264c8f07af2361cc5693f2cffc61f06d7f1155e9b2a,Fluoxetine 20 mg Capsules,
+f005,fresh,medicine-images/spironolactone/images2.jpeg,2eccd7c11c58364f7e7e0303f3ca19b940f00382cdeb9cbdbc3a02ce11fb7cd2,Spironolactone 25 mg Tablets,
+f007,fresh,medicine-images/zolpidem/images5.jpeg,d5170adc7e2e3a032da7c72b72e9c43d1d0b2615964db637950133403df31b83,Zolpidem Tartrate 10 mg Tablets,
+f008,fresh,medicine-images/celestone/images5.jpeg,a6dc171fb708ca3abdd1e03718e4b66e25a43d98f5fb3b2067b4a8d5f6fa8bb3,Betamethasone Sodium Phosphate 0.5 mg Tablets,
+f010,fresh,medicine-images/loperamide hydrochloride/loperamide-hcl-2-mg-tablets-ip-273.jpg,cc242d185b55da6834f7600d1cb6f746c0ad0e2a001b18a3fb2c178f82c51447,Loperamide Hydrochloride 2 mg Tablets,
+f011,fresh,medicine-images/meloxicam/meloxicam-100mg-tablet-500x500.webp,017c75b2721386126b008fdbb1658afdb506065115361c5801efbc30e6daad1e,,"animal medicine, a bolus and not a tablet"
+f012,fresh,medicine-images/metformin/images4.jpeg,a5f2c10868e2ba2d044f13237c6e54d4eaafba9386910cb653d4e05b7029f3dd,Metformin Hydrochloride 500 mg Tablets,
+f014,fresh,medicine-images/ofloxacin/ofloxacin-tablets-500x500.webp,34134ad3392829d79a1c058be1e9eb912a7835534b5357099389816e6e23439b,Ofloxacin 200 mg Tablets,
+f015,fresh,medicine-images/loratadine/loratadine-pharmaceutical-tablets-10-mg-pack-of-10x10-strips--689.jpg,826c0fd08d2c74501bbec06171e34cf461cad62b9c99c913058209792e7a1b0f,Loratadine 10 mg Tablets,
+f016,fresh,medicine-images/fluticasone/-original-imahgrb7y8h5s6ur.webp,b03f249ffc776f919d1b2cc9fc3183e3747e74e296ac9d673c99ff4538982de1,,inhalation powder
+f017,fresh,medicine-images/(r)-pregabalin/pregabalin-nervigesic-capsules-75mg-10x15-capsules-strip-pack-783.jpg,a59ebeb67b8bc98cb82fef044f6dd0d01169cdc6039fbb843ff29eb2178f40f3,Pregabalin 75 mg Capsules,
+f018,fresh,medicine-images/acetaminophen/images2.jpeg,e65aca18759e69aa29eb62f781f729138a6cf91e4b45375f24d17c3080e2f806,Paracetamol 500 mg Tablets,
+f019,fresh,medicine-images/allopurinol/images2.jpeg,c77a35ba563364edcc0ffe37e2074a083bd88719b3b350d416310eee1c8a88a1,Allopurinol 100 mg Tablets,
+f020,fresh,medicine-images/mulfasin/images.jpeg,57d91221da0b987c2a591ed4c96d7e2a54abf4672c4539f71c2d222b1c75265a,,linagliptin strength not visible
+f024,fresh,medicine-images/carboplatin/whatsapp-image-2025-05-28-at-11-01-10-am-1-500x500.webp,08f61efdfe6b799e6d535cf2f82d4a93177a8927478cb9375c61ba1e71bf07cf,,injection
+f025,fresh,medicine-images/prochlorperazine maleate/prochlorperazine-maleate-tablets-500x500.webp,648e382c07c4e6e47274c74b3ef67e1a87e30072a9a467ff409817d2fec1a72d,Prochlorperazine Maleate 5 mg Tablets,
+f026,fresh,medicine-images/terbinafine hydrochloride/terbinafine-hydrochloride-tablets-250mg-10-x-7-tablets-blister-pack-759.jpg,7c2692ca677cb83defda95d90994c5ac69b0789846f8d26c7aa318109e79119c,,strength only inside the brand name
+f027,fresh,medicine-images/fluticasone/Fluticasone-Tablets.jpg,7f77794efd889d39033900b80c5dbaf2a524deee3c08be6ddddb0b23b0b0009d,Fexofenadine Hydrochloride 30 mg Tablets,
+f028,fresh,medicine-images/sodium chloride/images3.jpeg,37895558a58f31b26d8c3123216672898225d964546149385ee711cc3082e4b1,,saline bag
+f029,fresh,medicine-images/metoprolol/images5.jpeg,19951d05191bda332db17ce3ce18ee539e8b0dac7247d8e1f77f1298c4927532,Metoprolol Succinate 25 mg (Prolonged-release) Tablets,
+f030,fresh,medicine-images/citalopram/images4.jpeg,204f2d0043dbb6080d61465b1019a3cca53f954f1f9748664ba3ba9c88a91115,Citalopram Hydrobromide 20 mg Tablets,
+f034,fresh,medicine-images/celestone/images2.jpeg,93fe754b410af29ae106f7a664ad007c86775ce5ba39cbd879c6399f4ae567a9,Betamethasone Sodium Phosphate 1 mg Tablets,
+f036,fresh,medicine-images/amlodipine/images.jpeg,06131941073e5f6366c9ea4a3e19bdf3346d9c3d670ade734f6dd244469e150e,,no strength visible
+f037,fresh,medicine-images/amlodipine/images1.jpeg,4b26938f4c648abe593dc0283a88f79eb9bc2af867cc70566348baf69872329c,,strength only inside the brand name
+f038,fresh,medicine-images/oxazepam/images3.jpeg,3ff983e23a8fa80336d4fab2ad36f6ebc833e27b71260e1c7c5c365c5b245dcb,Oxazepam 10 mg Tablets,
+f039,fresh,medicine-images/diltiazem/images2.jpeg,6a7fe635b57bb890dfc1401950f1f11dfd54f03cf60940ae061cde8b752a82a0,,"tablet side only, no text"
+f040,fresh,medicine-images/levothyroxine sodium/images3.jpeg,8d40df91f0d63e57c60a1ad8423612aba7896a7bc8d462b9248bc802d7ed7aba,Levothyroxine Sodium 50 mcg Tablets,
+f041,fresh,medicine-images/lorazepam/images3.jpeg,8be1703636670e3b0987c80b4fa935b7713570da62b0c941ccacd5c1aa94c5b2,,"tablet side only, no text"
+f042,fresh,medicine-images/metoclopramide/images4.jpeg,96246d4b3f2d6bdee833d4af51e3c862215a0cbac34e0974cc17163a7eb0c0c5,Metoclopramide Hydrochloride 10 mg Tablets,
+f045,fresh,medicine-images/fexofenadine/images1.jpeg,de0e971c5481126e917677e8ce4c3b558c8a86bfed07dd119afbe04b5a182d31,Fexofenadine Hydrochloride 180 mg Tablets,
+f046,fresh,medicine-images/losartan/images3.jpeg,2b07e3560cf13e9c936b9911d7d152c5e5b63c4e2ba0649e08a371785e1bd780,Losartan Potassium 50 mg and Amlodipine 5 mg Tablets,
+f047,fresh,medicine-images/ticagrelor/images3.jpeg,2e26a400ca3fb2131fe014d0f8a9a3161e1a822d9380352b8d7b79cd6d9fffa9,Ticagrelor 90 mg Tablets,
+f048,fresh,medicine-images/alendronate/images4.jpeg,cbfc8e60b50f522ed66707aee34b55ffcf592a4c1c0a023ed4f874d9ccacadb4,Alendronate Sodium 70 mg Tablets,
+f049,fresh,medicine-images/pantoprazole/images2.jpeg,6aca4d983c75b3fa90098deadf3f89b549b0d60048bfcdebd321c32e6c80761e,Pantoprazole 40 mg (Gastro-resistant) Tablets,
+f050,fresh,medicine-images/furosemide/images5.jpeg,19a605f1c454bcfa138111a9a5a65bfaec46a597b74689cd7ff1760d1228c38e,Frusemide 40 mg Tablets,
+f056,fresh,medicine-images/dabigatran etexilate/images6.jpeg,533c0111ab1d19e4f4e43b767964bc78f208f872ef47439b5dbc9cafbf0da7bd,Dabigatran Etexilate 75 mg Capsules,
+f057,fresh,medicine-images/diltiazem/images.jpeg,233b248d9723c2f4051a64318f66895c9e93b61383f0bb6fa41a7bc779c0c0bb,Diltiazem Hydrochloride 60 mg (Conventional release) Tablets,
+f058,fresh,medicine-images/folic acid/images1.jpeg,bd7d85a9bd6f0962161c3089fbcab3e0739ec55c7ed3617e09087393e66e5bc4,Folic Acid 5 mg Tablets,
+f061,fresh,medicine-images/potassium chloride/images.jpeg,19beb09eef5f7cce2e2c9c36e88bc47494e5bb546a4e4fdae1548205d4241033,Potassium Chloride 600 mg Tablets,
+f064,fresh,medicine-images/(r)-pregabalin/images4.jpeg,63fc9fb25f792efe0ac61aa722f0ee5e359b74d081a465d9fe45280760f2e4cf,Pregabalin 300 mg Capsules,
+f068,fresh,medicine-images/amlodipine/images2.jpeg,0c3b2ed2901e419c5cdb5abbe375937a69b122ff485ace2ae67231611838ffa2,Amlodipine 5 mg Tablets,
+f069,fresh,medicine-images/bupropion hydrochloride/images1.jpeg,185fcb326240b466dacb325fe79b0afdf3cd0837fa2f94cfdb209d6468d79665,Bupropion Hydrochloride 150 mg (Extended release) Tablets,
+f072,fresh,medicine-images/cisatracurium besylate/images3.jpeg,fe2cd832cc9b7201c78dee467569ca5f6f4c5aa97c576b7a754aebceb1acdd24,Febuxostat 40 mg Tablets,
+f074,fresh,medicine-images/cyclosporine/images.jpeg,0c2939a529e65ea5d61107747e156a3fdb566bed10a96bdb0f05e7c43819ade2,Cyclosporine 100 mg Capsules,
+f076,fresh,medicine-images/ezetimibe/images.jpeg,69c9cd01fe5830a5907baa0daff3ec4d35a753ca747dc70db55e71f82da3c315,Ezetimibe 10 mg Tablets,
+f078,fresh,medicine-images/folic acid/images.jpeg,b378617747219a85d7e68f1f3a3cec4fee5a35c8f4da838d27bbad60c06863f1,,no readable text
+f079,fresh,medicine-images/hydrochlorothiazide/images4.jpeg,89f4e5892bd7f17bc9d4876e1e46fabfe0ce5ddcbe24c0dbef21223a92f9f02d,Hydrochlorothiazide 12.5 mg Tablets,
+f080,fresh,medicine-images/iso misoprostol/images1.jpeg,40eba6eb1c45d439064ccaf2a3e54e8c77a297469914fc8daf7925bdcae0b11d,Misoprostol 200 mg Tablets,the pack itself prints 200mg; the real product is 200 mcg
+f081,fresh,medicine-images/isosorbide mononitrate/images1.jpeg,789b29cd7deadc31e3e92a11780a0e64b66d7fa53722cbe01d09cbbe52f7de1c,Isosorbide Mononitrate 20 mg Tablets,
+f082,fresh,medicine-images/lansoprazole/images.jpeg,ee6a13a9945c01cc1a4ba2ea8bf20cc38d2f6b3f66930cbd0572a3fb1310909b,Lansoprazole 30 mg (Gastro-resistant) Capsules,
+f084,fresh,medicine-images/loratadine/images.jpeg,6961a4059ed114570e02b2109112e685bee2590c3901c420e5aa45e648d08067,,strength only inside the brand name
+f085,fresh,medicine-images/lorazepam/images6.jpeg,e5c7b1780e0567d694407f05d5a5efa39a76ceddfa7d8b88002d98b7847c3d75,Lorazepam 2 mg Tablets,
+f086,fresh,medicine-images/losartan/images.jpeg,ed3004dca8af0db45556725eb885b6c81eee74b67a5e96b9df986f1383202319,Losartan Potassium 50 mg Tablets,
+f090,fresh,medicine-images/metoprolol/images.jpeg,27d12d09395db3c75bf71a3c715b934948d53a235164d9e68d9f7fa40e4aab0f,Metoprolol Succinate 50 mg (Extended release) Tablets,
+f092,fresh,medicine-images/metronidazole/images5.jpeg,0df7c105edd06da89bcc317495877bac64f5f25ec5c97e9a018040ff89822bed,Metronidazole 400 mg Tablets,
+f093,fresh,medicine-images/ofloxacin/images.jpeg,be2b8fb090f9b08abb4a042815ec0d93147e61b0d7f4258b0fe74d2a7f7a41fb,Ofloxacin 200 mg Tablets,
+f094,fresh,medicine-images/ofloxacin/images4.jpeg,8ff30a80c5451468a3b059b27ae305e556d51234f3ac2a074c40dc73a59ad30a,Ofloxacin 200 mg and Ornidazole 500 mg Tablets,
+f100,fresh,medicine-images/propranolol hydrochloride/images3.jpeg,148c7e43a704a97bb195121c7b944f6286fc2d615d47b2c789c06c9ce43d48c5,Propranolol Hydrochloride 20 mg Tablets,
+f101,fresh,medicine-images/rosuvastatin calcium/images.jpeg,1c5c9070797ba4878a3a53e34094bc46de8b5b5f4f413b58560fcd2a6f07247e,,strength only inside the brand name
+f102,fresh,medicine-images/spironolactone/images.jpeg,7cd115a1f9074ddbbf3fa50ad50a704373124757ff9a6d113129aeac3123cfee,,strength only inside the brand name
+f103,fresh,medicine-images/spironolactone/images3.jpeg,2e4a3008f4bde09a393d05c491c93bb4c67fd5040165b73a691c064f1d88e3ef,,strength only inside the brand name
+f105,fresh,medicine-images/tacrolimus/images.jpeg,6e61f0e784ff18fd56f9fe8615bb775b12db9ad31b28e8a88c2b22e2fb2d0352,,two packs of different strengths
+f106,fresh,medicine-images/tacrolimus/images1.jpeg,5d510d397574360aa2c082c177a1602e49d7d59c744a466be93ccc3811b73232,Tacrolimus 1 mg Capsules,
+f108,fresh,medicine-images/terbinafine hydrochloride/images.jpeg,667e2bb3ad4dfee01d75f957d7937c7f0f738c61b4f183283f297c46c6da616b,,strength only inside the brand name
+f111,fresh,medicine-images/venlafaxine/images2.jpeg,ed63c1a48cf7ddcbd98e839412bf2d2155426dacb52c6beda1e29d2dbcbbc979,Venlafaxine 37.5 mg (Extended release) Tablets,
+f112,fresh,medicine-images/verapamil hydrochloride/images1.jpeg,3a29d3a3b187d118e4e75009408a0e76481cf150b2e8792deaa80dd6cc3d826e,Verapamil Hydrochloride 40 mg Tablets,
+f114,fresh,medicine-images/warfarin/images4.jpeg,827f26897825bb503b6c08865ed60639e570db4a0a4db03c4ed6542255a8a63a,Warfarin Sodium 3 mg Tablets,
+f115,fresh,medicine-images/zolpidem/images2.jpeg,adb908d1e8b963ebc5c9c944a646ffdf2c6741f67a36950f17bc0a27585a39e9,Zolpidem 10 mg Tablets,
+f117,fresh,medicine-images/irbesartan/images3.jpeg,047852b49b9ab8c740b806168ef512e7c44061cf1965123d8d51ebf2796b0434,,no strength visible

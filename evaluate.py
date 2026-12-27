@@ -113,7 +113,8 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--live", choices=["bf16", "8bit", "4bit"])
     a.add_argument("--precision", choices=["bf16", "8bit", "4bit"], default="bf16", help="which saved readings to score")
-    a.add_argument("--split", choices=["dev", "test", "all"], default="test")
+    a.add_argument("--split", choices=["dev", "test", "fresh", "all"], default="test",
+                   help="fresh is the second test set, labelled before Patram read it")
     a.add_argument("--read-only", action="store_true", help="with --live: save readings without showing any score")
     o = a.parse_args()
     precision = o.live or o.precision
