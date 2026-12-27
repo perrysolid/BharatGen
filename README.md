@@ -1,0 +1,28 @@
+# Barabar (बराबर, "equal")
+
+**Photograph your medicine strip and see whether the same medicine costs less, with proof from the official price list.**
+
+Built on [Patram 1.5 7B](https://huggingface.co/bharatgenai/Patram1.5-7B) for the Patram Innovision Hackathon, Track 4.
+
+Status: matcher, reader, answer key and evaluation are written and unit-tested. **Patram has not been run on the photos yet, so there are no accuracy results.**
+
+## How it works
+1. Patram reads the strip three ways: the medicine-name line, all the small print word for word, and the fields as JSON.
+2. Code accepts a field only if it is also in the word-for-word text and agrees with the name line.
+3. The composition is matched against the official Jan Aushadhi list. Drug, strength, slow release and form must all agree.
+4. The answer is one of: **same**, **ask your doctor**, **no match**, or **could not read**.
+
+It never tells anyone to switch. Medicines where small changes matter, such as warfarin, always go to a doctor.
+
+## Run it
+```
+python -m pytest -q
+python evaluate.py --live bf16      # 20 GB+ of GPU memory, or two 16 GB GPUs; needs HF_TOKEN
+python evaluate.py                  # score saved readings, no GPU
+```
+`kaggle/read_strips.ipynb` does the GPU part on Kaggle's free T4 x2.
+
+## Data
+- **Prices:** `data/janaushadhi_2026-12-27.csv`, all 2,453 products exported from the [official list](https://www.pmbi.co.in/ProductList.aspx) on 27 December 2026. 1,343 tablets and capsules parse to an exact composition; the rest are skipped, not guessed.
+- **Photos:** 49 from a [public Kaggle set](https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset) listed as MIT. Many look like shop photos, so they are downloaded and hash-checked, not copied here. 11 are for development and 38 for the test.
+- **Answers:** `eval/labels.csv` was drafted by an AI assistant from the photos and still needs checking by a person. The set's folder names are not used, because some are wrong.

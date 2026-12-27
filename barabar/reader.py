@@ -1,0 +1,202 @@
+"""Patram reads the strip; code decides whether the reading can be trusted.
+
+Three questions per photo: the medicine-name line, all the small print word for
+word, and the fields as JSON. A field is accepted only if it is also present in
+the word-for-word text and does not contradict the name line. Patram's own
+confidence is never used.
+"""
+import json
+import os
+import re
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .composition import FORMS, RELEASE, STRENGTH, Composition, Unparsed, _find, parse, to_mg
+
+MODEL = "bharatgenai/Patram1.5-7B"
+
+PROMPTS = {
+    "title": (
+        "This is a photo of a medicine pack sold in India. Read only the generic (scientific) medicine name line, "
+        "with the release type, the form and the strength printed in that line. Copy it exactly as printed. "
+        "Leave out the brand name, the maker, colours and Hindi text. Do not add anything that is not printed. "
+        "If no generic name is visible, reply only: NOT VISIBLE"),
+    "text": (
+        "Transcribe the English text printed on this medicine pack, word for word, including the part that starts "
+        "'Each tablet contains' or 'Each capsule contains', the strengths, the number of tablets and the MRP. "
+        "Write text that repeats on the strip only once. Mark any word you cannot read as [unclear]. "
+        "If there is no readable text, reply only: NOT VISIBLE"),
+    "fields": (
+        "Extract the medicine details printed on this pack as JSON with exactly these keys:\n"
+        '{"ingredients": [{"name": "", "strength": "", "unit": "", "release": ""}], "form": "", '
+        '"tablets_in_pack": "", "mrp_rupees": ""}\n'
+        "name: the generic drug with its salt, never the brand name. strength and unit: as printed for that drug. If the "
+        "pack says 'equivalent to' another amount, use the amount after 'equivalent to'. A number inside a brand name is "
+        "not a strength. release: copy words such as prolonged-release, extended release, gastro-resistant or enteric "
+        "coated, otherwise null. form: such as tablet, capsule or orally disintegrating tablet. "
+        "Use null for anything that is not printed or cannot be read. Reply with the JSON only."),
+}
+MAX_TOKENS = {"title": 120, "text": 700, "fields": 350}
+
+
+@dataclass
+class Reading:
+    composition: Composition | None
+    problems: list = field(default_factory=list)
+    mrp: float | None = None
+    units: int | None = None
+
+    @property
+    def accepted(self):
+        return self.composition is not None and not self.problems
+
+
+def first_json(text):
+    start = text.find("{")
+    if start < 0:
+        raise ValueError("no JSON")
+    obj, _ = json.JSONDecoder().raw_decode(text[start:])
+    if not isinstance(obj, dict):
+        raise ValueError("not an object")
+    return obj
+
+
+def fields_to_composition(d):
+    """Build the composition from the JSON alone, with no cross-checks."""
+    items = d.get("ingredients")
+    if not isinstance(items, list) or not items or not all(isinstance(i, dict) for i in items):
+        raise Unparsed("no ingredients were read")
+    parts = []
+    for i in items:
+        name, amount, unit = (str(i.get(k) or "").strip() for k in ("name", "strength", "unit"))
+        if not name:
+            raise Unparsed("drug name not readable")
+        found = STRENGTH.findall(amount) or STRENGTH.findall(amount + unit)
+        if len(found) != 1:
+            raise Unparsed(f"strength of {name} is not printed or not readable")
+        rel = _find(RELEASE, str(i.get("release") or "")) or _find(RELEASE, name)
+        tag = {"prolonged": "(SR)", "gastro": "(GR)", "immediate": "(IR)"}.get(rel, "")
+        for _, pat in RELEASE:
+            name = re.sub(pat, " ", name, flags=re.I)
+        parts.append(f"{STRENGTH.sub(' ', name)} {found[0][0]}{found[0][1]} {tag}")
+    return parse(" and ".join(parts) + " " + str(d.get("form") or ""))
+
+
+def _squash(s):
+    return re.sub(r"[^a-z0-9.]", "", s.lower())
+
+
+def _number(v):
+    m = re.search(r"\d+(?:\.\d+)?", str(v or "").replace(",", ""))
+    return float(m.group()) if m else None
+
+
+def judge(raw):
+    """raw = {'title':..., 'text':..., 'fields':...} -> Reading with every problem listed."""
+    try:
+        data = first_json(raw["fields"])
+        comp = fields_to_composition(data)
+    except (ValueError, Unparsed) as e:
+        return Reading(None, [str(e)])
+    problems = []
+    title, seen = raw["title"], raw["title"] + "\n" + raw["text"]
+    flat = _squash(seen)
+    amounts = set()
+    for n, u in STRENGTH.findall(seen):
+        try:
+            amounts.add(to_mg(n, u))
+        except Unparsed:
+            pass
+    printed = [str(i.get("name")) for i in data["ingredients"]]
+    for p in printed:
+        words = re.findall(r"[a-z]{4,}", p.lower())
+        if not words or not all(w in flat for w in words):
+            problems.append(f"the drug name {p!r} was not found in the pack's text")
+    for i in comp.ingredients:
+        if i.mg not in amounts:
+            problems.append(f"{i.name} {i.mg:g} mg was not found in the pack's text")
+    slow_seen = bool(re.search(RELEASE[0][1], seen, re.I))
+    slow_read = any(i.release == "prolonged" for i in comp.ingredients)
+    if slow_seen != slow_read:
+        problems.append("the readings disagree about slow release")
+    if _find(FORMS, seen) is None:
+        problems.append("the form (tablet or capsule) was not found in the pack's text")
+    # The name line is an independent reading: whatever it states must agree.
+    title_mg = set()
+    for n, u in STRENGTH.findall(title):
+        try:
+            title_mg.add(to_mg(n, u))
+        except Unparsed:
+            pass
+    if title_mg - {i.mg for i in comp.ingredients}:
+        problems.append("the name line shows a different strength")
+    try:
+        t = parse(title)
+        if t.names != comp.names:
+            problems.append("the name line shows a different drug")
+        elif t.form != comp.form:
+            problems.append("the name line shows a different form")
+    except Unparsed:
+        pass
+    mrp, units = _number(data.get("mrp_rupees")), _number(data.get("tablets_in_pack"))
+    digits = {float(x) for x in re.findall(r"\d+(?:\.\d+)?", seen.replace(",", ""))}
+    return Reading(comp, problems, mrp if mrp in digits else None, int(units) if units in digits and units else None)
+
+
+def prepare(path):
+    """Open any phone photo, upright, and enlarge very small ones."""
+    from PIL import Image, ImageOps
+    try:
+        import pillow_heif
+        pillow_heif.register_heif_opener()
+    except ImportError:
+        pass
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    scale = 1280 / max(im.size)
+    if scale > 1 or max(im.size) > 2000:
+        scale = scale if scale > 1 else 2000 / max(im.size)
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    return im
+
+
+class Patram:
+    """The open weights through Transformers. precision: bf16, 8bit or 4bit."""
+
+    def __init__(self, precision="bf16", model=MODEL):
+        import torch
+        from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig
+        self.torch, self.precision = torch, precision
+        opts = {"trust_remote_code": True, "token": os.environ.get("HF_TOKEN")}
+        self.processor = AutoProcessor.from_pretrained(model, **opts)
+        quant = {"8bit": dict(load_in_8bit=True),
+                 "4bit": dict(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)}
+        if precision in quant:
+            opts["quantization_config"] = BitsAndBytesConfig(**quant[precision])
+        self.model = AutoModelForImageTextToText.from_pretrained(
+            model, torch_dtype=torch.bfloat16, device_map="auto", **opts).eval()
+        self.device = self.model.get_input_embeddings().weight.device
+
+    def ask(self, image, prompt, max_tokens):
+        msg = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}]
+        text = self.processor.tokenizer.apply_chat_template(msg, tokenize=False, add_generation_prompt=True)
+        x = self.processor(text=text, images=[image], return_tensors="pt").to(self.device)
+        with self.torch.inference_mode():
+            y = self.model.generate(**x, max_new_tokens=max_tokens, do_sample=False)
+        return self.processor.post_process_image_text_to_text(y[:, x["input_ids"].shape[1]:])[0].strip()
+
+    def read(self, path):
+        image, out, seconds = prepare(path), {}, {}
+        for key, prompt in PROMPTS.items():
+            t = time.perf_counter()
+            out[key] = self.ask(image, prompt, MAX_TOKENS[key])
+            seconds[key] = round(time.perf_counter() - t, 2)
+        return {**out, "seconds": seconds}
+
+
+def save_json(path, obj):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False))
+    tmp.replace(path)

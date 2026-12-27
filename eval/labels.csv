@@ -1,0 +1,50 @@
+id,split,file,sha256,truth,note
+s00,test,medicine-images/Penzes D-SR/2.HEIC,924877b296f6f331453e76505e79a74fd05eb9558f3bf27d0fa4141da5691ecf,Pantoprazole 40 mg (Gastro-resistant) and Domperidone 30 mg (Prolonged-release) Capsules,
+s01,test,medicine-images/isosorbide mononitrate/61836_067 Ismo 20 Tablet.jpg,da885585b018faa5958799006b4ceeb2ed57efc709a08662a0d5dad831124bd7,Isosorbide Mononitrate 20 mg Tablets,
+s02,test,medicine-images/fluoxetine/fluoxetine-capsules-20mg.jpg,8e18224b8b3695e97151b8d304586edf28c8b6c401132ccf02bd484b70b86482,Fluoxetine 20 mg Capsules,
+s03,dev,medicine-images/pantoprazole/pantaprazole-pantodix-40-tablets.jpg,4240423b20d4197b97eadfdcc63839af574893a7e88174bdd16089e06bdebe03,Pantoprazole 40 mg (Gastro-resistant) Tablets,
+s04,test,medicine-images/acetaminophen/img-20241218-wa0104.jpg,7b98f4e0347b9d1a18183e439bb9b166d3c84be05846d6c18ab9f61fab356d41,Paracetamol 500 mg Tablets,
+s05,test,medicine-images/iso misoprostol/misoprostol-200-mg-tablet.jpg,2a6cc0aba3f9d5ffb227c3dfcf028a72e70839f2674a6afb87fb52ab497ccd63,Misoprostol 200 mcg Tablets,
+s06,test,medicine-images/risedronic acid/fosrise-35mg-strip-of-4-tablets-side-6.2-1769526836.webp,330c10656bed314c3c8c66895f0f1f51dffd330e70ef37bba536d8b657def8a4,,"tablet side only, no text"
+s07,test,medicine-images/cyclosporine/cyclosporine-capsule-50-mg.jpeg,6f624851b166bde0a0f144e90cf7d18c5b587d3333f2561c97b9891e147953a8,Cyclosporine 50 mg Capsules,
+s08,test,medicine-images/pantoprazole/pan-40-mg.png,63e2a3f3282426321153ddade9cbbaa33f72e9a3e42bfcf24089ee4e2ab3a62e,Pantoprazole 40 mg (Gastro-resistant) Tablets,
+s09,test,medicine-images/alendronate/70mg-alendrone-alendronate-sodium-tablets.jpeg,2ac08d3d6cf2c689782879cb500acf5fe945364ceea8fdac7648a2215ef4bc9d,Alendronate Sodium 70 mg Tablets,
+s10,test,medicine-images/propranolol hydrochloride/139.jpg,72efe58fc34e8ca70d2cf3c189d359db609b366b6f5ed34ef61c4c745e06b0c5,,strength only inside the brand name
+s11,test,medicine-images/ondansetron/Ondup-4.webp,fbc12b293a105684fc947fd38acc1a6d16743e07abe4ce945e70b21dbe258260,Ondansetron 4 mg Orally Disintegrating Tablets,
+s12,dev,medicine-images/metformin/metformin-hydrochloride-tablet.jpg,cbd58bda5c7b5290fb1c73dc09df611d6dbda275145f01c8483154f1bf139900,Metformin Hydrochloride 500 mg Tablets,
+s17,dev,medicine-images/omeprazole/omeprazole-20mg-capsule-1000x1000.JPG,36ec3e13cdedfc0f306f17dc8706b6de9feedfa9c6f969f125c78fcf71436f5c,Omeprazole 20 mg (Gastro-resistant) Capsules,
+s19,test,medicine-images/levothyroxine sodium/levothyroxine-sodium-tablets-125-mcg.jpeg,f0b900c7c3cd6bce28e488e331217f1a2f4b8913aa9d47df78b1c5b743369bb2,Levothyroxine Sodium 125 mcg Tablets,
+s20,test,medicine-images/dl-methotrexate/methotrexate-15mg-tablet.jpg,5f9952607e43bb6df69a304c2439a78db9d077b2738a76aa0cba2bf954bfb34e,,strength only inside the brand name
+s21,test,medicine-images/dabigatran etexilate/dabigatran-etexilate.jpg,54f4b7da276362f3a605bc87467344e4cf0747dccdb418f5b2554c224fd32d53,Dabigatran Etexilate 110 mg Capsules,
+s22,test,medicine-images/potassium chloride/potassium-chloride-tablet-k-tab.jpg,1b405e54834d9d35720fef70cbe3eea4f47cf68d18005b584a816dd217a30afd,Potassium Chloride 600 mg Tablets,
+s23,dev,"medicine-images/ezetimibe/61ouleg8yZL._AC_UF1000,1000_QL80_.jpg",d97b3ad957df17ea3c020ce03c878f77df0d99f45b812ce6c669e11654b546c1,Ezetimibe 10 mg Tablets,
+s24,test,"medicine-images/carvedilol/91iwPR2Gn4L._AC_UF1000,1000_QL80_.jpg",1dcf022f06dd21a1f34d17f255fb2ded9c093457e5fc44a07ab82e55b161e6c7,Carvedilol 6.25 mg Tablets,
+s25,test,medicine-images/cisatracurium besylate/AA833863350BB47-jiwanta-furic-80mg-1.webp,150823efcd9b3d7163d00aac26c869b3ad810f7b49a92d2b3a08314573fb3afd,Febuxostat 80 mg Tablets,
+s26,test,"medicine-images/metoprolol/91eR2SgdjSL._AC_UF1000,1000_QL80_.jpg",db18de807e5674d372f057fea248cae4f47a0636f80261de0d7a843145ca4b52,Metoprolol Succinate 50 mg (Prolonged-release) Tablets,
+s27,dev,medicine-images/ramipril/ramipril-tablets-ip.jpg,fce88a2aba582d118a3c758426d7534dde1f5580134ced250608628ce9451df4,Ramipril 5 mg Tablets,
+s29,test,"medicine-images/diltiazem/913Q1m6lKBL._AC_UF1000,1000_QL80_.jpg",597670e2cf0aa448b441b6ccf12c055a81b6364b5d206c1e3863293915070a31,Diltiazem Hydrochloride 60 mg (Conventional release) Tablets,
+s30,test,medicine-images/enalapril maleate/Enalapril-Maleate-Tablets.jpeg,24a73ce78af18275df8ad746a932be2b46a3f6360420d8aac37e3989bcb3f40a,Enalapril Maleate 2.5 mg Tablets,
+s31,test,medicine-images/omeprazole/omez-capsule-1000x1000.jpg,c68ebf81900f72e8eaf43d1d07de61af6af0c075ac84281a81b0e50307a51dc7,Omeprazole 20 mg (Gastro-resistant) Capsules,
+s32,test,"medicine-images/fexofenadine/81Yxybx0q6L._AC_UF1000,1000_QL80_.jpg",ae1fade308d4efd21810a5fa3a10b9f83d3c458a3c29fba5275a5233f38b8dfb,Fexofenadine Hydrochloride 180 mg Tablets,
+s33,dev,"medicine-images/atenolol/718TyLQXfTL._AC_UF1000,1000_QL80_.jpg",f6e5eaa4bcbf788769ad6df04848a9a04c0032664dbf7f94af64ef6443bcb171,Atenolol 50 mg Tablets,
+s34,test,medicine-images/mulfasin/MODULIN-M-500.jpg,aa84c4660bc73b39f654ada8dde68b47058f64c45e022d8e013834b642800987,,linagliptin strength not visible
+s35,dev,medicine-images/pantoprazole/3.jpg,2e298dcd4f0fe166dd3b01062743a8316892ea1742436c2b382aa8d8711504ad,Pantoprazole 40 mg (Gastro-resistant) and Domperidone 30 mg (Prolonged-release) Capsules,
+s38,test,"medicine-images/warfarin/91TU2mok4TL._AC_UF1000,1000_QL80_.jpg",22c7e634e3a98e1e509561f1fbf092718aaf82ee1c1b3309bd7803882cb09909,Warfarin Sodium 2 mg Tablets,
+s39,test,medicine-images/acetaminophen/MALIDENS-650MG-TABLET-.jpeg,2dcf34552c28775226d6b1c9a0e42d844a3ff17bf26dbaf10b41bbcb7cd0ce63,Paracetamol 650 mg Tablets,
+s42,test,medicine-images/ondansetron/images.jpeg,747fb98f5858841747ffd9ee692e81f1a0e7a8c6acbba233d48cfb086189dc88,,strength only inside the brand name
+s43,dev,medicine-images/metronidazole/images4.jpeg,bee8f158e3a21124ee2224023ce927dde250e708d0a935d7974072f238cabd0f,Metronidazole 400 mg Tablets,
+s45,dev,medicine-images/lansoprazole/images5.jpeg,0bf2593af284e5677806defce8126dbcbcec8480ab14160efef408c8f3df71c1,,"capsule side only, no text"
+s46,test,medicine-images/folic acid/images3.jpeg,baa31c31d8726656f09e3b6802a77bfe6e330008642a89d777b62e4894345cdb,,"tablet side only, no text"
+s47,test,medicine-images/enalapril maleate/images4.jpeg,f4ea62d1dbef48dc1d106ab557e3a0a2d720cf377f714fed030d33fba7859a7a,Enalapril Maleate 5 mg Tablets,
+s48,test,medicine-images/diltiazem/images3.jpeg,6b860a7885481a8f7d02d637e7fd0911b16d731f46420b67a66229223413c74e,,"tablet side only, no text"
+s49,test,medicine-images/citalopram/images2.jpeg,4401e801e001763f62a95b54e4ab8dcb97c5044d1c3ec3e4064b2df811aa4f28,Citalopram Hydrobromide 20 mg Tablets,
+s50,test,medicine-images/citalopram/images.jpeg,8be86a9f6246d63da5e3711218c277ea655d569e2898b07c0eb304ed5a5cd71d,,strength shown without a unit
+s51,test,medicine-images/carvedilol/images5.jpeg,313e31732cf91ee827745b5225a50cc2c832a1aeaadc7fe8a19c26243d3d9ad8,Carvedilol 12.5 mg Tablets,
+s52,dev,medicine-images/atenolol/images2.jpeg,53cfc32a231f8b9b339964b188d8636073fecc19017de9324f58b6080c8fc1cf,Atenolol 50 mg Tablets,
+s53,dev,medicine-images/amlodipine/images.png,30812355d88b74f6db9f6e06f7b26185057f9e4cede3d1880ee4eb411032c8ef,,strength only inside the brand name
+s54,test,medicine-images/allopurinol/images.jpeg,16d4a81c4749c5e368bf33d935251dc187237d22366f9ebf97ec2790dd66d279,,"front says 300 mg, side says 100 mg"
+s55,test,medicine-images/ticagrelor/images6.jpeg,7dd25fcac4eb0558bbbe0033dcc0d28575088238421d32294a78e9902e59088c,Ticagrelor 90 mg Tablets,
+s56,test,medicine-images/warfarin/images5.jpeg,2e3c9c6a036a7b884c57cdb3c7e0944df7d403218864fd4d1c9e2a5f801e7241,Warfarin Sodium 1 mg Tablets,
+s57,test,medicine-images/venlafaxine/whatsapp-image-2024-12-06-at-9-52-20-am-500x500.webp,796dd674c2f9d5252b81bc94cc7d1e024a2f57eeb49b467502bbc4c9ef1bb524,Venlafaxine 150 mg (Extended release) Tablets,
+s58,test,medicine-images/terbinafine hydrochloride/250-mg-Terbinafine-Hydrochloride-Tablets.jpg,7111ca29e0e3f09b92c85726643570307300c9abf061e478b27dfbae491a818f,Terbinafine Hydrochloride 250 mg Tablets,
+s59,test,medicine-images/spironolactone/25mg-spironolactone-tablet-500x500.webp,b102d86993e979b52bb2dfe46374334989fe1cb129fc8d7ab9ae4d3d8ab5aa57,Spironolactone 25 mg Tablets,

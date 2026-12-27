@@ -17,7 +17,8 @@ LIST = Path(__file__).parent.parent / "data" / "janaushadhi_2026-12-27.csv"
 CAREFUL = {"warfarin", "levothyroxine", "phenytoin", "carbamazepine", "oxcarbazepine", "sodium valproate",
            "divalproex", "valproic acid", "lithium carbonate", "digoxin", "cyclosporine", "tacrolimus",
            "sirolimus", "everolimus", "mycophenolate mofetil", "theophylline", "methotrexate", "lamotrigine", "levetiracetam",
-           "topiramate", "phenobarbitone", "phenobarbital", "acenocoumarol", "flecainide", "azathioprine"}
+           "topiramate", "phenobarbitone", "phenobarbital", "acenocoumarol", "flecainide", "azathioprine",
+           "misoprostol", "mifepristone"}
 # Salts of these are not interchangeable, so an unstated salt cannot be ignored.
 SALT_MATTERS = {"metoprolol", "diclofenac"}
 
