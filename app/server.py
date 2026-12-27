@@ -27,6 +27,7 @@ from stwin.match import find, load                            # noqa: E402
 
 STATIC = Path(__file__).parent / "static"
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".ttf": "font/ttf", ".svg": "image/svg+xml"}
+IMAGES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}   # what browsers can show
 MAX_BYTES = 15_000_000
 PRODUCTS, _ = load()
 LIST_DATE = "27 December 2026"
@@ -149,7 +150,7 @@ class Examples:
         with open(folder / "labels.csv", newline="") as fh:
             for r in csv.DictReader(fh):
                 photo = folder / "images" / r["file"]
-                if r["id"] in readings and photo.exists():
+                if r["id"] in readings and photo.exists() and photo.suffix.lower() in IMAGES:
                     self.items[r["id"]] = (photo, readings[r["id"]])
 
 
@@ -175,8 +176,7 @@ def make_handler(patram, examples):
             if path.startswith("/api/example/"):
                 photo = examples.items.get(path.rsplit("/", 1)[1])
                 if photo:
-                    kind = "image/png" if photo[0].suffix.lower() == ".png" else "image/jpeg"
-                    return self.reply(photo[0].read_bytes(), kind)
+                    return self.reply(photo[0].read_bytes(), IMAGES[photo[0].suffix.lower()])
             f = STATIC / ("index.html" if path == "/" else path.lstrip("/"))
             if f.parent == STATIC and f.suffix in TYPES and f.is_file():
                 return self.reply(f.read_bytes(), TYPES[f.suffix])
