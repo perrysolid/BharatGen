@@ -45,6 +45,7 @@ a.button { display: inline-block; border: 1.5px solid var(--ink); border-radius:
 .twin .pills i { background: radial-gradient(circle at 35% 30%, #fff, #d6f0e4 45%, #6fb097); }
 #result .empty { padding: 1.2rem 0; }
 .SAME h2 { color: var(--leaf); } .ASK h2 { color: var(--ink); } .NONE h2, .UNREAD h2 { color: var(--rx); }
+.paper { display: block; width: 100%; max-height: 34rem; object-fit: contain; object-position: left top; margin-bottom: 1.2rem; }
 .buying { margin-top: 2rem; }
 #result .buying h2 { color: var(--ink); font-size: 1.5rem; margin: 1.8rem 0 .3rem; }
 .proof { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.6rem 0; padding-top: 1.2rem; border-top: 2px solid var(--foil-dark); }

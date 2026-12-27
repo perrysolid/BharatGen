@@ -54,7 +54,7 @@ function drawBag() {
     const field = (label, name, props = {}) => el('label', {}, label, el('input', { value: m[name] ?? '', oninput: e => { m[name] = e.target.value; bagHint(); }, autocomplete: 'off', ...props }));
     return el('fieldset', { className: 'dose' }, el('legend', { textContent: cap(m.title) }),
       el('div', { className: 'pair' }, field('Times', 'times', { placeholder: '08:00, 20:00' }), field('Tablets each time', 'tablets', { inputMode: 'decimal' }), field('Number of days', 'days', { inputMode: 'numeric' })),
-      m.problems?.length && el('p', { className: 'note bad', textContent: cap(m.problems.join('; ')) + '.' }),
+      m.problems?.length > 0 && el('p', { className: 'note bad', textContent: cap(m.problems.join('; ')) + '.' }),
       el('button', { type: 'button', textContent: 'Remove', onclick: () => { bag.splice(i, 1); drawBag(); } }));
   }));
   $('#bagform .go').hidden = !bag.length;
@@ -83,11 +83,11 @@ function drawBagResult(d) {
   }
 }
 
-function drawPrescription(d) {
+function drawPrescription(d, page) {
   const found = d.items.filter(x => x.status === 'found'), rest = d.items.filter(x => x.status !== 'found');
   for (const x of found) bag.push({ title: x.written, text: x.text, times: x.times.join(', '), tablets: x.tablets ?? '', days: x.days ?? '', problems: x.problems });
   drawBag();
-  $('#bagresult').replaceChildren(el('h2', { textContent: found.length ? `Check ${found.length} ${found.length === 1 ? 'medicine' : 'medicines'} against the paper` : 'No medicine could be read with certainty' }),
+  $('#bagresult').replaceChildren(...(page ? [el('img', { className: 'paper', src: page, alt: 'The prescription that was read' })] : []), el('h2', { textContent: found.length ? `Check ${found.length} ${found.length === 1 ? 'medicine' : 'medicines'} against the paper` : 'No medicine could be read with certainty' }),
     el('p', { textContent: 'Morning, noon and night are filled in as 08:00, 14:00 and 20:00. Change them to suit the prescription, then press “Check my medicines”.' }),
     ...(rest.length ? [el('h3', { textContent: 'Not added' }), list(rest.map(x => `${x.written}: ${x.status === 'choose' ? `could be ${x.choices.slice(0, 4).join(', ')}. Add it from the Medicine page` : x.problems[0]}`))] : []));
 }
@@ -210,7 +210,7 @@ $('#photo').onchange = e => {
 $('#rxphoto').onchange = e => {
   const f = e.target.files[0];
   e.target.value = '';
-  if (f) run($('#bagresult'), () => post('/api/read?kind=prescription', f), drawPrescription, 'Patram is reading the prescription.');
+  if (f) run($('#bagresult'), () => post('/api/read?kind=prescription', f), d => drawPrescription(d, URL.createObjectURL(f)), 'Patram is reading the prescription.');
 };
 $('#foodphoto').onchange = e => {
   const f = e.target.files[0];
@@ -254,7 +254,7 @@ $('#bagform').onsubmit = e => {
   }
   if (status.pages.length) {
     $('#pages').hidden = false;
-    $('#pages .thumbs').append(...status.pages.map((id, n) => el('button', { type: 'button', className: 'page', onclick: () => run($('#bagresult'), () => post('/api/page', { id }), drawPrescription, 'Reading') },
+    $('#pages .thumbs').append(...status.pages.map((id, n) => el('button', { type: 'button', className: 'page', onclick: () => run($('#bagresult'), () => post('/api/page', { id }), d => drawPrescription(d, `/api/example/${id}`), 'Reading') },
       el('img', { src: `/api/example/${id}`, alt: `Made-up prescription ${n + 1}`, loading: 'lazy' }))));
   }
   if (status.examples.length) {
