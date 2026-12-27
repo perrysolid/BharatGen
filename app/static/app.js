@@ -54,6 +54,7 @@ function drawBag() {
     const field = (label, name, props = {}) => el('label', {}, label, el('input', { value: m[name] ?? '', oninput: e => { m[name] = e.target.value; bagHint(); }, autocomplete: 'off', ...props }));
     return el('fieldset', { className: 'dose' }, el('legend', { textContent: cap(m.title) }),
       el('div', { className: 'pair' }, field('Times', 'times', { placeholder: '08:00, 20:00' }), field('Tablets each time', 'tablets', { inputMode: 'decimal' }), field('Number of days', 'days', { inputMode: 'numeric' })),
+      m.problems?.length && el('p', { className: 'note bad', textContent: cap(m.problems.join('; ')) + '.' }),
       el('button', { type: 'button', textContent: 'Remove', onclick: () => { bag.splice(i, 1); drawBag(); } }));
   }));
   $('#bagform .go').hidden = !bag.length;
@@ -73,12 +74,22 @@ function drawBagResult(d) {
     ...d.repeats.map(r => el('p', { textContent: `${cap(r.drug)} is in: ${r.at.map(name).join('; ')}. Ask your doctor or pharmacist whether you should take both.` })),
     el('p', { className: 'hint', textContent: 'This looks only for repeated drugs. It does not check whether different medicines are safe together.' })));
   if (d.counted) box.append(el('div', { className: 'group' }, el('h2', { textContent: `Twins could save ${rupees(d.saving)}` }), el('p', { textContent: `Over the days you entered, for the ${d.counted} of ${d.items.length} medicines with a confirmed twin and a price.` })));
+  if (d.google.length) box.append(el('div', { className: 'group' }, el('h2', { textContent: 'Add to Google Calendar' }), el('p', { textContent: 'Each button opens a repeating event for you to save.' }), ...d.google.map(g => out(`${g.time} ${cap(g.title.split(' (')[0])}`, g.url))));
   if (d.calendar) {
     const url = URL.createObjectURL(new Blob([d.calendar], { type: 'text/calendar' }));
-    box.append(el('div', { className: 'group' }, el('h2', { textContent: 'Reminders' }), list(d.items.filter(x => x.last_day).map(x => `${cap(x.title)}: last day ${x.last_day}`)),
-      el('p', { textContent: 'Open this file on your phone to add the reminders to its calendar. Check the times against your prescription first.' }),
+    box.append(el('div', { className: 'group' }, el('h2', { textContent: 'Reminders with an alert' }), list(d.items.filter(x => x.last_day).map(x => `${cap(x.title)}: last day ${x.last_day}`)),
+      el('p', { textContent: 'Open this file on your phone to add the reminders, with alerts, to its calendar. Check the times against your prescription first.' }),
       el('button', { type: 'button', className: 'plain', textContent: 'Download reminders', onclick: () => el('a', { href: url, download: 'medicine-reminders.ics' }).click() })));
   }
+}
+
+function drawPrescription(d) {
+  const found = d.items.filter(x => x.status === 'found'), rest = d.items.filter(x => x.status !== 'found');
+  for (const x of found) bag.push({ title: x.written, text: x.text, times: x.times.join(', '), tablets: x.tablets ?? '', days: x.days ?? '', problems: x.problems });
+  drawBag();
+  $('#bagresult').replaceChildren(el('h2', { textContent: found.length ? `Check ${found.length} ${found.length === 1 ? 'medicine' : 'medicines'} against the paper` : 'No medicine could be read with certainty' }),
+    el('p', { textContent: 'Morning, noon and night are filled in as 08:00, 14:00 and 20:00. Change them to suit the prescription, then press “Check my medicines”.' }),
+    ...(rest.length ? [el('h3', { textContent: 'Not added' }), list(rest.map(x => `${x.written}: ${x.status === 'choose' ? `could be ${x.choices.slice(0, 4).join(', ')}. Add it from the Medicine page` : x.problems[0]}`))] : []));
 }
 
 function slip(d) {
@@ -92,7 +103,30 @@ function slip(d) {
   return el('div', { className: 'slip' }, el('h3', { textContent: 'Show this to your doctor or pharmacist' }), el('pre', { textContent: text }), copy, ' ', print);
 }
 
+const out = (text, url) => el('a', { className: 'button', href: url, target: '_blank', rel: 'noopener', textContent: text });
+
+function drawChoices(d) {
+  $('#result').className = '';
+  $('#result').replaceChildren(el('h2', { textContent: 'Which one is it?' }), el('p', { textContent: 'Pick the exact name printed on your pack.' }),
+    el('div', { className: 'choices' }, ...d.choices.map(c => el('button', { type: 'button', className: 'plain', textContent: c, onclick: () => {
+      $('#medform').elements.text.value = c;
+      $('#medform').requestSubmit();
+    } }))));
+}
+
+function buying(d) {
+  const box = el('div', { className: 'buying' });
+  if (d.others.length) box.append(el('h2', { textContent: d.your_unit_price ? 'Cheaper brands with the same composition' : 'Brands with the same composition' }),
+    el('p', { className: 'hint', textContent: `MRPs from ${d.brand_date}. Open a brand to see today's price.` }),
+    ...d.others.map(b => el('div', { className: 'row' }, el('div', {}, el('h3', {}, el('a', { href: b.url, target: '_blank', rel: 'noopener', textContent: b.name })), el('p', { textContent: `${b.maker}. MRP ${rupees(b.mrp)} for ${b.units}` })),
+      el('div', {}, el('p', { className: 'price', textContent: rupees(b.unit_price) }), el('p', { textContent: 'each' })))));
+  box.append(el('h2', { textContent: 'Check today’s price' }), el('p', { textContent: 'These open each shop’s own search. Match the drug, strength and form before you buy, and keep your prescription ready.' }),
+    ...d.shops.map(s => out(s.shop, s.url)), out('Find a Jan Aushadhi store', 'https://janaushadhi.gov.in/near-by-kendra'));
+  return box;
+}
+
 function drawMedicine(d, photo) {
+  if (d.choices) return drawChoices(d);
   const box = el('div', { className: d.decision });
   box.append(el('h2', { textContent: HEAD[d.decision](d) }));
   if (d.decision === 'UNREAD') {
@@ -105,11 +139,12 @@ function drawMedicine(d, photo) {
       el('div', { className: 'strip' }, el('p', { className: 'count' }, el('b', { textContent: rupees(d.mrp) }), ` buys ${d.units} of yours`), pills(d.units)),
       el('div', { className: 'strip twin' }, el('p', { className: 'count' }, 'The same money covers ', el('b', { textContent: n }), ' of its twin' + (n > 300 ? ' (300 shown)' : '')), pills(n))));
   }
-  const read = el('div', {}, el('h3', { textContent: d.source === 'typed' ? 'What you typed' : 'What Patram read' }));
+  const read = el('div', {}, el('h3', { textContent: d.source === 'typed' ? 'What you typed' : d.source === 'brand list' ? 'Your brand' : 'What Patram read' }));
   if (photo) read.append(el('img', { src: photo, alt: 'Your strip' }));
+  if (d.brand) read.append(el('p', {}, el('a', { href: d.brand.url, target: '_blank', rel: 'noopener', textContent: d.brand.name }), `, ${d.brand.maker}`));
   if (d.read_as) read.append(el('p', { textContent: cap(`${d.read_as.ingredients.join(' + ')}, ${d.read_as.form}`) }));
   if (d.raw) read.append(el('p', { className: 'hint', textContent: `Name line: “${d.raw.title}”` }));
-  if (d.mrp && d.units) read.append(el('p', { className: 'hint', textContent: `${rupees(d.mrp)} for ${d.units}, or ${rupees(d.mrp / d.units)} each` }));
+  if (d.mrp && d.units) read.append(el('p', { className: 'hint', textContent: `${rupees(d.mrp)} for ${d.units}, or ${rupees(d.mrp / d.units)} each${d.price_from ? `. MRP from ${d.price_from}; type yours for an exact answer` : ''}` }));
   const official = el('div', {}, el('h3', { textContent: 'What the official list says' }));
   if (d.twin) official.append(el('p', { textContent: d.twin.name }), el('p', { className: 'hint', textContent: `Code ${d.twin.code}. Pack of ${d.twin.pack}, MRP ${rupees(d.twin.mrp)}, or ${rupees(d.twin.unit_price)} each. List of ${d.list_date}.` }));
   else official.append(el('p', { textContent: d.decision === 'UNREAD' ? 'Not searched, because the strip was not read with certainty.' : `Nothing on the list of ${d.list_date} matches.` }));
@@ -130,13 +165,14 @@ function drawMedicine(d, photo) {
   if (d.read_as && d.decision !== 'UNREAD') {
     const add = el('button', { type: 'button', className: 'plain', textContent: 'Add to my medicines' });
     add.onclick = () => {
-      bag.push({ title: `${d.read_as.ingredients.join(' + ')}, ${d.read_as.form}`, text: asText(d), mrp: d.mrp, units: d.units });
+      bag.push({ title: `${d.read_as.ingredients.join(' + ')}, ${d.read_as.form}`, text: d.brand ? d.brand.name : asText(d), mrp: d.mrp, units: d.units });
       drawBag();
       add.textContent = 'Added to my medicines';
       add.disabled = true;
     };
     box.append(add);
   }
+  if (d.shops && d.decision !== 'UNREAD') box.append(buying(d));
   if (d.twin) box.append(slip(d));
   $('#result').replaceChildren(...box.childNodes);
   $('#result').className = d.decision;
@@ -170,6 +206,11 @@ $('#photo').onchange = e => {
   const f = e.target.files[0];
   e.target.value = '';
   if (f) run($('#result'), () => post('/api/read?kind=medicine', f), d => drawMedicine(d, URL.createObjectURL(f)), 'Patram is reading the strip.');
+};
+$('#rxphoto').onchange = e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (f) run($('#bagresult'), () => post('/api/read?kind=prescription', f), drawPrescription, 'Patram is reading the prescription.');
 };
 $('#foodphoto').onchange = e => {
   const f = e.target.files[0];
@@ -207,13 +248,18 @@ $('#bagform').onsubmit = e => {
   status = await (await fetch('/api/status')).json();
   $('#result').replaceChildren(el('p', { className: 'empty', textContent: `Your answer will appear here, beside the official price it came from. ${status.products.toLocaleString('en-IN')} tablets and capsules can be matched, using the list of ${status.list_date}.` }));
   if (!status.patram) {
-    for (const id of ['photo', 'foodphoto']) { $('#' + id).disabled = true; $('#' + id).parentElement.classList.add('off'); }
-    $('#modelnote').textContent = $('#foodnote').textContent = 'Photo reading is off because Patram is not running on this computer.';
+    for (const id of ['photo', 'foodphoto', 'rxphoto']) { $('#' + id).disabled = true; $('#' + id).parentElement.classList.add('off'); }
+    $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Photo reading is off because Patram is not running on this computer.';
     $('#typed').open = true;
+  }
+  if (status.pages.length) {
+    $('#pages').hidden = false;
+    $('#pages .thumbs').append(...status.pages.map((id, n) => el('button', { type: 'button', className: 'page', onclick: () => run($('#bagresult'), () => post('/api/page', { id }), drawPrescription, 'Reading') },
+      el('img', { src: `/api/example/${id}`, alt: `Made-up prescription ${n + 1}`, loading: 'lazy' }))));
   }
   if (status.examples.length) {
     $('#examples').hidden = false;
-    $('.thumbs').append(...status.examples.map((id, n) => {
+    $('#examples .thumbs').append(...status.examples.map((id, n) => {
       const b = el('button', { type: 'button' }, el('img', { src: `/api/example/${id}`, alt: `Example strip ${n + 1}`, loading: 'lazy' }));
       b.onclick = () => run($('#result'), () => post('/api/example', { id }), d => drawMedicine(d, `/api/example/${id}`), 'Looking it up');
       return b;

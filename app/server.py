@@ -21,8 +21,8 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from stwin import bag, food, reader                           # noqa: E402
-from stwin.composition import Unparsed, parse                 # noqa: E402
+from stwin import bag, brands, food, prescription, reader     # noqa: E402
+from stwin.composition import Unparsed                        # noqa: E402
 from stwin.match import find, load                            # noqa: E402
 
 STATIC = Path(__file__).parent / "static"
@@ -30,8 +30,13 @@ TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/j
 IMAGES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}   # what browsers can show
 MAX_BYTES = 15_000_000
 PRODUCTS, _ = load()
+BRANDS = brands.load()
 LIST_DATE = "27 December 2026"
-READ = {"medicine": (reader.PROMPTS, reader.MAX_TOKENS), "food": (food.PROMPTS, food.MAX_TOKENS)}
+READ = {"medicine": (reader.PROMPTS, reader.MAX_TOKENS), "food": (food.PROMPTS, food.MAX_TOKENS),
+        "prescription": (prescription.PROMPTS, prescription.MAX_TOKENS)}
+
+
+UNSURE = "a slow-release version of this medicine also exists, and the brand list does not say which one this is"
 
 
 class BadRequest(ValueError):
@@ -50,13 +55,20 @@ def number(v):
     return n
 
 
-def answer(comp, mrp=None, units=None, source="typed", raw=None, problems=()):
+def answer(comp, mrp=None, units=None, source="typed", raw=None, problems=(), brand=None):
     """Everything the page shows for one medicine."""
     out = dict(source=source, raw=raw, problems=list(problems), mrp=mrp, units=units, list_date=LIST_DATE)
     if comp is None or problems:
         return {**out, "decision": "UNREAD", "read_as": describe(comp) if comp else None}
     r = find(comp, PRODUCTS, mrp, units)
+    if brand and brand.unsure:
+        r.reasons = [*(r.reasons if r.decision == "ASK" else []), UNSURE]
+        r.decision = "ASK" if r.product else r.decision
     p = r.product
+    others = [] if brand and brand.unsure else brands.alternatives(comp, BRANDS)
+    out.update(brand=brand and dict(name=brand.name, maker=brand.maker, url=brand.url), brand_date=brands.DATE, shops=brands.shop_links(comp),
+               others=[dict(name=b.name, maker=b.maker, units=b.units, mrp=b.mrp, unit_price=b.unit_price, url=b.url)
+                       for b in others if not (r.brand_unit_price and b.unit_price >= round(r.brand_unit_price, 2))])
     return {**out, "decision": r.decision, "read_as": describe(comp), "reasons": r.reasons, "saving_percent": r.saving_percent,
             "your_unit_price": r.brand_unit_price,
             "twin": p and dict(code=p.code, name=p.name, pack=p.pack, mrp=p.mrp, unit_price=p.unit_price),
@@ -74,11 +86,33 @@ def medicine_from(raw, source):
 
 def medicine_typed(d):
     text = str(d.get("text") or "")[:400]
+    mrp, units = number(d.get("mrp")), number(d.get("units"))
     try:
-        comp = parse(text)
+        comp, brand, choices = brands.resolve(text, BRANDS, PRODUCTS)
     except Unparsed as e:
         raise BadRequest(f"Cannot use that yet: {e}. Write it like: Ramipril 5 mg tablets")
-    return answer(comp, number(d.get("mrp")), number(d.get("units")))
+    if choices:
+        return dict(choices=choices)
+    if not brand:
+        return answer(comp, mrp, units)
+    given = mrp and units
+    return {**answer(comp, mrp if given else brand.mrp, units if given else brand.units, "brand list", brand=brand),
+            "price_from": None if given else brands.DATE}
+
+
+def composition_of(text):
+    """(composition, brand or None) from a generic or brand name."""
+    try:
+        comp, brand, choices = brands.resolve(text, BRANDS, PRODUCTS)
+    except Unparsed as e:
+        raise BadRequest(f"Cannot use {text!r}: {e}")
+    if choices:
+        raise BadRequest(f"{text!r} could be more than one medicine. Use its full name")
+    return comp, brand
+
+
+def prescription_out(raw):
+    return dict(items=prescription.judge(raw, BRANDS, PRODUCTS), raw=raw)
 
 
 def label_out(x):
@@ -112,10 +146,7 @@ def check_bag(d):
         raise BadRequest("Choose the first day")
     comps, rows, events = [], [], []
     for x in items:
-        try:
-            comp = parse(str(x.get("text") or "")[:400])
-        except Unparsed as e:
-            raise BadRequest(f"Cannot use one of the medicines: {e}")
+        comp, brand = composition_of(str(x.get("text") or "")[:400])
         times = sorted(set(re.findall(r"[^\s,]+", str(x.get("times") or ""))))
         if len(times) > 12 or not all(bag.TIME.fullmatch(t) for t in times):
             raise BadRequest("Write times like 08:00, 20:00")
@@ -123,7 +154,10 @@ def check_bag(d):
         if days and (days != int(days) or days > 366) or tablets and tablets > 20:
             raise BadRequest("Check the number of days and tablets")
         r = find(comp, PRODUCTS, number(x.get("mrp")), number(x.get("units")))
+        if brand and brand.unsure and r.decision == "SAME":
+            r.decision = "ASK"
         title = f"{' + '.join(map(str, comp.ingredients))}, {comp.form}"
+        title = f"{brand.name} ({title})" if brand else title
         full = bool(times and tablets and days)
         rows.append(dict(title=title, decision=r.decision, last_day=full and bag.last_day(start, int(days)).strftime("%d %B %Y"),
                          saving=bag.course_saving(r, tablets * len(times), days) if full else None))
@@ -132,7 +166,8 @@ def check_bag(d):
         comps.append(comp)
     known = [r["saving"] for r in rows if r["saving"] is not None]
     return dict(items=rows, repeats=[dict(drug=n, at=at) for n, at in bag.repeats(comps)], counted=len(known),
-                saving=round(sum(known), 2), calendar=bag.calendar(events, start) if events else None)
+                saving=round(sum(known), 2), calendar=bag.calendar(events, start) if events else None,
+                google=bag.google_links(events, start))
 
 
 class Examples:
@@ -140,6 +175,9 @@ class Examples:
 
     def __init__(self):
         self.items, folder = {}, ROOT / "eval"
+        self.pages, saved = {}, folder / "readings" / "prescriptions_bf16.json"
+        if saved.exists():
+            self.pages = {k: (folder / "prescriptions" / k, v) for k, v in json.loads(saved.read_text()).items()}
         for name in ("bf16", "4bit"):
             f = folder / "readings" / f"{name}.json"
             if f.exists():
@@ -172,9 +210,10 @@ def make_handler(patram, examples):
             path = urlparse(self.path).path
             if path == "/api/status":
                 return self.reply(dict(patram=patram.precision if patram else None, products=len(PRODUCTS),
-                                       list_date=LIST_DATE, examples=list(examples.items)))
+                                       list_date=LIST_DATE, examples=list(examples.items), pages=list(examples.pages)))
             if path.startswith("/api/example/"):
-                photo = examples.items.get(path.rsplit("/", 1)[1])
+                name = path.rsplit("/", 1)[1]
+                photo = examples.items.get(name) or examples.pages.get(name)
                 if photo:
                     return self.reply(photo[0].read_bytes(), IMAGES[photo[0].suffix.lower()])
             f = STATIC / ("index.html" if path == "/" else path.lstrip("/"))
@@ -203,6 +242,10 @@ def make_handler(patram, examples):
                         raise BadRequest("That example is not available")
                     raw = examples.items[d["id"]][1]
                     return self.reply(medicine_from(raw, f"saved Patram reading, {examples.precision}"))
+                if url.path == "/api/page":
+                    if d.get("id") not in examples.pages:
+                        raise BadRequest("That example is not available")
+                    return self.reply(prescription_out(examples.pages[d["id"]][1]))
                 if url.path == "/api/food":
                     return self.reply(label_out(typed_label(d)))
                 if url.path == "/api/bag":
@@ -228,7 +271,8 @@ def make_handler(patram, examples):
             with lock:
                 t = time.perf_counter()
                 raw = patram.read(io.BytesIO(body), *READ[kind])
-            out = medicine_from(raw, f"Patram, {patram.precision}") if kind == "medicine" else {**label_out(food.judge(raw)), "raw": raw}
+            out = (medicine_from(raw, f"Patram, {patram.precision}") if kind == "medicine" else prescription_out(raw) if kind == "prescription"
+                   else {**label_out(food.judge(raw)), "raw": raw})
             return {**out, "seconds": round(time.perf_counter() - t, 1)}
 
         def log_message(self, *args):
@@ -246,6 +290,7 @@ def main():
     if o.patram == "mac" and not o.mac_model:
         a.error("--patram mac needs --mac-model")
     patram = reader.PatramMac(o.mac_model) if o.patram == "mac" else reader.Patram(o.patram) if o.patram else None
+    ThreadingHTTPServer.request_queue_size = 64          # a page of photos opens many connections at once
     server = ThreadingHTTPServer(("127.0.0.1", o.port), make_handler(patram, Examples()))
     print(f"S Twin is ready at http://127.0.0.1:{o.port}", flush=True)
     server.serve_forever()

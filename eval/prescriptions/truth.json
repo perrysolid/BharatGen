@@ -1,0 +1,348 @@
+{
+ "rx01.jpg": [
+  {
+   "name": "Pantocid",
+   "means": "Pantoprazole 40 mg tablet",
+   "times": [],
+   "days": 10
+  },
+  {
+   "name": "Spironolactone",
+   "means": "Spironolactone 25 mg tablet",
+   "times": [],
+   "days": 10
+  },
+  {
+   "name": "Metformin",
+   "means": "Metformin 500 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 14
+  }
+ ],
+ "rx02.jpg": [
+  {
+   "name": "Carvedilol",
+   "means": "Carvedilol 6.25 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Ramipril",
+   "means": "Ramipril 5 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Febuxostat",
+   "means": "Febuxostat 80 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Dolo",
+   "means": "Paracetamol 500 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 10
+  }
+ ],
+ "rx03.jpg": [
+  {
+   "name": "Carvedilol",
+   "means": "Carvedilol 6.25 mg tablet",
+   "times": [
+    "20:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Ramipril",
+   "means": "Ramipril 5 mg tablet",
+   "times": [],
+   "days": null
+  },
+  {
+   "name": "Zorvexin",
+   "means": null,
+   "times": [
+    "20:00"
+   ],
+   "days": null
+  }
+ ],
+ "rx04.jpg": [
+  {
+   "name": "Metformin",
+   "means": "Metformin 500 mg tablet",
+   "times": [],
+   "days": 14
+  },
+  {
+   "name": "Ramipril",
+   "means": "Ramipril 5 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 5
+  },
+  {
+   "name": "Atenolol",
+   "means": "Atenolol 50 mg tablet",
+   "times": [],
+   "days": 30
+  },
+  {
+   "name": "Pantocid",
+   "means": "Pantoprazole 40 mg tablet",
+   "times": [],
+   "days": null
+  }
+ ],
+ "rx05.jpg": [
+  {
+   "name": "Atenolol",
+   "means": "Atenolol 50 mg tablet",
+   "times": [],
+   "days": 5
+  },
+  {
+   "name": "Febuxostat",
+   "means": "Febuxostat 80 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Metformin",
+   "means": "Metformin 500 mg tablet",
+   "times": [
+    "20:00"
+   ],
+   "days": 5
+  }
+ ],
+ "rx06.jpg": [
+  {
+   "name": "Dolo",
+   "means": "Paracetamol 500 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 14
+  },
+  {
+   "name": "Omeprazole",
+   "means": "Omeprazole 20 mg capsule",
+   "times": [
+    "08:00"
+   ],
+   "days": 14
+  },
+  {
+   "name": "Atenolol",
+   "means": "Atenolol 50 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": null
+  },
+  {
+   "name": "Zorvexin",
+   "means": null,
+   "times": [],
+   "days": 10
+  }
+ ],
+ "rx07.jpg": [
+  {
+   "name": "Atenolol",
+   "means": "Atenolol 50 mg tablet",
+   "times": [],
+   "days": 10
+  },
+  {
+   "name": "Ramipril",
+   "means": null,
+   "times": [],
+   "days": null
+  },
+  {
+   "name": "Carvedilol",
+   "means": "Carvedilol 6.25 mg tablet",
+   "times": [
+    "08:00",
+    "20:00"
+   ],
+   "days": 10
+  }
+ ],
+ "rx08.jpg": [
+  {
+   "name": "Metformin",
+   "means": "Metformin 500 mg tablet",
+   "times": [
+    "08:00",
+    "20:00"
+   ],
+   "days": 30
+  },
+  {
+   "name": "Omeprazole",
+   "means": "Omeprazole 20 mg capsule",
+   "times": [],
+   "days": 14
+  },
+  {
+   "name": "Pantocid",
+   "means": "Pantoprazole 40 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Ramipril",
+   "means": null,
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": null
+  }
+ ],
+ "rx09.jpg": [
+  {
+   "name": "Metformin",
+   "means": "Metformin 500 mg tablet",
+   "times": [],
+   "days": 14
+  },
+  {
+   "name": "Febuxostat",
+   "means": "Febuxostat 80 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Zorvexin",
+   "means": null,
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 10
+  }
+ ],
+ "rx10.jpg": [
+  {
+   "name": "Omez",
+   "means": "Omeprazole 20 mg capsule",
+   "times": [
+    "20:00"
+   ],
+   "days": 14
+  },
+  {
+   "name": "Metformin",
+   "means": "Metformin 500 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 5
+  },
+  {
+   "name": "Dolo",
+   "means": "Paracetamol 500 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 14
+  },
+  {
+   "name": "Zorvexin",
+   "means": null,
+   "times": [],
+   "days": 30
+  }
+ ],
+ "rx11.jpg": [
+  {
+   "name": "Zorvexin",
+   "means": null,
+   "times": [],
+   "days": null
+  },
+  {
+   "name": "Dolo",
+   "means": "Paracetamol 500 mg tablet",
+   "times": [],
+   "days": 14
+  },
+  {
+   "name": "Omeprazole",
+   "means": "Omeprazole 20 mg capsule",
+   "times": [],
+   "days": 30
+  }
+ ],
+ "rx12.jpg": [
+  {
+   "name": "Pantocid",
+   "means": "Pantoprazole 40 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 14
+  },
+  {
+   "name": "Metformin",
+   "means": "Metformin 500 mg tablet",
+   "times": [],
+   "days": 5
+  },
+  {
+   "name": "Febuxostat",
+   "means": "Febuxostat 80 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 5
+  },
+  {
+   "name": "Zorvexin",
+   "means": null,
+   "times": [],
+   "days": 30
+  }
+ ]
+}

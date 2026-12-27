@@ -27,7 +27,7 @@
     <details id="typed">
       <summary>Type the details instead</summary>
       <form id="medform">
-        <label>Name, strength and form<input name="text" required placeholder="Ramipril 5 mg tablets" autocomplete="off"></label>
+        <label>Brand, or drug with strength<input name="text" required placeholder="Pantocid 40, or Ramipril 5 mg tablets" autocomplete="off"></label>
         <div class="pair">
           <label>MRP you paid, in ₹<input name="mrp" inputmode="decimal" autocomplete="off"></label>
           <label>Tablets for that price<input name="units" inputmode="numeric" autocomplete="off"></label>
@@ -42,7 +42,10 @@
 <main id="bag" hidden>
   <section class="ask">
     <h1>Check all your medicines together</h1>
-    <p class="lead">Two brands can hide the same drug. Add each medicine from the Medicine page, then copy the times and days from your prescription.</p>
+    <p class="lead">Two brands can hide the same drug. Photograph a printed prescription, or add each medicine from the Medicine page. Check every time and day against the paper.</p>
+    <label class="shoot"><input type="file" accept="image/*" id="rxphoto">Choose a printed prescription</label>
+    <p class="hint" id="rxnote"></p>
+    <div id="pages" hidden><p>Or try a made-up prescription Patram has already read</p><div class="thumbs"></div></div>
     <form id="bagform">
       <label>First day<input type="date" name="start" required></label>
       <div id="bagitems"></div>

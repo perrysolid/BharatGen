@@ -30,11 +30,17 @@ python app/server.py --patram mac --mac-model FOLDER  # photos, on an Apple comp
 ```
 Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
 
-**My medicines:** add several medicines to find the same drug hidden in two packs, total the saving, and download calendar reminders. The person copies times and days from their own prescription; the app never suggests a dose and does not check interactions.
+**Other brands and shops:** type or scan a brand to see others with the same composition, with their March 2025 MRPs, and open a shop's own page for today's price. The app does not scrape shops: Netmeds' terms forbid it, and 1mg, PharmEasy, Netmeds and Apollo ask robots to stay off their search pages. Brands whose release type is unclear are never called the same.
+
+**Printed prescriptions:** Patram reads the page, and a strength, schedule or duration is used only when it is printed beside its own medicine. The person checks every line. Handwriting is not supported. Score it with `python evaluate_prescriptions.py --live bf16`; not yet run.
+
+**My medicines:** add several medicines to find the same drug hidden in two packs, total the saving, and add reminders to Google Calendar or download them with alerts. The person copies times and days from their own prescription; the app never suggests a dose and does not check interactions.
 
 **Protein and food:** the app checks that a label's own numbers agree, works out the price of 25 g of protein, and ranks only packs with the same kind of protein. It cannot tell how much protein is really in the pack; only a laboratory can.
 
 ## Data
 - **Prices:** `data/janaushadhi_2026-12-27.csv`, all 2,453 products exported from the [official list](https://www.pmbi.co.in/ProductList.aspx) on 27 December 2026. 1,343 tablets and capsules parse to an exact composition; the rest are skipped, not guessed.
+- **Brands:** 13,309 tablets and capsules, built on first run by `scripts/import_brands.py` from a [public Kaggle set](https://www.kaggle.com/datasets/drowsyng/medicines-dataset) listed as Apache 2.0 and originally collected from netmeds.com. The table is not copied into this repository.
+- **Prescriptions:** 12 made-up pages with 42 medicines, drawn by `scripts/make_prescriptions.py`.
 - **Photos:** 49 from a [public Kaggle set](https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset) listed as MIT. Many look like shop photos, so they are downloaded and hash-checked, not copied here. 11 are for development and 38 for the test.
 - **Answers:** `eval/labels.csv` was drafted by an AI assistant from the photos and still needs checking by a person. The set's folder names are not used, because some are wrong.
