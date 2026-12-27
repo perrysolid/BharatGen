@@ -22,6 +22,16 @@ python evaluate.py                  # score saved readings, no GPU
 ```
 `kaggle/read_strips.ipynb` does the GPU part on Kaggle's free T4 x2.
 
+## The app
+```
+python app/server.py                                  # typed details; no model needed
+python app/server.py --patram bf16                    # photos, on a GPU
+python app/server.py --patram mac --mac-model FOLDER  # photos, on an Apple computer (4-bit community conversion, not yet tested)
+```
+Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
+
+**Protein and food:** the app checks that a label's own numbers agree, works out the price of 25 g of protein, and ranks only packs with the same kind of protein. It cannot tell how much protein is really in the pack; only a laboratory can.
+
 ## Data
 - **Prices:** `data/janaushadhi_2026-12-27.csv`, all 2,453 products exported from the [official list](https://www.pmbi.co.in/ProductList.aspx) on 27 December 2026. 1,343 tablets and capsules parse to an exact composition; the rest are skipped, not guessed.
 - **Photos:** 49 from a [public Kaggle set](https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset) listed as MIT. Many look like shop photos, so they are downloaded and hash-checked, not copied here. 11 are for development and 38 for the test.

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S Twin</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="brand">S Twin</p>
+  <nav aria-label="What to check">
+    <button data-tab="medicine" aria-pressed="true">Medicine</button>
+    <button data-tab="food" aria-pressed="false">Protein and food</button>
+  </nav>
+</header>
+
+<main id="medicine">
+  <section class="ask">
+    <h1>Find your medicine's cheaper twin</h1>
+    <p class="lead">Photograph the printed side of the strip. S Twin looks for the same drug, strength and form in the government's Jan Aushadhi price list.</p>
+    <label class="shoot"><input type="file" accept="image/*" id="photo">Choose a strip photo</label>
+    <p class="hint" id="modelnote"></p>
+    <div id="examples" hidden><p>Or try a strip Patram has already read</p><div class="thumbs"></div></div>
+    <details id="typed">
+      <summary>Type the details instead</summary>
+      <form id="medform">
+        <label>Name, strength and form<input name="text" required placeholder="Ramipril 5 mg tablets" autocomplete="off"></label>
+        <div class="pair">
+          <label>MRP you paid, in ₹<input name="mrp" inputmode="decimal" autocomplete="off"></label>
+          <label>Tablets for that price<input name="units" inputmode="numeric" autocomplete="off"></label>
+        </div>
+        <button class="go">Find the twin</button>
+      </form>
+    </details>
+  </section>
+  <section id="result" aria-live="polite"></section>
+</main>
+
+<main id="food" hidden>
+  <section class="ask">
+    <h1>See what the protein really costs</h1>
+    <p class="lead">Add two or more packs. S Twin checks each label's own numbers, then ranks packs that use the same kind of protein.</p>
+    <label class="shoot"><input type="file" accept="image/*" id="foodphoto">Choose a label photo</label>
+    <p class="hint" id="foodnote"></p>
+    <form id="foodform">
+      <label>Product<input name="product" required autocomplete="off"></label>
+      <div class="pair">
+        <label>Protein per 100 g<input name="protein_g_per_100g" inputmode="decimal"></label>
+        <label>Protein per serving, g<input name="protein_g_per_serving" inputmode="decimal"></label>
+        <label>Serving size, g<input name="serving_size_g" inputmode="decimal"></label>
+        <label>Net weight, g<input name="net_weight_g" inputmode="decimal"></label>
+        <label>MRP, ₹<input name="mrp_rupees" inputmode="decimal"></label>
+        <label>Servings in the pack<input name="servings_per_pack" inputmode="decimal"></label>
+        <label>Energy per 100 g, kcal<input name="energy_kcal_per_100g" inputmode="decimal"></label>
+        <label>Carbohydrate per 100 g<input name="carbohydrate_g_per_100g" inputmode="decimal"></label>
+        <label>Fat per 100 g<input name="fat_g_per_100g" inputmode="decimal"></label>
+      </div>
+      <label>Ingredients<textarea name="ingredients" rows="3" required></textarea></label>
+      <button class="go">Add this pack</button>
+    </form>
+  </section>
+  <section id="foodresult" aria-live="polite"></section>
+</main>
+
+<footer>
+  <p>S Twin compares what is printed. It does not test medicines or food, and it is not medical advice. Ask your doctor or pharmacist before changing any medicine.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

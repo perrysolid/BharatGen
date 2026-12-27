@@ -185,13 +185,31 @@ class Patram:
             y = self.model.generate(**x, max_new_tokens=max_tokens, do_sample=False)
         return self.processor.post_process_image_text_to_text(y[:, x["input_ids"].shape[1]:])[0].strip()
 
-    def read(self, path):
+    def read(self, path, prompts=PROMPTS, limits=MAX_TOKENS):
         image, out, seconds = prepare(path), {}, {}
-        for key, prompt in PROMPTS.items():
+        for key, prompt in prompts.items():
             t = time.perf_counter()
-            out[key] = self.ask(image, prompt, MAX_TOKENS[key])
+            out[key] = self.ask(image, prompt, limits[key])
             seconds[key] = round(time.perf_counter() - t, 2)
         return {**out, "seconds": seconds}
+
+
+class PatramMac(Patram):
+    """The community 4-bit MLX conversion, for Apple computers. Slower and less exact than bf16."""
+
+    def __init__(self, folder):
+        import sys
+        sys.path.insert(0, str(folder))
+        import patram_mlx
+        self.mlx, self.precision = patram_mlx, "mac 4bit"
+        self.model, self.processor = patram_mlx.PatramMLX(str(folder)), patram_mlx.load_processor(folder)
+
+    def ask(self, image, prompt, max_tokens):
+        text = self.processor.tokenizer.apply_chat_template(
+            [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": prompt}]}],
+            tokenize=False, add_generation_prompt=True)
+        x = self.processor(text=text, images=[image], return_tensors="pt")
+        return self.mlx.generate(self.model, self.processor, x, max_tokens).strip()
 
 
 def save_json(path, obj):

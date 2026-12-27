@@ -4,3 +4,4 @@ __pycache__/
 *.token
 eval/images/
 .DS_Store
+.playwright-mcp/
