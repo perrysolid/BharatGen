@@ -1,0 +1,15 @@
+{
+ "lines": 42,
+ "medicine_right": 30,
+ "medicine_wrong": 0,
+ "medicine_not_accepted": 4,
+ "should_not_accept": 8,
+ "rightly_not_accepted": 8,
+ "times_right": 39,
+ "times_wrong": 0,
+ "times_left_blank": 3,
+ "days_right": 38,
+ "days_wrong": 0,
+ "days_left_blank": 4,
+ "invented_lines": 2
+}

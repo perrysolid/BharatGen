@@ -32,7 +32,18 @@ Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
 
 **Other brands and shops:** type or scan a brand to see others with the same composition, with their March 2025 MRPs, and open a shop's own page for today's price. The app does not scrape shops: Netmeds' terms forbid it, and 1mg, PharmEasy, Netmeds and Apollo ask robots to stay off their search pages. Brands whose release type is unclear are never called the same.
 
-**Printed prescriptions:** Patram reads the page, and a strength, schedule or duration is used only when it is printed beside its own medicine. The person checks every line. Handwriting is not supported. Score it with `python evaluate_prescriptions.py --live bf16`; not yet run.
+**Printed prescriptions:** Patram reads the page, and a strength, schedule or duration is used only when it is printed beside its own medicine. The person checks every line. Handwriting is not supported. On 12 made-up pages (42 lines) read by Patram: 30 of 34 usable medicines accepted, all 8 unusable lines refused, and no wrong medicine, time or duration. Score it with `python evaluate_prescriptions.py`.
+
+**Second test set, 4-bit model:** 69 more photos were labelled and committed before Patram read them, and scored once with the code at commit 8826147 (`results/4bit_fresh_first_scoring_8826147.json`). Run `python evaluate.py --precision 4bit --split fresh`.
+
+| 69 new photos, 4-bit | One prompt, trusted | S Twin |
+|---|---|---|
+| Wrong cheaper medicine offered | 7 of 39 | **0 of 22** |
+| Unreadable packs refused | 9 of 18 | **18 of 18** |
+| Accepted but wrong | 12 of 59 | 2 of 33 |
+| Right offers found, of 35 possible | 32 | 22 |
+
+The two accepted mistakes are misspelled drug names, which matched nothing and led to no offer. The checks cost coverage: S Twin finds 22 of 35 possible offers.
 
 **Attack tests:** `python scripts/stress_match.py` changes every official product (wrong strength, dropped drug, swapped strengths, slow release flipped) and checks 13,309 real brands: 31,156 attempts, 0 wrong matches. `python scripts/stress_reader.py` corrupts Patram's real readings: with one of the three readings wrong, 0 of 315 mistakes are accepted. When two readings make the same mistake 38 of 124 are accepted, and when all three do 115 of 124 are. The checks cannot catch a mistake Patram makes the same way every time.
 

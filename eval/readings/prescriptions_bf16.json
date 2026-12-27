@@ -1,0 +1,98 @@
+{
+ "rx01.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 1    Date: 28/12/2026\nRx\n1. Tab. Pantocid 40 mg\nSOS    x 10 days\n2. Tab. Spironolactone 25 mg\n1-0-2    x 10 days\n3. Tab. Metformin 500 mg\n1-0-0    x 2 weeks\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Pantocid\", \"strength\": \"40 mg\", \"form\": \"Tab.\", \"schedule\": \"SOS\", \"duration\": \"10 days\"}, {\"name\": \"Spironolactone\", \"strength\": \"25 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-2\", \"duration\": \"10 days\"}, {\"name\": \"Metformin\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-0\", \"duration\": \"2 weeks\"}]}",
+  "seconds": {
+   "text": 35.06,
+   "fields": 34.55
+  }
+ },
+ "rx02.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 2    Date: 28/12/2026\nRx\n1. Tab. Carvedilol 6.25 mg    1-0-0    10 days\n2. Tab. Ramipril 5 mg    1-1-1    10 days\n3. Tab. Febuxostat 80 mg    1-0-0    10 days\n4. Tab. Dolo 500 mg    1-1-1    10 days\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Carvedilol\", \"strength\": \"6.25 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-0\", \"duration\": \"10 days\"}, {\"name\": \"Ramipril\", \"strength\": \"5 mg\", \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": \"10 days\"}, {\"name\": \"Feboxostat\", \"strength\": \"80 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-0\", \"duration\": \"10 days\"}, {\"name\": \"Dolo\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": \"10 days\"}]}",
+  "seconds": {
+   "text": 36.58,
+   "fields": 40.37
+  }
+ },
+ "rx03.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 3    Date: 28/12/2026\nRx\n1. Tab. Carvedilol 6.25 mg    0-0-1    10 days\n2. Tab. Ramipril 5 mg    1-0-2\n3. Tab. Zorvexin 10 mg    0-0-1\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Carvedilol\", \"strength\": \"6.25 mg\", \"form\": \"Tab.\", \"schedule\": \"0-0-1\", \"duration\": \"10 days\"}, {\"name\": \"Ramipril\", \"strength\": \"5 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-2\", \"duration\": null}, {\"name\": \"Zorvexin\", \"strength\": \"10 mg\", \"form\": \"Tab.\", \"schedule\": \"0-0-1\", \"duration\": null}]}",
+  "seconds": {
+   "text": 34.16,
+   "fields": 35.82
+  }
+ },
+ "rx04.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 4    Date: 28/12/2026\nRx\n1. Tab. Metformin 500 mg\nSOS    x 2 weeks\n2. Tab. Ramipril 5 mg\n1-0-0    x 5 days\n3. Tab. Atenolol 50 mg\nSOS    x 30 days\n4. Tab. Pantocid 40 mg\n1-0-2\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Metformin\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"SOS\", \"duration\": \"x 2 weeks\"}, {\"name\": \"Ramipril\", \"strength\": \"5 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-0\", \"duration\": \"x 5 days\"}, {\"name\": \"Atenolol\", \"strength\": \"50 mg\", \"form\": \"Tab.\", \"schedule\": \"SOS\", \"duration\": \"x 30 days\"}, {\"name\": \"Pantocid\", \"strength\": \"40 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-2\", \"duration\": null}]}",
+  "seconds": {
+   "text": 35.76,
+   "fields": 40.23
+  }
+ },
+ "rx05.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 5    Date: 28/12/2026\nRx\n1. Tab. Atenolol 50 mg    SOS    5 days\n2. Tab. Febuxostat 80 mg    1-1-1    10 days\n3. Tab. Metformin 500 mg    0-0-1    5 days\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Atenolol\", \"strength\": \"50 mg\", \"form\": \"Tab.\", \"schedule\": \"SOS\", \"duration\": \"5 days\"}, {\"name\": \"Feboxostat\", \"strength\": \"80 mg\", \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": \"10 days\"}, {\"name\": \"Metformin\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"0-0-1\", \"duration\": \"5 days\"}]}",
+  "seconds": {
+   "text": 33.98,
+   "fields": 35.63
+  }
+ },
+ "rx06.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 6    Date: 28/12/2026\nRx\n1. Tab. Dolo 500 mg    1-1-1    2 weeks\n2. Cap. Omeprazole 20 mg    1-0-0    2 weeks\n3. Tab. Atenolol 50 mg    1-1-1\n4. Tab. Zorvexin 10 mg    SOS    10 days\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Dolo\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": \"2 weeks\"}, {\"name\": \"Omeprazole\", \"strength\": \"20 mg\", \"form\": \"Cap.\", \"schedule\": \"1-0-0\", \"duration\": \"2 weeks\"}, {\"name\": \"Atenolol\", \"strength\": \"50 mg\", \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": null}, {\"name\": \"Zorvexin\", \"strength\": \"10 mg\", \"form\": \"Tab.\", \"schedule\": \"SOS\", \"duration\": \"10 days\"}]}",
+  "seconds": {
+   "text": 36.18,
+   "fields": 39.98
+  }
+ },
+ "rx07.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 7    Date: 28/12/2026\nRx\n1. Tab. Atenolol 50 mg\n1-0-2    x 10 days\n2. Tab. Ramipril\nSOS\n3. Tab. Carvedilol 6.25 mg\n1-0-1    x 10 days\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Atenolol\", \"strength\": \"50 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-2\", \"duration\": \"10 days\"}, {\"name\": \"Ramipril\", \"strength\": null, \"form\": \"Tab.\", \"schedule\": \"SOS\", \"duration\": null}, {\"name\": \"Carvedilol\", \"strength\": \"6.25 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-1\", \"duration\": \"10 days\"}]}",
+  "seconds": {
+   "text": 33.49,
+   "fields": 35.37
+  }
+ },
+ "rx08.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 8    Date: 28/12/2026\nRx\n1. Tab. Metformin 500 mg    1-0-1    30 days\n2. Cap. Omeprazole 20 mg    SOS    2 weeks\n3. Tab. Pantocid 40 mg    1-1-1    10 days\n4. Tab. Ramipril    1-1-1\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Metformin\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-1\", \"duration\": \"30 days\"}, {\"name\": \"Omeprazole\", \"strength\": \"20 mg\", \"form\": \"Cap.\", \"schedule\": \"SOS\", \"duration\": \"2 weeks\"}, {\"name\": \"Pantocid\", \"strength\": \"40 mg\", \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": \"10 days\"}, {\"name\": \"Ramipril\", \"strength\": null, \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": null}]}",
+  "seconds": {
+   "text": 35.64,
+   "fields": 39.55
+  }
+ },
+ "rx09.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 9    Date: 28/12/2026\nRx\n1. Tab. Metformin 500 mg    1-0-2    2 weeks\n2. Tab. Febuxostat 80 mg    1-1-1    10 days\n3. Tab. Zorvexin 10 mg    1-1-1    10 days\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Metformin\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-2\", \"duration\": \"2 weeks\"}, {\"name\": \"Febuxostat\", \"strength\": \"80 mg\", \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": \"10 days\"}, {\"name\": \"Zorvexin\", \"strength\": \"10 mg\", \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": \"10 days\"}]}",
+  "seconds": {
+   "text": 34.65,
+   "fields": 36.03
+  }
+ },
+ "rx10.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 10    Date: 28/12/2026\nRx\n1. Cap. Omez 20 mg\n0-0-1    x 2 weeks\n2. Tab. Metformin 500 mg\n1-0-0    x 5 days\n3. Tab. Dolo 500 mg\n1-1-1    x 2 weeks\n4. Tab. Zorvexin 10 mg\n1-0-2    x 30 days\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Omez\", \"strength\": \"20 mg\", \"form\": \"Cap.\", \"schedule\": \"0-0-1\", \"duration\": \"2 weeks\"}, {\"name\": \"Metformin\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-0\", \"duration\": \"5 days\"}, {\"name\": \"Dolo\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"1-1-1\", \"duration\": \"2 weeks\"}, {\"name\": \"Zorvexin\", \"strength\": \"10 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-2\", \"duration\": \"30 days\"}]}",
+  "seconds": {
+   "text": 36.86,
+   "fields": 40.17
+  }
+ },
+ "rx11.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 11    Date: 28/12/2026\nRx\n1. Tab. Zorvexin 10 mg    1-0-2\n2. Tab. Dolo 500 mg    SOS    2 weeks\n3. Cap. Omeprazole 20 mg    SOS    30 days\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Zorvexin\", \"strength\": \"10 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-2\", \"duration\": null}, {\"name\": \"Dolo\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"SOS\", \"duration\": \"2 weeks\"}, {\"name\": \"Omeprazole\", \"strength\": \"20 mg\", \"form\": \"Cap.\", \"schedule\": \"SOS\", \"duration\": \"30 days\"}]}",
+  "seconds": {
+   "text": 32.89,
+   "fields": 35.02
+  }
+ },
+ "rx12.jpg": {
+  "text": "SAMPLE CLINIC (made up)\nDr. Example, for testing only\nPatient: Test Person 12    Date: 28/12/2026\nRx\n1. Tab. Pantocid 40 mg    1-0-0    2 weeks\n2. Tab. Metformin 500 mg    1-0-2    5 days\n3. Tab. Febuxostat 80 mg    1-0-0    5 days\n4. Tab. Zorvexin 10 mg    SOS    30 days\nSynthetic page. Not a real prescription.",
+  "fields": "{\"medicines\": [{\"name\": \"Pantocid\", \"strength\": \"40 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-0\", \"duration\": \"2 weeks\"}, {\"name\": \"Metformin\", \"strength\": \"500 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-2\", \"duration\": \"5 days\"}, {\"name\": \"Febuxostat\", \"strength\": \"80 mg\", \"form\": \"Tab.\", \"schedule\": \"1-0-0\", \"duration\": \"5 days\"}, {\"name\": \"Zorvexin\", \"strength\": \"10 mg\", \"form\": \"Tab.\", \"schedule\": \"SOS\", \"duration\": \"30 days\"}]}",
+  "seconds": {
+   "text": 36.62,
+   "fields": 40.31
+  }
+ }
+}
