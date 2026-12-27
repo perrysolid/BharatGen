@@ -9,10 +9,10 @@ import json
 import os
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from .composition import FORMS, RELEASE, STRENGTH, Composition, Unparsed, _find, parse, to_mg
+from .composition import FORMS, RELEASE, SALTS, STRENGTH, Composition, Unparsed, _find, parse, to_mg
 
 MODEL = "bharatgenai/Patram1.5-7B"
 
@@ -128,6 +128,13 @@ def judge(raw):
         problems.append("the readings disagree about slow release")
     if _find(FORMS, seen) is None:
         problems.append("the form (tablet or capsule) was not found in the pack's text")
+    # Seen in testing: one drug's strength copied onto the other drug in a combination.
+    if len({i.mg for i in comp.ingredients}) < len(comp.ingredients) and len(STRENGTH.findall(title)) < len(comp.ingredients):
+        problems.append("the same strength was read for two drugs, and the name line does not confirm it")
+    if len(comp.ingredients) == 1 and comp.ingredients[0].salt is None:
+        salts = {SALTS[w] for w in re.findall(r"[a-z]+", title.lower()) if SALTS.get(w)} - set(comp.ingredients[0].name.split())
+        if salts and comp.ingredients[0].name in title.lower():
+            comp = Composition((replace(comp.ingredients[0], salt=sorted(salts)[0]),), comp.form)
     # The name line is an independent reading: whatever it states must agree.
     title_mg = set()
     for n, u in STRENGTH.findall(title):

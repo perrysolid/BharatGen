@@ -18,7 +18,7 @@ CAREFUL = {"warfarin", "levothyroxine", "phenytoin", "carbamazepine", "oxcarbaze
            "divalproex", "valproic acid", "lithium carbonate", "digoxin", "cyclosporine", "tacrolimus",
            "sirolimus", "everolimus", "mycophenolate mofetil", "theophylline", "methotrexate", "lamotrigine", "levetiracetam",
            "topiramate", "phenobarbitone", "phenobarbital", "acenocoumarol", "flecainide", "azathioprine",
-           "misoprostol", "mifepristone"}
+           "misoprostol", "mifepristone", "dabigatran", "rivaroxaban", "apixaban", "edoxaban"}
 # Salts of these are not interchangeable, so an unstated salt cannot be ignored.
 SALT_MATTERS = {"metoprolol", "diclofenac"}
 

@@ -1,6 +1,6 @@
 # S Twin: same medicine, less money, with proof
 
-Track 4, Built for Bharat. **Draft: every result marked PENDING is waiting for the Patram run.**
+Track 4, Built for Bharat. **Draft: items marked PENDING are not finished.**
 
 ## Problem
 A brand-name strip and a Jan Aushadhi generic can hold the same drug at very different prices. The proof is printed on the strip, but in small technical words: salt, strength, release type. A patient cannot easily tell a true match from a near miss, and a near miss can harm. S Twin reads the strip and answers only when it can show why.
@@ -19,12 +19,23 @@ The app also checks a list of medicines for the same drug in two packs, makes ca
 - **Baseline:** the same Patram model with one prompt and every answer trusted.
 - **Re-run it:** `python evaluate.py` scores saved readings without a GPU; `--live bf16` reads every photo again.
 
-| 38 test photos | One prompt, trusted | S Twin |
+**38 test photos, full precision, scored once on code locked beforehand (commit `1da81d0`):**
+
+| | One prompt, trusted | S Twin |
 |---|---|---|
-| Compositions accepted, and right | PENDING | PENDING |
-| Silent errors | PENDING | PENDING |
-| Unreadable photos refused | PENDING | PENDING |
-| Seconds per photo, full / 4-bit | PENDING | PENDING |
+| Compositions accepted | 32 | 23 |
+| Accepted but wrong (silent errors) | **7** | **1** |
+| Correct twins offered, of 18 possible | 17 | 14 |
+| Wrong offers | 2 | 1 |
+| Unreadable photos refused, of 9 | 6 | 8 |
+
+Median time was 84 s a photo on two T4 GPUs, for three questions. 4-bit: PENDING.
+
+**What went wrong.** On one box, Patram copied metformin's 500 mg onto linagliptin in two readings, so the cross-check agreed with itself. No twin was offered for it. The one wrong offer was the right medicine, dabigatran, shown as "same" when it should have said "ask your doctor".
+
+**After seeing these errors** we added a check for each. The same photos now give 22 accepted, 0 silent errors, 14 twins and 9 of 9 refusals. `evaluate.py` prints these later numbers. They are not a fair test, because we had seen the photos; the table above is.
+
+**The cost of caution:** 4 real twins were missed. In most, Patram's word-for-word reading came back empty, repeated the brand name or skipped a strength, so the code had nothing to confirm the answer with.
 
 Public benchmark: PENDING.
 

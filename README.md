@@ -4,7 +4,7 @@
 
 Built on [Patram 1.5 7B](https://huggingface.co/bharatgenai/Patram1.5-7B) for the Patram Innovision Hackathon, Track 4.
 
-Status: matcher, reader, answer key and evaluation are written and unit-tested. **Patram has not been run on the photos yet, so there are no accuracy results.**
+**Result on 38 test photos:** checking Patram's readings cut wrong accepted answers from 7 to 1, scored once on locked code. Later fixes bring that to 0 on the same photos, which is not a fair test. See [the write-up](docs/writeup.md).
 
 ## How it works
 1. Patram reads the strip three ways: the medicine-name line, all the small print word for word, and the fields as JSON.

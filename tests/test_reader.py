@@ -45,3 +45,18 @@ def test_colouring_is_not_a_drug_but_a_missing_strength_still_refuses():
     assert judge(raw(*t, [drug, I("Ferric oxide (Yellow) USP-NF", None, None)])).accepted
     assert not judge(raw(*t, [drug, I("Domperidone", None, None)])).accepted
     assert not judge(raw(*t, [I("Titanium Dioxide IP", None, None)])).accepted
+
+
+def test_strength_copied_onto_the_second_drug_is_refused():
+    both = [I("Linagliptin", "500"), I("Metformin HCl", "500")]
+    body = "Each tablet contains 500 mg Metformin HCl and 500 mg Linagliptin"
+    assert not judge(raw("Linagliptin & Metformin HCl Tablets", body, both)).accepted
+    ok = [I("Amlodipine", "5"), I("Enalapril Maleate", "5")]
+    assert judge(raw("Amlodipine 5 mg and Enalapril Maleate 5 mg Tablets", "Amlodipine 5 mg Enalapril Maleate 5 mg", ok)).accepted
+
+
+def test_salt_in_the_name_line_is_kept():
+    r = judge(raw("Dabigatran Etexilate Capsules", "Dabigatran Etexilate 110 mg", [I("Dabigatran", "110")], form="capsule"))
+    assert r.accepted and r.composition.ingredients[0].salt == "etexilate"
+    r = judge(raw("Potassium Chloride Tablets", "Potassium Chloride 600 mg", [I("Potassium Chloride", "600")]))
+    assert r.composition.ingredients[0].salt is None
