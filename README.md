@@ -30,6 +30,8 @@ python app/server.py --patram mac --mac-model FOLDER  # photos, on an Apple comp
 ```
 Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
 
+**My medicines:** add several medicines to find the same drug hidden in two packs, total the saving, and download calendar reminders. The person copies times and days from their own prescription; the app never suggests a dose and does not check interactions.
+
 **Protein and food:** the app checks that a label's own numbers agree, works out the price of 25 g of protein, and ranks only packs with the same kind of protein. It cannot tell how much protein is really in the pack; only a laboratory can.
 
 ## Data

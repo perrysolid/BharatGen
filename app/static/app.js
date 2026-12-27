@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const rupees = n => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
-let status = {}, foods = [], turn = 0;
+let status = {}, foods = [], bag = [], turn = 0;
 
 // All page text goes through textContent, so nothing printed on a pack can become code.
 function el(tag, props = {}, ...kids) {
@@ -46,6 +46,41 @@ const HEAD = {
   UNREAD: () => 'Not sure enough to answer',
 };
 
+// The same wording the server's parser accepts.
+const asText = d => d.read_as.ingredients.map(i => i.replace('(slow release)', '(SR)').replace('(stomach-protected)', '(GR)')).join(' and ') + ' ' + d.read_as.form;
+
+function drawBag() {
+  $('#bagitems').replaceChildren(...bag.map((m, i) => {
+    const field = (label, name, props = {}) => el('label', {}, label, el('input', { value: m[name] ?? '', oninput: e => { m[name] = e.target.value; bagHint(); }, autocomplete: 'off', ...props }));
+    return el('fieldset', { className: 'dose' }, el('legend', { textContent: cap(m.title) }),
+      el('div', { className: 'pair' }, field('Times', 'times', { placeholder: '08:00, 20:00' }), field('Tablets each time', 'tablets', { inputMode: 'decimal' }), field('Number of days', 'days', { inputMode: 'numeric' })),
+      el('button', { type: 'button', textContent: 'Remove', onclick: () => { bag.splice(i, 1); drawBag(); } }));
+  }));
+  $('#bagform .go').hidden = !bag.length;
+  document.querySelector('[data-tab=bag]').textContent = bag.length ? `My medicines (${bag.length})` : 'My medicines';
+  bagHint();
+}
+
+// Also clears an old result, so reminders with outdated times cannot be downloaded.
+function bagHint() {
+  turn++;
+  $('#bagresult').replaceChildren(el('p', { className: 'empty', textContent: bag.length ? 'Press “Check my medicines” when the list is complete.' : 'No medicines added yet. Find one on the Medicine page, then press “Add to my medicines”.' }));
+}
+
+function drawBagResult(d) {
+  const box = $('#bagresult'), name = i => cap(d.items[i].title);
+  box.replaceChildren(el('div', { className: 'group ' + (d.repeats.length ? 'UNREAD' : 'SAME') }, el('h2', { textContent: d.repeats.length ? 'The same drug appears more than once' : 'No drug appears twice' }),
+    ...d.repeats.map(r => el('p', { textContent: `${cap(r.drug)} is in: ${r.at.map(name).join('; ')}. Ask your doctor or pharmacist whether you should take both.` })),
+    el('p', { className: 'hint', textContent: 'This looks only for repeated drugs. It does not check whether different medicines are safe together.' })));
+  if (d.counted) box.append(el('div', { className: 'group' }, el('h2', { textContent: `Twins could save ${rupees(d.saving)}` }), el('p', { textContent: `Over the days you entered, for the ${d.counted} of ${d.items.length} medicines with a confirmed twin and a price.` })));
+  if (d.calendar) {
+    const url = URL.createObjectURL(new Blob([d.calendar], { type: 'text/calendar' }));
+    box.append(el('div', { className: 'group' }, el('h2', { textContent: 'Reminders' }), list(d.items.filter(x => x.last_day).map(x => `${cap(x.title)}: last day ${x.last_day}`)),
+      el('p', { textContent: 'Open this file on your phone to add the reminders to its calendar. Check the times against your prescription first.' }),
+      el('button', { type: 'button', className: 'plain', textContent: 'Download reminders', onclick: () => el('a', { href: url, download: 'medicine-reminders.ics' }).click() })));
+  }
+}
+
 function slip(d) {
   const text = [`My medicine: ${d.read_as.ingredients.join(' + ')}, ${d.read_as.form}`,
     `On the Jan Aushadhi list: ${d.twin.name}`, `Code ${d.twin.code}, pack ${d.twin.pack}, MRP ${rupees(d.twin.mrp)} (list of ${d.list_date})`,
@@ -88,10 +123,19 @@ function drawMedicine(d, photo) {
     f.onsubmit = e => {
       e.preventDefault();
       const v = Object.fromEntries(new FormData(f));
-      const text = d.read_as.ingredients.map(i => i.replace('(slow release)', '(SR)').replace('(stomach-protected)', '(GR)')).join(' and ') + ' ' + d.read_as.form;
-      run($('#result'), () => post('/api/medicine', { text, ...v }), x => drawMedicine({ ...x, source: d.source, raw: d.raw }, photo), 'Comparing');
+      run($('#result'), () => post('/api/medicine', { text: asText(d), ...v }), x => drawMedicine({ ...x, source: d.source, raw: d.raw }, photo), 'Comparing');
     };
     box.append(f);
+  }
+  if (d.read_as && d.decision !== 'UNREAD') {
+    const add = el('button', { type: 'button', className: 'plain', textContent: 'Add to my medicines' });
+    add.onclick = () => {
+      bag.push({ title: `${d.read_as.ingredients.join(' + ')}, ${d.read_as.form}`, text: asText(d), mrp: d.mrp, units: d.units });
+      drawBag();
+      add.textContent = 'Added to my medicines';
+      add.disabled = true;
+    };
+    box.append(add);
   }
   if (d.twin) box.append(slip(d));
   $('#result').replaceChildren(...box.childNodes);
@@ -149,8 +193,17 @@ $('#foodform').onsubmit = async e => {
   } catch (err) { $('#foodresult').replaceChildren(el('p', { className: 'error', textContent: err.message })); }
 };
 
+$('#bagform').elements.start.oninput = bagHint;
+$('#bagform').onsubmit = e => {
+  e.preventDefault();
+  run($('#bagresult'), () => post('/api/bag', { start: e.target.elements.start.value, items: bag }), drawBagResult, 'Checking');
+};
+
 (async () => {
   emptyFood();
+  const now = new Date();
+  $('#bagform').elements.start.value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  drawBag();
   status = await (await fetch('/api/status')).json();
   $('#result').replaceChildren(el('p', { className: 'empty', textContent: `Your answer will appear here, beside the official price it came from. ${status.products.toLocaleString('en-IN')} tablets and capsules can be matched, using the list of ${status.list_date}.` }));
   if (!status.patram) {

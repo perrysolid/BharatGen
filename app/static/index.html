@@ -12,7 +12,8 @@
   <p class="brand">S Twin</p>
   <nav aria-label="What to check">
     <button data-tab="medicine" aria-pressed="true">Medicine</button>
-    <button data-tab="food" aria-pressed="false">Protein and food</button>
+    <button data-tab="bag" aria-pressed="false">My medicines</button>
+    <button data-tab="food" aria-pressed="false">Food</button>
   </nav>
 </header>
 
@@ -36,6 +37,20 @@
     </details>
   </section>
   <section id="result" aria-live="polite"></section>
+</main>
+
+<main id="bag" hidden>
+  <section class="ask">
+    <h1>Check all your medicines together</h1>
+    <p class="lead">Two brands can hide the same drug. Add each medicine from the Medicine page, then copy the times and days from your prescription.</p>
+    <form id="bagform">
+      <label>First day<input type="date" name="start" required></label>
+      <div id="bagitems"></div>
+      <button class="go">Check my medicines</button>
+    </form>
+    <p class="hint">This list disappears when you close the page.</p>
+  </section>
+  <section id="bagresult" aria-live="polite"></section>
 </main>
 
 <main id="food" hidden>

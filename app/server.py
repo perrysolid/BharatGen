@@ -10,16 +10,18 @@ import argparse
 import csv
 import io
 import json
+import re
 import sys
 import threading
 import time
+from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from stwin import food, reader                                # noqa: E402
+from stwin import bag, food, reader                           # noqa: E402
 from stwin.composition import Unparsed, parse                 # noqa: E402
 from stwin.match import find, load                            # noqa: E402
 
@@ -99,6 +101,39 @@ def compare_foods(d):
                 left_out=[dict(index=int(n), why=w) for n, w in left_out.items()])
 
 
+def check_bag(d):
+    items = d.get("items")
+    if not isinstance(items, list) or not 0 < len(items) <= 20:
+        raise BadRequest("Add between 1 and 20 medicines")
+    try:
+        start = date.fromisoformat(str(d.get("start")))
+    except ValueError:
+        raise BadRequest("Choose the first day")
+    comps, rows, events = [], [], []
+    for x in items:
+        try:
+            comp = parse(str(x.get("text") or "")[:400])
+        except Unparsed as e:
+            raise BadRequest(f"Cannot use one of the medicines: {e}")
+        times = sorted(set(re.findall(r"[^\s,]+", str(x.get("times") or ""))))
+        if len(times) > 12 or not all(bag.TIME.fullmatch(t) for t in times):
+            raise BadRequest("Write times like 08:00, 20:00")
+        tablets, days = number(x.get("tablets")), number(x.get("days"))
+        if days and (days != int(days) or days > 366) or tablets and tablets > 20:
+            raise BadRequest("Check the number of days and tablets")
+        r = find(comp, PRODUCTS, number(x.get("mrp")), number(x.get("units")))
+        title = f"{' + '.join(map(str, comp.ingredients))}, {comp.form}"
+        full = bool(times and tablets and days)
+        rows.append(dict(title=title, decision=r.decision, last_day=full and bag.last_day(start, int(days)).strftime("%d %B %Y"),
+                         saving=bag.course_saving(r, tablets * len(times), days) if full else None))
+        if full:
+            events.append((title, tablets, times, int(days)))
+        comps.append(comp)
+    known = [r["saving"] for r in rows if r["saving"] is not None]
+    return dict(items=rows, repeats=[dict(drug=n, at=at) for n, at in bag.repeats(comps)], counted=len(known),
+                saving=round(sum(known), 2), calendar=bag.calendar(events, start) if events else None)
+
+
 class Examples:
     """Photos already read by Patram, for trying the app without a GPU."""
 
@@ -170,6 +205,8 @@ def make_handler(patram, examples):
                     return self.reply(medicine_from(raw, f"saved Patram reading, {examples.precision}"))
                 if url.path == "/api/food":
                     return self.reply(label_out(typed_label(d)))
+                if url.path == "/api/bag":
+                    return self.reply(check_bag(d))
                 if url.path == "/api/compare":
                     return self.reply(compare_foods(d))
                 self.reply(dict(error="Not found"), code=404)
