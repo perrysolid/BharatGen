@@ -7,7 +7,7 @@ silently move to another. Handwriting is outside what has been tested.
 import re
 
 from .brands import resolve
-from .composition import Unparsed
+from .composition import RELEASE, SALTS, STRENGTH, Unparsed, _find
 from .reader import first_json
 
 PROMPTS = {
@@ -31,6 +31,23 @@ UNITS = {"day": 1, "days": 1, "week": 7, "weeks": 7}
 
 def _flat(s):
     return re.sub(r"\s+", "", str(s or "").lower())
+
+
+def _find_whole(value, text):
+    """Positions of a printed value, spaces ignored, never inside a longer number or word: 5 mg is not in 6.25 mg."""
+    chars = _flat(value)
+    if not chars:
+        return []
+    body = r"\s*".join(re.escape(c) for c in chars)
+    before = r"(?<![\d.])(?<!\d[-/])" if chars[0].isdigit() else r"(?<![a-z])" if chars[0].isalpha() else ""
+    after = r"(?![\d½]|[./-]\d)" if chars[-1].isdigit() else r"(?![a-z])" if chars[-1].isalpha() else ""
+    return [m.span() for m in re.finditer(before + body + after, text)]
+
+
+# Words that may stand between a name and its strength without changing which medicine it is.
+PLAIN = {"tab", "tabs", "tablet", "tablets", "cap", "caps", "capsule", "capsules", "ip", "bp", "usp", "i", "p", "x", "sos", "for", "days", "day",
+         *CODES, *SALTS}
+MANY = {"strength": STRENGTH, "times": re.compile(r"[\d½/.]+\s*-\s*[\d½/.]+\s*-\s*[\d½/.]+"), "days": re.compile(r"\d+\s*(?:days?|weeks?)\b")}
 
 
 def schedule(text):
@@ -57,9 +74,10 @@ def judge(raw, brands, products):
     except ValueError:
         return []
     meds = [m for m in meds if isinstance(m, dict) and str(m.get("name") or "").strip()] if isinstance(meds, list) else []
-    page = _flat(raw["text"])
+    page = raw["text"].lower()
     names = [_flat(m["name"]) for m in meds]
-    at = [page.find(n) for n in names]
+    spots = [_find_whole(n, page) for n in names]
+    starts = [s[0][0] for s in spots if s]
     out = []
     for i, m in enumerate(meds):
         name, strength = str(m["name"]).strip(), str(m.get("strength") or "").strip()
@@ -67,20 +85,30 @@ def judge(raw, brands, products):
         item = dict(written=" ".join(filter(None, [written, m.get("form")])), status="unread", text=None, times=[], tablets=None, days=None,
                     choices=[], problems=[], unsure=False)
         out.append(item)
-        if at[i] < 0:
+        if not spots[i]:
             item["problems"].append("the name was not found in the second reading")
             continue
-        if page.count(names[i]) > 1:
+        if len(spots[i]) > 1:
             item["problems"].append("this name appears more than once on the page")
             continue
-        own = page[at[i]:min([p for p in at if p > at[i]], default=len(page))]
-        if strength and _flat(strength) not in own:
+        start, end = spots[i][0]
+        own = page[start:min([p for p in starts if p > start], default=len(page))]
+        rest = own[end - start:]
+        # If a table was transcribed column by column, the last name is followed by every line's values.
+        many = {k: len({_flat(m.group()) for m in p.finditer(own)}) > 1 for k, p in MANY.items()}
+        here = _find_whole(strength, own)
+        if strength and (not here or many["strength"]):
             item["problems"].append("the strength was not confirmed beside this name")
+            continue
+        gap = own[end - start:here[0][0]] if here and here[0][0] >= end - start else re.split(r"[\d\n]", rest)[0]
+        extra = [w for w in re.findall(r"[a-z]+", gap) if w not in PLAIN]
+        if extra or _find(RELEASE, own) != _find(RELEASE, written):
+            item["problems"].append("more words are printed beside this name, so it may be a different medicine")
             continue
         for part, value in (("times", m.get("schedule")), ("days", m.get("duration"))):
             if not value:
                 item["problems"].append(f"no {part} printed")
-            elif _flat(value) not in own:
+            elif many[part] or not _find_whole(value, own):
                 item["problems"].append(f"the {part} were not confirmed beside this name")
             elif part == "times":
                 item["times"], item["tablets"] = schedule(value)

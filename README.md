@@ -34,6 +34,8 @@ Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
 
 **Printed prescriptions:** Patram reads the page, and a strength, schedule or duration is used only when it is printed beside its own medicine. The person checks every line. Handwriting is not supported. Score it with `python evaluate_prescriptions.py --live bf16`; not yet run.
 
+**Attack tests:** `python scripts/stress_match.py` changes every official product (wrong strength, dropped drug, swapped strengths, slow release flipped) and checks 13,309 real brands: 31,156 attempts, 0 wrong matches. `python scripts/stress_reader.py` corrupts Patram's real readings: with one of the three readings wrong, 0 of 315 mistakes are accepted. When two readings make the same mistake 38 of 124 are accepted, and when all three do 115 of 124 are. The checks cannot catch a mistake Patram makes the same way every time.
+
 **My medicines:** add several medicines to find the same drug hidden in two packs, total the saving, and add reminders to Google Calendar or download them with alerts. The person copies times and days from their own prescription; the app never suggests a dose and does not check interactions.
 
 **Protein and food:** the app checks that a label's own numbers agree, works out the price of 25 g of protein, and ranks only packs with the same kind of protein. It cannot tell how much protein is really in the pack; only a laboratory can.

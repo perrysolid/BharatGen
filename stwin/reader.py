@@ -93,6 +93,13 @@ def _squash(s):
     return re.sub(r"[^a-z0-9.]", "", s.lower())
 
 
+def _has_word(word, text):
+    """Whole-word start only: 'omeprazole' must not be found inside 'esomeprazole', or after 'S(-)'."""
+    text = re.sub(r"-\s*\n\s*", "", text.lower())
+    return any(not re.search(r"(?:^|[^a-z])(?:s|r|es|levo|dex|dextro)[\s()\-]+$", text[:m.start()])
+               for m in re.finditer(rf"(?<![a-z]){re.escape(word)}", text))
+
+
 def _number(v):
     m = re.search(r"\d+(?:\.\d+)?", str(v or "").replace(",", ""))
     return float(m.group()) if m else None
@@ -107,7 +114,6 @@ def judge(raw):
         return Reading(None, [str(e)])
     problems = []
     title, seen = raw["title"], raw["title"] + "\n" + raw["text"]
-    flat = _squash(seen)
     amounts = set()
     for n, u in STRENGTH.findall(seen):
         try:
@@ -117,7 +123,7 @@ def judge(raw):
     printed = [str(i.get("name")) for i in data["ingredients"] if i.get("strength")]
     for p in printed:
         words = re.findall(r"[a-z]{4,}", p.lower())
-        if not words or not all(w in flat for w in words):
+        if not words or not all(_has_word(w, seen) for w in words):
             problems.append(f"the drug name {p!r} was not found in the pack's text")
     for i in comp.ingredients:
         if i.mg not in amounts:
@@ -126,8 +132,8 @@ def judge(raw):
     slow_read = any(i.release == "prolonged" for i in comp.ingredients)
     if slow_seen != slow_read:
         problems.append("the readings disagree about slow release")
-    if _find(FORMS, seen) is None:
-        problems.append("the form (tablet or capsule) was not found in the pack's text")
+    if not re.search(r"\bcap(?:s|sules?)?\b" if "capsule" in comp.form else r"\btab(?:s|lets?)?\b", seen, re.I):
+        problems.append(f"the form ({comp.form}) was not found in the pack's text")
     # Seen in testing: one drug's strength copied onto the other drug in a combination.
     if len({i.mg for i in comp.ingredients}) < len(comp.ingredients) and len(STRENGTH.findall(title)) < len(comp.ingredients):
         problems.append("the same strength was read for two drugs, and the name line does not confirm it")
