@@ -15,9 +15,9 @@
  "stwin": {
   "photos": 69,
   "readable": 51,
-  "accepted": 33,
+  "accepted": 31,
   "accepted_right": 31,
-  "silent_errors": 2,
+  "silent_errors": 0,
   "offers": 22,
   "wrong_offers": 0,
   "right_offers": 22,

@@ -45,3 +45,23 @@ def test_mirror_image_drugs_are_not_confused(read, printed):
 
 def test_form_must_be_printed():
     assert not strip("Omeprazole", "Omeprazole 20 mg Tablets", form="capsule").accepted
+
+
+def test_misspelled_drug_is_refused():
+    assert not strip("Amloclodipine", "Amloclodipine 20 mg Tablets").accepted
+
+
+def test_special_form_must_be_printed():
+    assert not strip("Omeprazole", "Omeprazole 20 mg Tablets", form="orally disintegrating tablet").accepted
+    assert not strip("Omeprazole", "Omeprazole 20 mg Orally Disintegrating Tablets").accepted
+
+
+def test_benchmark_scoring():
+    from benchmark_cord import amount, checked, one_prompt
+    assert amount("Rp 45.500") == amount("45,500") == amount("45,500.00") == 45500 and amount("") is None
+    fields = '{"total": "45,500"}'
+    assert one_prompt(dict(fields=fields)) == 45500
+    assert checked(dict(fields=fields, text="Sub Total 40,000\nTOTAL 45,500\nCash 50,000")) == 45500
+    assert checked(dict(fields=fields, text="TOTAL\n45.500")) == 45500
+    assert checked(dict(fields=fields, text="Sub Total 45,500\nCash 45,500")) is None
+    assert checked(dict(fields=fields, text="TOTAL 145,500")) is None

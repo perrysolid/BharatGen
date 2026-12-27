@@ -93,6 +93,10 @@ def _squash(s):
     return re.sub(r"[^a-z0-9.]", "", s.lower())
 
 
+KNOWN = set((Path(__file__).parent.parent / "data" / "drug_names.txt").read_text(encoding="utf-8").split("\n")) - {""}
+SPECIAL = {"orally disintegrating": r"disintegrat|dissolving|\bodt\b", "dispersible": r"dispersible|\btab(?:let)?s?\s*dt\b", "sublingual": r"sub[\s-]*lingual", "effervescent": r"effervescent"}
+
+
 def _has_word(word, text):
     """Whole-word start only: 'omeprazole' must not be found inside 'esomeprazole', or after 'S(-)'."""
     text = re.sub(r"-\s*\n\s*", "", text.lower())
@@ -134,6 +138,12 @@ def judge(raw):
         problems.append("the readings disagree about slow release")
     if not re.search(r"\bcap(?:s|sules?)?\b" if "capsule" in comp.form else r"\btab(?:s|lets?)?\b", seen, re.I):
         problems.append(f"the form ({comp.form}) was not found in the pack's text")
+    for word, pat in SPECIAL.items():
+        if (word in comp.form) != bool(re.search(pat, seen, re.I)):
+            problems.append(f"the readings disagree about whether this is {word}")
+    # Seen in testing: 'amloclodipine' and 'varfarin', misread the same way twice.
+    for name in sorted(comp.names - KNOWN):
+        problems.append(f"{name} is not a drug name on the lists this app knows, so it may be misread")
     # Seen in testing: one drug's strength copied onto the other drug in a combination.
     if len({i.mg for i in comp.ingredients}) < len(comp.ingredients) and len(STRENGTH.findall(title)) < len(comp.ingredients):
         problems.append("the same strength was read for two drugs, and the name line does not confirm it")
