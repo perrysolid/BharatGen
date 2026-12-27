@@ -37,3 +37,11 @@ def test_invented_drug_and_bad_json_are_refused():
 def test_invented_price_is_dropped():
     r = judge(raw("Ramipril Tablets IP 5 mg", "Ramipril IP 5 mg", [I("Ramipril", "5")], mrp_rupees="120"))
     assert r.accepted and r.mrp is None
+
+
+def test_colouring_is_not_a_drug_but_a_missing_strength_still_refuses():
+    t = ("Pantoprazole Sodium IP", "Each enteric coated tablet contains Pantoprazole 40 mg Ferric oxide Sodium")
+    drug = I("Pantoprazole Sodium", "40", r="enteric coated")
+    assert judge(raw(*t, [drug, I("Ferric oxide (Yellow) USP-NF", None, None)])).accepted
+    assert not judge(raw(*t, [drug, I("Domperidone", None, None)])).accepted
+    assert not judge(raw(*t, [I("Titanium Dioxide IP", None, None)])).accepted

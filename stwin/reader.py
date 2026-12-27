@@ -37,6 +37,9 @@ PROMPTS = {
         "coated, otherwise null. form: such as tablet, capsule or orally disintegrating tablet. "
         "Use null for anything that is not printed or cannot be read. Reply with the JSON only."),
 }
+# Colours and fillers printed in the composition. Skipped only when no strength is given.
+NOT_DRUGS = re.compile(r"\b(?:ferric oxide|iron oxide|oxides? of iron|titanium dioxide|sunset yellow|tartrazine|indigo carmine|"
+                       r"brilliant blue|erythrosine|quinoline yellow|ponceau|excipients?|colou?rs?)\b", re.I)
 MAX_TOKENS = {"title": 120, "text": 700, "fields": 350}
 
 
@@ -66,6 +69,9 @@ def fields_to_composition(d):
     """Build the composition from the JSON alone, with no cross-checks."""
     items = d.get("ingredients")
     if not isinstance(items, list) or not items or not all(isinstance(i, dict) for i in items):
+        raise Unparsed("no ingredients were read")
+    items = [i for i in items if i.get("strength") or not NOT_DRUGS.search(str(i.get("name") or ""))]
+    if not items:
         raise Unparsed("no ingredients were read")
     parts = []
     for i in items:
@@ -108,7 +114,7 @@ def judge(raw):
             amounts.add(to_mg(n, u))
         except Unparsed:
             pass
-    printed = [str(i.get("name")) for i in data["ingredients"]]
+    printed = [str(i.get("name")) for i in data["ingredients"] if i.get("strength")]
     for p in printed:
         words = re.findall(r"[a-z]{4,}", p.lower())
         if not words or not all(w in flat for w in words):
