@@ -172,7 +172,10 @@ class Patram:
         quant = {"8bit": dict(load_in_8bit=True),
                  "4bit": dict(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16)}
         if precision in quant:
-            opts["quantization_config"] = BitsAndBytesConfig(**quant[precision])
+            # Patram casts pixels to the type of its first vision weight, so the vision part must stay
+            # uncompressed: a 4-bit weight is stored as bytes, which breaks the photo.
+            keep = ["model.vision_tower", "model.adapter", "lm_head"]
+            opts["quantization_config"] = BitsAndBytesConfig(llm_int8_skip_modules=keep, **quant[precision])
         self.model = AutoModelForImageTextToText.from_pretrained(
             model, torch_dtype=torch.bfloat16, device_map="auto", **opts).eval()
         self.device = self.model.get_input_embeddings().weight.device
