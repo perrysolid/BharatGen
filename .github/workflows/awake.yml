@@ -1,0 +1,12 @@
+# The free server sleeps after 15 quiet minutes. This opens the site now and then so visitors wait less.
+name: Keep the demo awake
+on:
+  schedule: [{ cron: "*/10 * * * *" }]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS -m 100 --retry 1 -o /dev/null https://s-twin-bharat.onrender.com/api/status

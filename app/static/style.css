@@ -160,3 +160,7 @@ img.word { height: 9rem; max-width: 100%; object-fit: contain; background: #fff;
 @media (min-width: 52.01rem) { footer { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; } }
 #words .thumbs button { aspect-ratio: auto; background: #fff; padding: .4rem; }
 #shape { height: min(24rem, 46svh); }
+.row .shops { grid-column: 1 / -1; margin-top: .4rem; } .shops a.button { padding: .3rem .75rem; margin-bottom: .2rem; border-radius: 99px; }
+#result .buying { margin-top: 1rem; } .buying .best { background: #e0f1ea; padding-inline: .9rem; margin-inline: -.9rem; border-radius: .5rem; }
+.fact { background: #fff; border-radius: .6rem; padding: 1rem 1.2rem; max-width: 34rem; min-height: 7rem; margin-top: 1rem; } .fact p { font-size: 1.2rem; margin: 0; animation: come .5s; }
+@keyframes come { from { opacity: 0; } }

@@ -131,4 +131,4 @@ def alternatives(comp, brands, limit=5):
 def shop_links(comp):
     slow = any(i.release == "prolonged" for i in comp.ingredients)
     words = " ".join(f"{i.name} {i.mg:g} mg" for i in comp.ingredients) + (" sr" if slow else "") + " " + comp.form
-    return [dict(shop=n, url=u.format(quote(words))) for n, u in SHOPS]
+    return [dict(shop=n, url=u.format(quote(words)), find=u.format("")) for n, u in SHOPS]

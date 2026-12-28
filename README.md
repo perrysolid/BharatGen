@@ -2,7 +2,9 @@
 
 **Photograph your medicine strip and see whether the same medicine costs less, with proof from the official price list.**
 
-**Try it:** https://s-twin-bharat.onrender.com (the free server can take a minute to wake up)
+**Try it:** https://s-twin.vercel.app
+
+Patram runs on a shared GPU (Hugging Face ZeroGPU). A photo usually takes 10 to 40 seconds, and the first one can take longer. Samples and typed names answer at once.
 
 Built on [Patram 1.5 7B](https://huggingface.co/bharatgenai/Patram1.5-7B) for the Patram Innovision Hackathon, Track 4.
 

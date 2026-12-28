@@ -50,18 +50,38 @@ async function askSpace(file, kind) {
 
 async function readPhoto(file, kind) {
   if (status.products && !status.away) return post('/api/read?kind=' + kind, file);
-  let raw;
-  try { raw = await askSpace(file, kind); } catch { return post('/api/read?kind=' + kind, file); }
-  return post('/api/judge', { kind, raw });
+  let raw = null;
+  if (!sessionStorage.getItem('server')) try { raw = await askSpace(file, kind); } catch { sessionStorage.setItem('server', 1); }     // refused once, so do not lose time asking again
+  const ask = () => raw ? post('/api/judge', { kind, raw }) : post('/api/read?kind=' + kind, file);
+  try { return await ask(); } catch (e) {
+    if (!(e instanceof TypeError || e instanceof SyntaxError)) throw e;      // no answer at all: the server may be restarting
+    await new Promise(r => setTimeout(r, 4000));
+    return ask().catch(x => { throw x instanceof TypeError || x instanceof SyntaxError ? Error('The connection was lost. Try the photo again.') : x; });
+  }
 }
+
+// Shown in turn while a photo is read. Prices are from our two lists; the 50% to 80% is from the Government of India (PIB release 2242928).
+const FACTS = ['Government stores sell medicines about 50% to 80% cheaper than branded ones.',
+  'Same salt, pantoprazole 40 mg: one brand is ₹2.80 a tablet, another is ₹15.25.',
+  '6,164 brands have an exact twin on the government list.',
+  'Atorvastatin 10 mg is sold under 60 brand names on our list.',
+  'Netmeds, Tata 1mg, PharmEasy and Apollo all sell online. Compare them before you buy.',
+  'Patram reads a strip three times. All three readings must agree.',
+  'A pack can say “No added sugar” and still list sugar on the back.'];
+let fact = Math.floor(Math.random() * FACTS.length);
 
 // Only the newest request may draw, so a slow old photo cannot replace a newer answer.
 async function run(box, job, draw, waiting, photo) {
   const mine = turns[box.id] = (turns[box.id] || 0) + 1, start = Date.now();
   const note = el('p', { className: 'waiting', textContent: waiting });
-  box.replaceChildren(...(photo ? [el('div', { className: 'scan' }, el('img', { src: photo, alt: '' }), el('i'))] : []), note);
+  box.replaceChildren(...(photo ? [el('div', { className: 'scan' }, el('img', { src: photo, alt: '' }), el('i'))] : []), note,
+    ...(photo ? [el('p', { className: 'hint', textContent: 'Patram runs on a shared GPU, so this can take up to a minute.' }), el('div', { className: 'fact' }, el('h3', { textContent: 'Did you know?' }), el('p', { textContent: FACTS[fact] }))] : []));
   if (photo && innerWidth < 832) box.scrollIntoView();
-  const tick = setInterval(() => { note.textContent = `${waiting} ${Math.round((Date.now() - start) / 1000)} s`; }, 1000);
+  const tick = setInterval(() => {
+    const s = Math.round((Date.now() - start) / 1000), line = box.querySelector('.fact p');
+    note.textContent = `${waiting} ${s} s`;
+    if (line && s % 6 === 0) line.replaceWith(el('p', { textContent: FACTS[fact = (fact + 1) % FACTS.length] }));
+  }, 1000);
   try {
     const d = await job();
     if (mine !== turns[box.id]) return;
@@ -195,12 +215,13 @@ function drawChoices(d) {
 
 function buying(d) {
   const box = el('div', { className: 'buying' });
+  const shops = name => el('p', { className: 'shops' }, ...d.shops.map(s => out(s.shop, s.find + encodeURIComponent(name))));
   const least = Math.min(...d.others.map(b => b.unit_price));
-  if (d.others.length) box.append(el('h2', { textContent: d.your_unit_price ? 'Cheaper brands with the same composition' : 'Brands with the same composition' }),
-    el('p', { className: 'hint', textContent: `MRPs from ${d.brand_date}. Open a brand to see today's price.` }),
+  if (d.others.length) box.append(el('h2', { textContent: d.your_unit_price ? 'Buy a cheaper brand online' : 'Buy the same medicine online' }),
+    el('p', { className: 'hint', textContent: `Same drug, strength and form. MRPs from ${d.brand_date}; each shop shows today's price.` }),
     ...d.others.map(b => el('div', { className: 'row' + (b.unit_price === least ? ' best' : '') }, el('div', {}, el('h3', {}, el('a', { href: b.url, target: '_blank', rel: 'noopener', textContent: b.name })), el('p', { textContent: `${b.maker}. MRP ${rupees(b.mrp)} for ${b.units}` })),
-      el('div', {}, el('p', { className: 'price', textContent: rupees(b.unit_price) }), el('p', { textContent: 'each' })))));
-  box.append(el('h2', { textContent: 'Check today’s price' }), el('p', { textContent: 'These open each shop’s own search. Match the drug, strength and form before you buy, and keep your prescription ready.' }),
+      el('div', {}, el('p', { className: 'price', textContent: rupees(b.unit_price) }), el('p', { textContent: 'each' })), shops(b.name.replace(/\s+\d+\s*'?\s*s$/i, '')))));
+  box.append(el('h2', { textContent: 'Search every shop by salt' }), el('p', { textContent: 'These open each shop’s own search. Match the drug, strength and form before you buy, and keep your prescription ready.' }),
     ...d.shops.map(s => out(s.shop, s.url)), out('Find a Jan Aushadhi store', 'https://janaushadhi.gov.in/near-by-kendra'));
   return box;
 }
@@ -221,6 +242,7 @@ function drawMedicine(d, photo) {
   } else if (d.decision !== 'SAME') box.append(el('div', { className: 'answer' }, list(d.reasons)));
 
   if (d.decision === 'SAME') box.append(prices(d));
+  if (d.shops && d.decision !== 'UNREAD') box.append(buying(d));
   if (d.decision === 'SAME' && d.your_unit_price && d.twin.unit_price < d.your_unit_price) {
     const n = Math.floor(d.mrp / d.twin.unit_price + 1e-9);
     box.append(el('div', { className: 'twins' },
@@ -267,7 +289,6 @@ function drawMedicine(d, photo) {
     };
     box.append(add);
   }
-  if (d.shops && d.decision !== 'UNREAD') box.append(buying(d));
   if (d.twin) box.append(slip(d));
   $('#result').replaceChildren(...box.childNodes);
   $('#result').className = d.decision;
