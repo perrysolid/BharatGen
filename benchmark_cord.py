@@ -32,6 +32,9 @@ def amount(text):
 
 
 def one_prompt(raw):
+    # Patram often replies "28,000" without the JSON around it. Accepted since the first scoring, for both methods.
+    if re.fullmatch(r'\s*"?(?:rp\.?)?\s*\d[\d.,]*"?\s*', raw["fields"], re.I):
+        return amount(raw["fields"])
     try:
         return amount(first_json(raw["fields"]).get("total"))
     except ValueError:

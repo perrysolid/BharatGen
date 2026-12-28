@@ -46,6 +46,8 @@ More than half of the baseline's errors at full precision (7 of 12) took the str
 
 **Attack tests:** `python scripts/stress_match.py` changes every official product (wrong strength, dropped drug, swapped strengths, slow release flipped) and checks 13,309 real brands: 31,156 attempts, 0 wrong matches. `python scripts/stress_reader.py` corrupts Patram's real readings: with one of the three readings wrong, 0 of 315 mistakes are accepted. When two readings make the same mistake 37 of 124 are accepted, and when all three do 114 of 124 are. The checks cannot catch a mistake Patram makes the same way every time.
 
+**Public benchmark:** `python benchmark_cord.py` scores Patram's saved 4-bit readings of 95 receipts from [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) (NAVER Clova, CC BY 4.0). Cross-checking the total cuts wrong answers from 6 to 1, and right answers from 88 to 61. The first scoring ignored answers given without JSON; it is kept in `results/cord_4bit_first_scoring_29b7565.json`.
+
 **My medicines:** add several medicines to find the same drug hidden in two packs, total the saving, and add reminders to Google Calendar or download them with alerts. The person copies times and days from their own prescription; the app never suggests a dose and does not check interactions.
 
 **Protein and food:** the app checks that a label's own numbers agree, works out the price of 25 g of protein, and ranks only packs with the same kind of protein. It cannot tell how much protein is really in the pack; only a laboratory can.

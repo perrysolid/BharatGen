@@ -26,7 +26,7 @@ The baseline is the same Patram model with one prompt and every answer trusted. 
 | Packs refused, of 18 that should be | 9 | **18** | 9 | **18** |
 | Median seconds a photo (two T4 GPUs) | not timed alone | 84 | not timed alone | 38 |
 | Photos a minute | | 0.6 | | 1.4 |
-| GPU cost per 1,000 photos | | $19 | | $8 |
+| GPU cost per 1,000 photos | | $18 | | $8 |
 
 **Reading the baseline fairly:** 7 of its 12 errors at full precision took the strength from a brand name, such as "Terkey-250". That breaks our rule, but the guess is probably right. The other 5 are plain mistakes: slow release dropped three times, an animal medicine read as a tablet, and one of two different strengths chosen.
 
@@ -38,7 +38,7 @@ The baseline is the same Patram model with one prompt and every answer trusted. 
 
 **Attack tests:** 31,156 altered or real medicines gave no wrong match. With one of Patram's three readings corrupted, 0 of 315 mistakes were accepted. With all three corrupted the same way, 114 of 124 were.
 
-**Public benchmark:** PENDING (CORD v2 receipts).
+**Public benchmark, CORD v2:** no public benchmark covers Indian medicine strips, so we tested the cross-checking idea on 95 photographed receipts, reading the total at 4-bit. One prompt gave 88 right and 6 wrong. Accepting a total only when the word-for-word text also printed it gave 61 right and 1 wrong. Our first scoring wrongly threw away answers given without JSON (30 right and 2 wrong, against 18 and 0); we fixed that for both methods.
 
 Cost uses average time and Google Cloud's listed $0.35 an hour for each T4, December 2026, without the computer around it.
 

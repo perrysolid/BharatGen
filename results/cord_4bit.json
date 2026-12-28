@@ -1,0 +1,15 @@
+{
+ "receipts": 95,
+ "left_out_no_single_total": 5,
+ "one_prompt": {
+  "answered": 94,
+  "right": 88,
+  "wrong": 6
+ },
+ "cross_checked": {
+  "answered": 62,
+  "right": 61,
+  "wrong": 1
+ },
+ "median_seconds": 31.46
+}

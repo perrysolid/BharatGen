@@ -60,7 +60,8 @@ def test_benchmark_scoring():
     from benchmark_cord import amount, checked, one_prompt
     assert amount("Rp 45.500") == amount("45,500") == amount("45,500.00") == 45500 and amount("") is None
     fields = '{"total": "45,500"}'
-    assert one_prompt(dict(fields=fields)) == 45500
+    assert one_prompt(dict(fields=fields)) == one_prompt(dict(fields='"45.500"')) == 45500
+    assert one_prompt(dict(fields='null')) is None and one_prompt(dict(fields='45,500 and 50,000')) is None
     assert checked(dict(fields=fields, text="Sub Total 40,000\nTOTAL 45,500\nCash 50,000")) == 45500
     assert checked(dict(fields=fields, text="TOTAL\n45.500")) == 45500
     assert checked(dict(fields=fields, text="Sub Total 45,500\nCash 45,500")) is None

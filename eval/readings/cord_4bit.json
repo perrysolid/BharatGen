@@ -1,0 +1,902 @@
+{
+ "0": {
+  "text": "901016 -TICKET CP\n2 [unclear] 60,000 60,000\nTOTAL DISC $ -60,000\nTAX 5,455\nSubtotal 60,000\nTOTAL (Qty 2.00) 60,000\n[unclear]\n- EDC CIMB NIAGA No: xx7730 60,000\nCUSTOMER TMO",
+  "fields": "{\"total\": \"<illegible_partial>60.000</illegible_partial>\"}",
+  "seconds": {
+   "text": 17.1,
+   "fields": 7.89
+  },
+  "truth": "60.000"
+ },
+ "1": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nJ.STB PROMO 17500\nY.B.BAT 46000\nY.BASO PROM 27500\nTOTAL 91000\nCASH 91000\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"91000\"}",
+  "seconds": {
+   "text": 16.91,
+   "fields": 10.55
+  },
+  "truth": "91000"
+ },
+ "2": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 JASMINE MT (L) 24.000\nCOCONUT JELLY (L) 4.000\nSUB TOTAL 28.000\nTOTAL SALES 28.000\nTOTAL ITEMS 1\nCASH 100.000\nCHANGE 72.000\nQueue No: 102",
+  "fields": "\"28,000\"",
+  "seconds": {
+   "text": 15.35,
+   "fields": 8.25
+  },
+  "truth": "28,000"
+ },
+ "3": {
+  "text": "bakery & gate\nDYNAMIC\nNATURAL\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1X @11000\nDONAT GULA 11,000\n1.00xITEMS\nSUBTOTAL 11,000\nTOTAL 11,000\nCASH 11,000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unc",
+  "fields": "{\"total\": \"11,000\"}",
+  "seconds": {
+   "text": 88.09,
+   "fields": 8.72
+  },
+  "truth": "11,000"
+ },
+ "4": {
+  "text": "ICE BLACKCOFFEE 2 82,000\nAVOCADO COFFEE 1 61,000\nCHIKEN KATSU FF 1 51,000\nSUB TOTAL 194,000\nDISCOUNT 19,400\nTOTAL 174,600\nCASH 200,000\nCHANGE 25,400",
+  "fields": "\"174,600\"",
+  "seconds": {
+   "text": 13.81,
+   "fields": 8.54
+  },
+  "truth": "174,600"
+ },
+ "5": {
+  "text": "TRAD KY TOAST CARTE 28.182\nITEMS 1.00\nSUBTTL 28.182\nPB-1 10% 2.818\nTOTAL 31.000\nCASH 31.000",
+  "fields": "\"31.000\"",
+  "seconds": {
+   "text": 18.01,
+   "fields": 13.52
+  },
+  "truth": "31.000"
+ },
+ "6": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"46,000\"",
+  "seconds": {
+   "text": 88.43,
+   "fields": 8.48
+  },
+  "truth": "46,000"
+ },
+ "7": {
+  "text": "NOT VISIBLE",
+  "fields": "\"111,000\"",
+  "seconds": {
+   "text": 8.31,
+   "fields": 8.45
+  },
+  "truth": "111,000"
+ },
+ "8": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 [REG] BLACK SAKURA 45,455\n1 COOKIE DOH SAUCES 0\n1 NATA DE COCO 0\nSub Total 45,455\nPB1 (10%) 4,545\nRounding 0\nTotal 50,000\nCard Payment 50,000\n*** [unclear] ***",
+  "fields": "\"50,000\"",
+  "seconds": {
+   "text": 16.56,
+   "fields": 8.45
+  },
+  "truth": "50,000"
+ },
+ "9": {
+  "text": "NOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nBumbu Kaldu Ayam 1 36000\n36000\nSub Total 36000\nDiscount (0 %)\nTunai 50000\nKembalian 14000\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE",
+  "fields": "{\"total\": \"<illegible_partial>14000</illegible_partial>\"}",
+  "seconds": {
+   "text": 13.28,
+   "fields": 8.77
+  },
+  "truth": null
+ },
+ "10": {
+  "text": "Auntie Anne's\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nCINNAMON SUGAR\n1 x 17,000 17,000\nSUB TOTAL 17,000\nGRAND TOTAL 17,000\nCASH IDR 20,000\nCHANGE DUE 3,000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear",
+  "fields": "\"17,000\"",
+  "seconds": {
+   "text": 87.86,
+   "fields": 8.47
+  },
+  "truth": "17,000"
+ },
+ "11": {
+  "text": "[unclear]\n[unclear]\n1 BANABERRY FRESH CREAM CAK 230,000\nTOTAL 230,000\nCASH 230,000\nCHANGE 0\n[unclear]\n[unclear]",
+  "fields": "\"230,000\"",
+  "seconds": {
+   "text": 12.04,
+   "fields": 8.45
+  },
+  "truth": "230,000"
+ },
+ "12": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"0\"",
+  "seconds": {
+   "text": 87.9,
+   "fields": 8.28
+  },
+  "truth": "120,000"
+ },
+ "13": {
+  "text": "A FUNG\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"52,000\"",
+  "seconds": {
+   "text": 87.9,
+   "fields": 8.44
+  },
+  "truth": "51.300"
+ },
+ "14": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 RedVelvet Cheese S1c 38,000\n1 Chicken Baked Rice 55,000\n1 Fish n Chips 65,000\n1 Mushroom Soup 35,000\n1 Chamomile 25,000\n1 Iced Tea 20,000\nSUBTOTAL 238,000\nService 17,850\nPBI 25,585\nTOTAL 281,435\nCoupon 100,000\nCASH 200,000\nChange 18,565\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[",
+  "fields": "\"281,435\"",
+  "seconds": {
+   "text": 109.2,
+   "fields": 13.67
+  },
+  "truth": "281,435"
+ },
+ "15": {
+  "text": "XXI\ncafé\n[unclear]\n[unclear]\n1 Lemon Tea (L) 25.000\n1 Caramel Small 38.000\nTOTAL 63.000\nCASH 70.000\nCHANGED 7.000\n[unclear]",
+  "fields": "\"63.000\"",
+  "seconds": {
+   "text": 12.66,
+   "fields": 8.38
+  },
+  "truth": "63.000"
+ },
+ "16": {
+  "text": "NOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE",
+  "fields": "{\"total\": \"<illegible_partial>70,000</illegible_partial>\"}",
+  "seconds": {
+   "text": 87.82,
+   "fields": 8.85
+  },
+  "truth": "70,000"
+ },
+ "17": {
+  "text": "안전\n연\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nGoblin's Mace 1 25,000\nMozarella Hot 2 38,000\nDog\nChili Pepper 1 14,000\nCroquette\nCheese 1 14,000\nCroquette\nPlastik Amook 1 0\nPlastik Putih 1 0\nTake Away\nSubtotal 91,000\nDiscount (0)\nTOTAL Rp. 91,000\nDebit 91,000\n[unclear] xxxxxxxxxxxxxx\n[unclear]",
+  "fields": "\"Rp. 91,000\"",
+  "seconds": {
+   "text": 23.83,
+   "fields": 11.54
+  },
+  "truth": "Rp. 91,000"
+ },
+ "18": {
+  "text": "NOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nPropolis Cair 1 156000\n156000\nSub Total 156000\nNOT VISIBLE\nTunai 156000\nKembali Rp. 0\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE",
+  "fields": "{\"total\": \"156000\"}",
+  "seconds": {
+   "text": 13.15,
+   "fields": 8.63
+  },
+  "truth": "156000"
+ },
+ "19": {
+  "text": "4 AMBUSH DBL CHS 60000\n10 AMBUSH CHS BUR 100000\nNET SALES 160000\nTAX 16000\nAMOUNT DUE 176000",
+  "fields": "{\"total\": \"<illegible_partial>176000</illegible_partial>\"}",
+  "seconds": {
+   "text": 11.58,
+   "fields": 8.84
+  },
+  "truth": "176000"
+ },
+ "20": {
+  "text": "1 cashew nuts chkn 64,500\n1 garlic pepper beef 79,500\n1 red curry beef 69,500\n1 phad thai 64,500\n4 steamed rice 47,600\nSUBTOTAL 325,600\nService chrg 17,908\n10% PBI 34,351\nTOTAL 377,859",
+  "fields": "\"377,859\"",
+  "seconds": {
+   "text": 14.12,
+   "fields": 8.41
+  },
+  "truth": "377,859"
+ },
+ "21": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 [unclear] 35.000 Rp35.000\nNASI GOR SFD TLR\n1 [unclear] 3.000 Rp3.000\nES TEH TAWAR\n***TOTAL Rp38.000\nCASH Rp50.000\nCHANGE Rp12.000\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"Rp38.000\"",
+  "seconds": {
+   "text": 19.8,
+   "fields": 11.26
+  },
+  "truth": "Rp 38.000"
+ },
+ "22": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n2 [MD] SOFT STEAMED CHEESEC 20,000\n2 [MD] SOFT STEAMED CHOCOCA 20,000\nTOTAL 40,000\nCASH 100,000\nCHANGE 60,000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"40,000\"",
+  "seconds": {
+   "text": 88.14,
+   "fields": 8.42
+  },
+  "truth": "40,000"
+ },
+ "23": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n6 TWIST DONUT 54,000\n1 REDBEAN BREAD 9,000\nTOTAL 63,000\nCASH 70,000\nCHANGE 7,000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"63,000\"",
+  "seconds": {
+   "text": 87.94,
+   "fields": 8.45
+  },
+  "truth": "63,000"
+ },
+ "24": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"<illegible_partial>118.000</illegible_partial>\"}",
+  "seconds": {
+   "text": 87.94,
+   "fields": 8.94
+  },
+  "truth": "Rp.118.000"
+ },
+ "25": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 TWIST STRAWBERRY DONUT 10,000\n1 TLJ CROQUETTE 17,000\n1 POTATO PEPPER BAGEL 16,000\nTOTAL 43,000\nCASH 50,000\nCHANGE 7,000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[",
+  "fields": "\"43,000\"",
+  "seconds": {
+   "text": 88.06,
+   "fields": 8.54
+  },
+  "truth": "43,000"
+ },
+ "26": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"Rp 138.000\"",
+  "seconds": {
+   "text": 88.05,
+   "fields": 8.66
+  },
+  "truth": "Rp 138.000"
+ },
+ "27": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"61,600\"",
+  "seconds": {
+   "text": 88.0,
+   "fields": 8.45
+  },
+  "truth": "61,600"
+ },
+ "28": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nSAMGYOPSAL 2 194,000\nSUL LUNG TANG 1 75,000\nMAKOLI 1 100,000\nSub Total 369,000\nService 18,450\nVAT 38,745\nDiscount 0\nTOTAL 426,195\n[unclear]",
+  "fields": "\"426,195\"",
+  "seconds": {
+   "text": 23.08,
+   "fields": 13.67
+  },
+  "truth": "426,195"
+ },
+ "29": {
+  "text": "0\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unc",
+  "fields": "{\"total\": \"<illegible_partial>145,900</illegible_partial>\"}",
+  "seconds": {
+   "text": 87.93,
+   "fields": 8.89
+  },
+  "truth": "145,900"
+ },
+ "30": {
+  "text": "NOT VISIBLE",
+  "fields": "{\"total\": \"<illegible_partial>31,500</illegible_partial>\"}",
+  "seconds": {
+   "text": 8.22,
+   "fields": 8.85
+  },
+  "truth": "31,500"
+ },
+ "31": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 SALMON PESTO 85,500\n1 SALMON PESTO 85,500\nDisc -100%(ITM06) -85,500\nSUBTTL 85,500\nSVC CHG 6% 10,260\nPB1 10% 18,126\nTOTAL 113,886",
+  "fields": "\"113,886\"",
+  "seconds": {
+   "text": 23.12,
+   "fields": 13.72
+  },
+  "truth": "113,886"
+ },
+ "32": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nTHAI ICED GREEN TEA\n1 @24.000 24.000\nSUB-TOTAL 24.000\nGRANDTOTAL 24.000\nCASH 50.000\nCHANGED 26.000\n[unclear]",
+  "fields": "\"24.000\"",
+  "seconds": {
+   "text": 20.52,
+   "fields": 13.42
+  },
+  "truth": "24.000"
+ },
+ "33": {
+  "text": "NOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE",
+  "fields": "\"148,127\"",
+  "seconds": {
+   "text": 87.76,
+   "fields": 8.46
+  },
+  "truth": "148,127"
+ },
+ "34": {
+  "text": "Ash Chick Samba Matah 5 75.000\nJamur Goreng 2 10.000\nSubtotal 85.000\nPajak (10%) 8.500\nTotal 93.500\nTunai 100.000\nKembali 6.500",
+  "fields": "{\"total\": \"93.500\"}",
+  "seconds": {
+   "text": 13.0,
+   "fields": 8.66
+  },
+  "truth": "93.500"
+ },
+ "35": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n2 TWIST DONUT 18,000\n1 BANANA DONUT 11,000\n1 CREAMCHEESE BREAD 13,000\n1 FRANKFRUT SAUSAGE ROLL 12,000\nTOTAL 54,000\nCASH 104,000\nCHANGE 50,000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[",
+  "fields": "{\"total\": \"54,000\"}",
+  "seconds": {
+   "text": 88.11,
+   "fields": 8.76
+  },
+  "truth": "54,000"
+ },
+ "36": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 XXL Crispy Chicken 40,000\n1 - Sedang 0\nITEMS :1 40,000\nTotal........... 40,000\nPay Cash 100,000 Change :60,000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"100,000\"",
+  "seconds": {
+   "text": 109.07,
+   "fields": 13.64
+  },
+  "truth": "40,000"
+ },
+ "37": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n1 Popcorn Salt (S) 20.000\nTOTAL 20.000\nCASH 50.000\nCHANGED 30.000\n[unclear]\n[unclear]",
+  "fields": "\"20.000\"",
+  "seconds": {
+   "text": 12.23,
+   "fields": 8.46
+  },
+  "truth": null
+ },
+ "38": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"664,329\"",
+  "seconds": {
+   "text": 109.12,
+   "fields": 13.63
+  },
+  "truth": "664,329"
+ },
+ "39": {
+  "text": "HPL754DR LUNCH BOX 3P SET W/RED BAG & SPOO\nN.\n8 PCS 243.000 1,944.000\nDISKON: (20%) 1,555.200\nHPL500 RICE CASE 7L W/CUP\n5 PCS 195.000 975.000\nDISKON: (20%) 780.000\nHPL754DB LUNCH BOX 3P SET W/BLACK BAG & SP\nOGN\n4 PCS 243.000 972.000\nDISKON: (20%) 777.600\nTOTAL ITEM : 3\nTOTAL QTY : 17\nBAYAR CREDIT CARD 3.112.800\nTOTAL HRS : [unclear]",
+  "fields": "{\"total\": \"3.112.800\"}",
+  "seconds": {
+   "text": 21.42,
+   "fields": 8.89
+  },
+  "truth": null
+ },
+ "40": {
+  "text": "Snack Lestari All\n2 27,000 54,000\nBakery Aneka Sisir banana,Pizza,yoko,Har\nmer,Daging,abon,keju,cokelat,dl\n2 7,000 14,000\nTOTAL 68,000\nCASH 100,000\nCHANGE 32,000\nScanned with\nCamScanner",
+  "fields": "{\"total\": \"68,000\"}",
+  "seconds": {
+   "text": 14.9,
+   "fields": 8.73
+  },
+  "truth": "68,000"
+ },
+ "41": {
+  "text": "Chicken Maryland 47619.00\nCappucino (Hot/Iced) 30303.00\nNaga Lychee Juice 34632.00\nCafe Latte 30303.00\nHot Chocolate Marshmallow 30303.00\nChicken Caesar Salad 43290.00\nMineral Water 12987.00\nMineral Water 12987.00\nLychee/Peach/Lemon/Mango 25974.00\nChicken Maryland 47619.00\nSubtotal 316017.00\nService Charge 5% + 48982.68\nTOTAL 365000.00",
+  "fields": "{\"total\": \"<illegible_partial>365000.00</illegible_partial>\"}",
+  "seconds": {
+   "text": 18.65,
+   "fields": 8.89
+  },
+  "truth": "365000.00"
+ },
+ "42": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 Chicken HCC, 1Pcs 15,000\nSub Total 15,000\n[unclear]\nP.Rest 10 % 1,500\nTotal 16,500\nCash 50,000\nKembali 33,500\n[unclear]\n1 Items,\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"16,500\"",
+  "seconds": {
+   "text": 22.14,
+   "fields": 13.62
+  },
+  "truth": "16,500"
+ },
+ "43": {
+  "text": "KB [unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n6 Pcs Cheese Tart 165000.00\nBox of 6\nPP Carrier\nSubtotal: Rp165000.00\nTotal Tax Included: Rp15000.00\nTotal: Rp165000.00\nCustomer Paid Cash: Rp200000.00\nCustomer Change: Rp35000.00\nNOT VISIBLE",
+  "fields": "\"Rp165000.00\"",
+  "seconds": {
+   "text": 23.06,
+   "fields": 13.76
+  },
+  "truth": "Rp 165000.00"
+ },
+ "44": {
+  "text": "XXI\ncafe\n[unclear]\n[unclear]\n[unclear]\n1 Combo 1 30.000\nTOTAL 30.000\nCASH 50.000\nCHANGED 20.000\n[unclear]",
+  "fields": "\"30.000\"",
+  "seconds": {
+   "text": 12.05,
+   "fields": 8.36
+  },
+  "truth": "30.000"
+ },
+ "45": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n1 Lemon Tea (L). 25.000\n1 Mike & Ike Original 28.000\n1 Mike & Berry 28.000\n1 Roti Keju Manis. 7.000\nTOTAL 88.000\nCASH 88.000\nCHANGED 0\n[unclear]",
+  "fields": "\"88.000\"",
+  "seconds": {
+   "text": 14.18,
+   "fields": 8.45
+  },
+  "truth": "88,000"
+ },
+ "46": {
+  "text": "KOI\n[unclear]\n[unclear]\n[unclear]\n1X S-Bubble Milk Tea @20,000 20,000\n100%\n1X S-Caramel Milk Tea @20,000 20,000\n100%\n[unclear]\n[unclear]\nTotal: 40,000\nCash: 40,000\n[unclear]\nCHANGE 0\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"<illegible_partial>40,000</illegible_partial>\"}",
+  "seconds": {
+   "text": 15.23,
+   "fields": 8.85
+  },
+  "truth": "40,000"
+ },
+ "47": {
+  "text": "NOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE",
+  "fields": "\"63,000.00\"",
+  "seconds": {
+   "text": 87.81,
+   "fields": 8.62
+  },
+  "truth": "63,000.00"
+ },
+ "48": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n1X S-Hazelnut KOI Cafe @25,000 25,000\n25%\nLess Ice\nPB1: 2,272\nSubtotal: 22,728\nTotal: 25,000\nCash: 100,000\n[unclear]\nCHANGE: 75,000\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"25,000\"",
+  "seconds": {
+   "text": 15.55,
+   "fields": 8.47
+  },
+  "truth": "25,000"
+ },
+ "49": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 Ptg's Eggart 12,000\n1 Choco Melt 11,000\nSUBTOTAL 23,000\nDUE 23,000\nCASH 30,000\nCHANGE 27,000\nTOTAL QTY 2 ITEM 2 PCS\n[unclear]\n[unclear]",
+  "fields": "\"23,000\"",
+  "seconds": {
+   "text": 14.62,
+   "fields": 8.48
+  },
+  "truth": "23,000"
+ },
+ "50": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 SpurPrice Cadbury 17,727\nSubTotal: 17,727\nFBI: 1,773\nTotal: 19,500\nCash: 100,000\nChange: 80,500\n[unclear]",
+  "fields": "{\"total\": \"19,500\"}",
+  "seconds": {
+   "text": 15.05,
+   "fields": 8.7
+  },
+  "truth": "19,500"
+ },
+ "51": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"<illegible_partial>334,000</illegible_partial>\"}",
+  "seconds": {
+   "text": 87.85,
+   "fields": 8.86
+  },
+  "truth": "334,000"
+ },
+ "52": {
+  "text": "[unclear]\nAUTHENTIC THAI TEA\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nTHAI ICED TEA\n1 @20.000 20.000\nTHAI ICED TEA\n1 @20.000 20.000\nSUB-TOTAL 40.000\nGRANDTOTAL 40.000\nCASH 100.000\nCHANGED 60.000\n[unclear]",
+  "fields": "\"40.000\"",
+  "seconds": {
+   "text": 15.68,
+   "fields": 8.47
+  },
+  "truth": "40.000"
+ },
+ "53": {
+  "text": "Kopi Legit\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 Pecel Komplit + Nasi 42.000\n1 SOTO KUDUS 47.000\n2 Mineral Water 18.000\nSubtotal 107.000\nServi Charge 5% 5.350\nPajak Rest 10% 11.235\n4 Total 123.585\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[",
+  "fields": "\"123.585\"",
+  "seconds": {
+   "text": 87.76,
+   "fields": 8.43
+  },
+  "truth": "123.585"
+ },
+ "54": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nKACANG MERAH 10,000\nSUBTOTAL 10,000\nTOTAL 10,000\nCASH 10,000\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"10,000\"}",
+  "seconds": {
+   "text": 13.65,
+   "fields": 8.66
+  },
+  "truth": "10,000"
+ },
+ "55": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 APPLE CINNAMON PASTRY 22,000\n2 ROYAL CHEESE TART 32,000\nTOTAL 54,000\nCARD 54,000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear",
+  "fields": "\"54,000\"",
+  "seconds": {
+   "text": 87.85,
+   "fields": 8.47
+  },
+  "truth": "54,000"
+ },
+ "56": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nAIR MINERAL . 8, 181\nSUBTOTAL . 8, 181\nTAX . 818\nTL . 8, 999\nCASH . 10, 000\nCG . 1, 001\n[unclear]\n[unclear]",
+  "fields": "\"8, 999\"",
+  "seconds": {
+   "text": 21.93,
+   "fields": 13.78
+  },
+  "truth": "8,999"
+ },
+ "57": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nICED TT : 20,000\nICED GT : 22,000\nCASH : 42,000",
+  "fields": "\".42,000\"",
+  "seconds": {
+   "text": 12.65,
+   "fields": 8.46
+  },
+  "truth": null
+ },
+ "58": {
+  "text": "1 PHO BO TAI 55,000\nCASH 100,000\nSub Total: 55,000\nPB1 5,500\nTotal: 60,500\nPay: 100,000\nChange Due: 39,500",
+  "fields": "{\"total\": \"40,500\"}",
+  "seconds": {
+   "text": 18.3,
+   "fields": 13.84
+  },
+  "truth": "60,500"
+ },
+ "59": {
+  "text": "2 Tahu Isi 78,000\n5 Tea 30,000\n1 Kepiting 7-8.4oms - Chilly 0.7 297,490\n1\n1 Udang Telur Asin - Regular 47,500\n1 Kailan 2 Rasa 45,000\n1 Mantau - 2 pcs 25,000\n2 Sweet Tea 16,000\n7 Nasi Putih 42,000\n1 Mantau - 3 pcs 37,500\nTotal Item 9 Total Qty 21\nSubtotal 618,490\nTax 61,849\nTotal 680,500",
+  "fields": "{\"total\": \"680,500\"}",
+  "seconds": {
+   "text": 26.78,
+   "fields": 14.04
+  },
+  "truth": "680,500"
+ },
+ "60": {
+  "text": "NOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE",
+  "fields": "{\"total\": \"<illegible_partial>26.250</illegible_partial>\"}",
+  "seconds": {
+   "text": 87.76,
+   "fields": 8.87
+  },
+  "truth": "26.250"
+ },
+ "61": {
+  "text": "1X 3500\nTALAM UNGU 6,500\nDISC ITEM -40.000%\nAMOUNT -2,600\n1X 3000\nAREM - AREM 8,000\nDISC ITEM -40.000%\nAMOUNT -3,200\n2X 9000\nLEMPER 18,000\nDISC ITEM -40.000%\nAMOUNT -7,200\n1X 0\nMIKA SEDANG 0\n1X 0\nPLASTIK KECIL 0\n1X 5000\nTEH KOTAK 5,000\n7.00 ITEMs\nSUBTOTAL 24,500\nTOTAL 24,500\nCARD 24,500",
+  "fields": "{\"total\": \"<illegible_partial>24,500</illegible_partial>\"}",
+  "seconds": {
+   "text": 20.92,
+   "fields": 8.89
+  },
+  "truth": "24,500"
+ },
+ "62": {
+  "text": "XXI\ncafé\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 XXI Java Tea (M) 18.000\n1 Combo 2 30.000\nTOTAL 48.000\nCASH 50.000\nCHANGED 2.000\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"48.000\"",
+  "seconds": {
+   "text": 14.13,
+   "fields": 8.41
+  },
+  "truth": "48.000"
+ },
+ "63": {
+  "text": "NOT VISIBLE",
+  "fields": "\"57.000\"",
+  "seconds": {
+   "text": 8.24,
+   "fields": 8.42
+  },
+  "truth": "57.000"
+ },
+ "64": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\nSINGLE SCOOP 16.000\nTOTAL 16.000\nCATEND 50.000\nCHANGE 34.000",
+  "fields": "{\"total\": \"16.000\"}",
+  "seconds": {
+   "text": 17.33,
+   "fields": 13.94
+  },
+  "truth": "16.000"
+ },
+ "65": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"13.000\"}",
+  "seconds": {
+   "text": 109.05,
+   "fields": 13.9
+  },
+  "truth": "13.000"
+ },
+ "66": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nPILLOW DURIA 36,364\nPLASTIK 25 0\nSUBTOTAL 36,364\nPBI 10% 10.000%\nAMOUNT 3,636\n[unclear]\nTOTAL 40,000\nCASH 50,000\nCHANGE 10,000\n[unclear]",
+  "fields": "{\"total\": \"40,000\"}",
+  "seconds": {
+   "text": 16.24,
+   "fields": 8.7
+  },
+  "truth": "40,000"
+ },
+ "67": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n2005-CHEESE JOHN\n9.500,00 x1 9.500,00\nTotal Item: 1\nTotal. 9.500,00\nCash\nTendered: 9.500,00",
+  "fields": "{\"total\": \"9.500,00\"}",
+  "seconds": {
+   "text": 14.2,
+   "fields": 8.86
+  },
+  "truth": "9.500,00"
+ },
+ "68": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"20,000\"}",
+  "seconds": {
+   "text": 87.78,
+   "fields": 8.72
+  },
+  "truth": "20,000"
+ },
+ "69": {
+  "text": "23/10/2017\n1 [MD] SOFT MORNING ROLL 18,000\n2 REAL HONEY PANCAKE BREAD 20,000\n4 DUSTARD BRIOCHE 36,000\nTOTAL 74,000\nCASH 100,000\nCHANGE 26,000\nThar",
+  "fields": "{\"total\": \"74,000\"}",
+  "seconds": {
+   "text": 20.07,
+   "fields": 13.9
+  },
+  "truth": "74,000"
+ },
+ "70": {
+  "text": "NOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE",
+  "fields": "\"1,565,938\"",
+  "seconds": {
+   "text": 109.05,
+   "fields": 13.73
+  },
+  "truth": "1,565,938"
+ },
+ "71": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\nCuka Apel Tefes 1 198000\n198000\nSub Total 198000\n[unclear]\nTunai 200200\n[unclear]\nKembalian 22000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"22000\"}",
+  "seconds": {
+   "text": 87.79,
+   "fields": 8.61
+  },
+  "truth": "198000"
+ },
+ "72": {
+  "text": "D'aperes\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 Choco Devil 15,909\nSubTotal: 15,909\nPBI: 1,591\nTotal: 17,500\ncash: 20,000\nChange: 2,500\nNOT VISIBLE",
+  "fields": "\"17,500\"",
+  "seconds": {
+   "text": 15.34,
+   "fields": 8.51
+  },
+  "truth": "17,500"
+ },
+ "73": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1001-Choco Bun\n22.000 x1 22.000\n6001-Plastic Bag Small\n0 x1 0\nTotal Item: 2\nTotal. 22.000\nCash\nTendered: 25.000\nChange: 3.000\n[unclear]",
+  "fields": "\"22.000\"",
+  "seconds": {
+   "text": 15.89,
+   "fields": 8.43
+  },
+  "truth": "22.000"
+ },
+ "74": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 BLACKCURRANT 32,000\n1 SPRITE 32,000\n** BEVERAGE 64,000\n1 GRILLED CALAMARI 85,000\n1 DINE FOR 2 129,000\n* DANISH FISH & CHIPS DF ---\n* NEW YORK FISH & CHIPS ---\n** FOOD 214,000\nSUBTTL 278,000\nService Charge 22,240\nTAX 30,024\nTOTAL 330,264",
+  "fields": "\"330,264\"",
+  "seconds": {
+   "text": 27.38,
+   "fields": 13.72
+  },
+  "truth": "330,264"
+ },
+ "75": {
+  "text": "1 CHOCO PUFF 29,091\n1 CREAMY BEEF CLS FTC 42,727\n1 NEW ORIENTAL CHK RICE 34,545\n1 LIPTON PITCHER 54,545\n1 SC/P SUPER SUPREME 47,273\n1 CB/P BLACK PEPP BEEF 48,182\nSUBTOTAL 256,363\nTAX 25,637\nTOTAL 282,000",
+  "fields": "\"282,000\"",
+  "seconds": {
+   "text": 15.71,
+   "fields": 8.36
+  },
+  "truth": "282,000"
+ },
+ "76": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nBASO TAHU *46000\nNASI PUTIH *6000\nBASO TAHU *46000\n2x 6000\nNASI PUTIH *12000\nITEMS 50\nASH\n*110000\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"*110000\"",
+  "seconds": {
+   "text": 15.21,
+   "fields": 8.31
+  },
+  "truth": null
+ },
+ "77": {
+  "text": "TRIPLE CHEESE\n1 x 17,000 17,000\nSUB TOTAL 17,000\nGRAND TOTAL 17,000\nCASH IDR 22,000\nCHANGE DUE 5,000",
+  "fields": "\"17,000\"",
+  "seconds": {
+   "text": 17.8,
+   "fields": 13.66
+  },
+  "truth": "17,000"
+ },
+ "78": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n1 Lemon Tea (L) 25.000\n1 Extra Jelly Lychee 5.000\nTOTAL 30.000\nCASH 30.000\nCHANGED 0\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"30.000\"",
+  "seconds": {
+   "text": 19.32,
+   "fields": 13.57
+  },
+  "truth": "30.000"
+ },
+ "79": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1001-Choco Bun\n22.000 x1 22.000\n6001-Plastic Bag Small\n0 x1 0\nTotal Item: 2\nTotal. 22.000\nash\nendered: 22.000",
+  "fields": "{\"total\": \"<illegible_partial>22.000</illegible_partial>\"}",
+  "seconds": {
+   "text": 14.78,
+   "fields": 8.83
+  },
+  "truth": "22.000"
+ },
+ "80": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 Viet Milk Coffee 25.000\n+Ice\n+M\nSubtotal 25.000\nTotal 25.000\nCASH 25.000\nKembali 0",
+  "fields": "\"25.000\"",
+  "seconds": {
+   "text": 13.02,
+   "fields": 8.43
+  },
+  "truth": "25.000"
+ },
+ "81": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"50.000\"}",
+  "seconds": {
+   "text": 109.09,
+   "fields": 13.85
+  },
+  "truth": "50.000"
+ },
+ "82": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\nChocolate Log Cake 1x 115,000 115,000\nSnowman Cake Chocolate 1x 60,000 60,000\nStrawberry Log Cake 2x 105,000 210,000\nSub Total 385,000\nGRAND TOTAL 385,000\n- VISA MASTER 385,000\n8213\n[unclear]\n[unclear]\nCHANGE 0\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[",
+  "fields": "\"385,000\"",
+  "seconds": {
+   "text": 87.8,
+   "fields": 8.46
+  },
+  "truth": "385,000"
+ },
+ "83": {
+  "text": "1 COOKIES AND CREAM 20.909\nSubtotal 20.909\nPAJAK 10% 2.091\n1 Total 23.000\nTendered 25.000\n[unclear]\nKembali 2.000",
+  "fields": "{\"total\": \"23.000\"}",
+  "seconds": {
+   "text": 12.52,
+   "fields": 8.68
+  },
+  "truth": "23,000"
+ },
+ "84": {
+  "text": "NOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE\nNOT VISIBLE",
+  "fields": "\"Rp 39.600\"",
+  "seconds": {
+   "text": 75.64,
+   "fields": 5.88
+  },
+  "truth": "Rp 39.600"
+ },
+ "85": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n3 Nasi Putih 30.000\n1 Nasi Tambah 7.000\n2 Ayam Pop 40.000\n1 Samabal SP 11.000\n1 Sambal Gabus Asin Cb\n1 Kerupuk Kuah 18.000\n1 Ikan Bawal Besa 15.000\n1 Telur Dadar 28.500\n1 Teh Es 10.000\n1 Teh Manis 7.000\n1 Es Batu 9.000\n4.000\nSubtotal 179.500\nPajak Rest 10% 17.950\n14 Total 197.450\nTtl Makanan 159.500\nTtl Minuman 20.000\nCash 197.450",
+  "fields": "\"197.450\"",
+  "seconds": {
+   "text": 32.41,
+   "fields": 13.64
+  },
+  "truth": "197.450"
+ },
+ "86": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 Choezemania 9,500\n1 Mamamia 12,500\nSUBTOTAL 22,000\nDUE 22,000\nCASH 52,000\nCHANGE 30,000\nTOTAL QTY 2 ITEM 2 PCS\n[unclear]",
+  "fields": "\"22,000\"",
+  "seconds": {
+   "text": 15.44,
+   "fields": 8.41
+  },
+  "truth": "22,000"
+ },
+ "87": {
+  "text": "VIETNAM\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear",
+  "fields": "\"40,150\"",
+  "seconds": {
+   "text": 87.78,
+   "fields": 8.49
+  },
+  "truth": "40,150"
+ },
+ "88": {
+  "text": "Auntie Anne's\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\nSTIX ECLAIRS\n1 x 19,000 19,000\nALMOND CREAM CHEESE\n1 x 28,000 28,000\nSUB TOTAL 47,000\nGRAND TOTAL 47,000\nVISA 8945 47,000\nCHANGE DUE 0\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"47,000\"",
+  "seconds": {
+   "text": 17.23,
+   "fields": 8.47
+  },
+  "truth": "47,000"
+ },
+ "89": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 XXL Crispy Chicken 40.000\n1 -Pedas sedikit 0\nITEMS :1 40.000\nTotal 40.000\nPay Cash 50.000 Change :10.000",
+  "fields": "\"40,000\"",
+  "seconds": {
+   "text": 14.02,
+   "fields": 8.45
+  },
+  "truth": "40,000"
+ },
+ "90": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"29,500\"",
+  "seconds": {
+   "text": 109.26,
+   "fields": 13.84
+  },
+  "truth": "29,500"
+ },
+ "91": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 BAKSO BNGKS 15.000\n6 GORENGAN 6.000\nTL 21.000\nCASH 30.000\nCG 8.000\nTERIMA KASIH\n[unclear]",
+  "fields": "\"21,000\"",
+  "seconds": {
+   "text": 14.07,
+   "fields": 8.39
+  },
+  "truth": "21.000"
+ },
+ "92": {
+  "text": "901016\n-TICKET CP\n4 [unclear] 60.000 240.000\nTOTAL (Qty=4.00) 240.000\n- CASH 250.000\nCHANGE 10.000\n**** [unclear] ****",
+  "fields": "\"240.000\"",
+  "seconds": {
+   "text": 12.38,
+   "fields": 8.41
+  },
+  "truth": "240.000"
+ },
+ "93": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\nTHAI ICED TEA (L)\n1 X 16,363 16,363\nJumlah Item 1\nSub Total 16,363\nPajak Resto 1,636\nGrand Total 17,999\n[unclear]\n[unclear]",
+  "fields": "\"17,999\"",
+  "seconds": {
+   "text": 13.98,
+   "fields": 8.45
+  },
+  "truth": "17,999"
+ },
+ "94": {
+  "text": "VIETNAMESE VIETNAMESE VIETNAMESE VIETNAMESE\nPHO 24\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n1 TAHU GORENG 28,000\n1 CAKWE 17,000\n1 PHO TAI CHIN ( R) 63,000\n1 TEA 11,000\nSub Total 119,000\nServ. 7.0% 8,330\nPB1 10.0% 12,733\nGrand Total 140,063\nCREDIT CAR: 140,063\n5304\n==================\nPHO NOODLE PHO NOODLE PHO NOODLE",
+  "fields": "\"140,063\"",
+  "seconds": {
+   "text": 21.46,
+   "fields": 8.45
+  },
+  "truth": "140,063"
+ },
+ "95": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "\"62,000\"",
+  "seconds": {
+   "text": 87.77,
+   "fields": 8.48
+  },
+  "truth": "61,799"
+ },
+ "96": {
+  "text": "1 BBQ Chicken 41,000\n1 - Tidak Pedas 0\nITEMS :1 41,000\nTotal........ 41,000\nPay Cash 50,000 Change :9,000",
+  "fields": "\"41,000\"",
+  "seconds": {
+   "text": 11.5,
+   "fields": 8.45
+  },
+  "truth": "41,000"
+ },
+ "97": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n2 [unclear] 20.000\nBUBUR GO 40.000\nPUYUH GO 6.000\n3 [unclear] 3.000\nSATEATIGO 9.000\n6.00xITEMS\nTOTAL 55.000\nCASH 55.000\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear",
+  "fields": "\"55.000\"",
+  "seconds": {
+   "text": 99.51,
+   "fields": 11.26
+  },
+  "truth": "55.000"
+ },
+ "98": {
+  "text": "[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "{\"total\": \"250,690\"}",
+  "seconds": {
+   "text": 89.09,
+   "fields": 9.22
+  },
+  "truth": "250,690"
+ },
+ "99": {
+  "text": "1 FL-Xmas 30 Off 68,180\n1 [unclear] 0\n1 FL Cake - French 0\nVanilla SLC\n1 [unclear] 0\n1 FL Cake - Green 0\nTea SLC\n1 [unclear] 0\n1 FL Cake - Belgium 0\nChoco SLC\nSUBTOTAL 68,180\nDISKON 0\nBIAYA TAMBAHAN 0\nPAJAK PPN 10 % 6,818\nPAJAK 0 % 0\nBIAYA CC 0\nPEMBULATAN 2\nTOTAL 75,000\nTUNAI 0\nNON TUNAI 75,000\nKEMBALI 0",
+  "fields": "\"75,000\"",
+  "seconds": {
+   "text": 21.13,
+   "fields": 8.41
+  },
+  "truth": "75,000"
+ }
+}
