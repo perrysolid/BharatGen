@@ -20,6 +20,7 @@ JOBS = [("Second test set: 69 photos labelled before Patram read them", ["evalua
         ("Printed prescriptions", ["evaluate_prescriptions.py"]),
         ("Prescriptions in handwriting-style fonts, phone-photo look", ["evaluate_prescriptions.py", "--hard"]),
         ("Protein labels", ["evaluate_foods.py"]),
+        ("Food packs, front against back", ["evaluate_claims.py"]),
         ("Public benchmark: real handwritten medicine names", ["benchmark_handwriting.py"]),
         ("Public benchmark: CORD v2 receipts", ["benchmark_cord.py"]),
         ("Attack test: the matcher", ["scripts/stress_match.py"]),

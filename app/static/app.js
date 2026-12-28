@@ -26,7 +26,9 @@ async function run(box, job, draw, waiting) {
   const tick = setInterval(() => { note.textContent = `${waiting} ${Math.round((Date.now() - start) / 1000)} s`; }, 1000);
   try {
     const d = await job();
-    if (mine === turn) draw(d);
+    if (mine !== turn) return;
+    await draw(d);
+    if (innerWidth < 832) box.scrollIntoView();          // on a phone the answer is below the form
   } catch (e) {
     if (mine === turn) box.replaceChildren(el('p', { className: 'error', textContent: e.message }));
   } finally { clearInterval(tick); }
@@ -89,7 +91,28 @@ function drawPrescription(d, page) {
   drawBag();
   $('#bagresult').replaceChildren(...(page ? [el('img', { className: 'paper', src: page, alt: 'The prescription that was read' })] : []), el('h2', { textContent: found.length ? `Check ${found.length} ${found.length === 1 ? 'medicine' : 'medicines'} against the paper` : 'No medicine could be read with certainty' }),
     el('p', { textContent: 'Morning, noon and night are filled in as 08:00, 14:00 and 20:00. Change them to suit the prescription, then press “Check my medicines”.' }),
-    ...(rest.length ? [el('h3', { textContent: 'Not added' }), list(rest.map(x => `${x.written}: ${x.status === 'choose' ? `could be ${x.choices.slice(0, 4).join(', ')}. Add it from the Medicine page` : x.problems[0]}`))] : []));
+    ...(rest.length ? [el('h3', { textContent: 'Not added' }), ...rest.map(notAdded)] : []));
+}
+
+function drawWord(d, url) {
+  const answer = el('div', {}), pick = (b, c) => {
+    for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b);
+    answer.replaceChildren(el('h3', { textContent: `The salt in ${c.name} is ${c.salt}` }), ...(c.products.length ? [
+      el('p', { textContent: 'The government list has it in these strengths. Choose the one on the paper.' }),
+      ...c.products.map(p => el('button', { type: 'button', className: 'offer', onclick: () => { go('medicine'); $('#medform').elements.text.value = p.name; $('#typed').open = true; $('#medform').requestSubmit(); } },
+        el('span', { textContent: p.name }), el('b', { textContent: rupees(p.mrp) }), el('small', { textContent: `Pack of ${p.pack.replace("'s", '')}` })))]
+      : [el('p', { textContent: 'The government list has no price for this salt on its own.' })]));
+  };
+  $('#bagresult').replaceChildren(el('img', { className: 'word', src: url, alt: 'A medicine name written by a doctor' }), el('h2', { textContent: `Patram reads “${d.read}”` }),
+    el('p', { textContent: 'Which name is on the paper?' }), el('div', { className: 'choices' }, ...d.choices.map(c => { const b = el('button', { type: 'button', className: 'plain', textContent: c.name }); b.onclick = () => pick(b, c); return b; })), answer);
+}
+
+// Handwriting is easy to misread, so similar names are only offered. The person picks, or types what the paper says.
+function notAdded(x) {
+  const names = x.status === 'choose' ? x.choices.slice(0, 4) : x.maybe || [];
+  return el('div', { className: 'claim maybe' }, el('h3', { textContent: x.written }), el('p', { textContent: x.status === 'choose' ? 'More than one medicine has this name.' : cap(x.problems[0]) + '.' }),
+    names.length > 0 && el('p', { textContent: 'Is it one of these? Pick one only if it is what the paper says.' }),
+    names.length > 0 && el('div', { className: 'choices' }, ...names.map(n => el('button', { type: 'button', className: 'plain', textContent: n, onclick: () => { go('medicine'); $('#medform').elements.text.value = n; $('#typed').open = true; $('#medform').requestSubmit(); } }))));
 }
 
 function slip(d) {
@@ -212,10 +235,13 @@ function drawFoods(d) {
 const refreshFoods = () => foods.length ? run($('#foodresult'), () => post('/api/compare', { items: foods }), drawFoods, 'Comparing') : emptyFood();
 const emptyFood = () => $('#foodresult').replaceChildren(el('p', { className: 'empty', textContent: 'Your packs will be compared here. A price is shown only when the label agrees with itself.' }));
 
-document.querySelectorAll('nav [data-tab]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('nav [data-tab]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('main').forEach(m => { m.hidden = m.id !== b.dataset.tab; });
-});
+function go(tab) {
+  document.querySelectorAll('nav [data-tab]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tab === tab));
+  document.querySelectorAll('main').forEach(m => { m.hidden = m.id !== tab; });
+  scrollTo(0, 0);
+}
+document.querySelectorAll('nav [data-tab]').forEach(b => { b.onclick = () => go(b.dataset.tab); });
+document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go); });
 $('#medform').onsubmit = e => {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(e.target));
@@ -231,24 +257,55 @@ $('#rxphoto').onchange = e => {
   e.target.value = '';
   if (f) run($('#bagresult'), () => post('/api/read?kind=prescription', f), d => drawPrescription(d, URL.createObjectURL(f)), 'Patram is reading the prescription.');
 };
-$('#foodphoto').onchange = e => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (f) run($('#foodresult'), () => post('/api/read?kind=food', f), d => {
-    const form = $('#foodform');
-    form.reset();
-    for (const [k, v] of Object.entries(d.values)) form.elements[k].value = v;
-    form.elements.ingredients.value = d.ingredients;
-    $('#foodresult').replaceChildren(el('h2', { textContent: 'Check these against the pack' }), el('p', { textContent: 'Patram filled in the form. Correct anything that is wrong, name the product, then add it.' }), list([...d.conflicts, ...d.unread]));
-    form.elements.product.focus();
-  }, 'Patram is reading the label.');
-};
+const VERDICT = { 'matches': 'yes', 'does not match': 'no', 'cannot tell': 'maybe' };
+let back = null, front = null, sides = {};
+
+function fillFood(d) {
+  const form = $('#foodform');
+  form.reset();
+  for (const [k, v] of Object.entries(d.values)) form.elements[k].value = v;
+  form.elements.ingredients.value = d.ingredients;
+}
+const foodForm = () => { const { product, ingredients, ...values } = Object.fromEntries(new FormData($('#foodform'))); return { values, ingredients }; };
+
+function drawPack(d, claims) {
+  const wrong = claims?.filter(c => c.verdict === 'does not match').length;
+  const title = !claims ? 'Now add the front' : wrong ? `${wrong} ${wrong === 1 ? 'claim does' : 'claims do'} not match the back` : claims.length ? 'The front matches the back' : 'No claim could be read on the front';
+  $('#foodresult').replaceChildren(el('h2', { className: wrong ? 'bad' : claims?.length ? 'good' : '', textContent: title }),
+    el('div', { className: 'sides' }, ...['front', 'back'].filter(k => sides[k]).map(k => el('img', { src: sides[k], alt: k === 'front' ? 'Front of the pack' : 'Back of the pack' }))),
+    ...(claims || []).map(c => el('div', { className: 'claim ' + VERDICT[c.verdict] }, el('h3', { textContent: c.claim }), el('p', { className: 'verdict', textContent: cap(c.verdict) }), el('p', { textContent: cap(c.why) + '.' }))),
+    ...(d.conflicts.length ? [el('h3', { textContent: 'The back disagrees with itself' }), list(d.conflicts)] : []), ...(d.unread.length ? [el('h3', { textContent: 'Fill these in yourself' }), list(d.unread)] : []),
+    el('p', { className: 'hint', textContent: 'Patram filled in the form. Correct anything that is wrong, name the product, then add it to compare prices.' }));
+}
+
+async function bothSides() {
+  const { claims } = await post('/api/claims', { ...foodForm(), front: { text: front.text, fields: front.fields }, back_text: back.raw.text });
+  return claims;
+}
+function side(input, kind, take) {
+  $(input).onchange = e => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (f) run($('#foodresult'), async () => { const d = await post('/api/read?kind=' + kind, f); return { d, url: URL.createObjectURL(f) }; }, async ({ d, url }) => {
+      take(d, url);
+      try {
+        if (back) drawPack(back, front && await bothSides());
+        else $('#foodresult').replaceChildren(el('h2', { textContent: 'Now add the back' }), el('div', { className: 'sides' }, el('img', { src: url, alt: 'Front of the pack' })));
+      } catch (err) { $('#foodresult').replaceChildren(el('p', { className: 'error', textContent: err.message })); }
+    }, 'Patram is reading the label.');
+  };
+}
+side('#foodphoto', 'food', (d, url) => { back = d; sides.back = url; fillFood(d); });
+side('#frontphoto', 'front', (d, url) => { front = d.raw; sides.front = url; });
+
 $('#foodform').onsubmit = async e => {
   e.preventDefault();
   const { product, ingredients, ...values } = Object.fromEntries(new FormData(e.target));
   try {
     foods.push({ product, ingredients, values, label: await post('/api/food', { values, ingredients }) });
     e.target.reset();
+    back = front = null;
+    sides = {};
     refreshFoods();
   } catch (err) { $('#foodresult').replaceChildren(el('p', { className: 'error', textContent: err.message })); }
 };
@@ -267,7 +324,7 @@ $('#bagform').onsubmit = e => {
   status = await (await fetch('/api/status')).json();
   $('#result').replaceChildren(el('p', { className: 'empty', textContent: `Your answer will appear here, beside the official price it came from. ${status.products.toLocaleString('en-IN')} tablets and capsules can be matched, using the list of ${status.list_date}.` }));
   if (!status.patram) {
-    for (const id of ['photo', 'foodphoto', 'rxphoto']) { $('#' + id).disabled = true; $('#' + id).parentElement.classList.add('off'); }
+    for (const id of ['photo', 'foodphoto', 'frontphoto', 'rxphoto']) { $('#' + id).disabled = true; $('#' + id).parentElement.classList.add('off'); }
     $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Photo reading is off here because Patram needs a GPU. Type a medicine, or try a page Patram has already read.';
     $('#typed').open = true;
   } else if (status.away) $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Hide any names first. Your photo is sent to our Hugging Face page, where Patram reads it in about 15 seconds.';
@@ -275,6 +332,22 @@ $('#bagform').onsubmit = e => {
     $('#pages').hidden = false;
     $('#pages .thumbs').append(...status.pages.map((id, n) => el('button', { type: 'button', className: 'page', onclick: () => run($('#bagresult'), () => post('/api/page', { id }), d => drawPrescription(d, `/api/example/${id}`), 'Reading') },
       el('img', { src: `/api/example/${id}`, alt: `Made-up prescription ${n + 1}`, loading: 'lazy' }))));
+  }
+  if (status.words.length) {
+    $('#words').hidden = false;
+    const word = id => el('button', { type: 'button', className: 'scribble', onclick: () => { go('bag'); run($('#bagresult'), () => post('/api/word', { id }), d => drawWord(d, `/api/example/${id}`), 'Reading'); } },
+      el('img', { src: `/api/example/${id}`, alt: 'A medicine name written by a doctor' }));
+    $('#words .thumbs').append(...status.words.map(word));
+    $('#scribbles').append(...status.words.slice(0, 4).map(word));
+  }
+  if (status.packs.length) {
+    $('#packs').hidden = false;
+    $('#packs .thumbs').append(...status.packs.map((id, n) => el('button', { type: 'button', className: 'page', onclick: () => run($('#foodresult'), () => post('/api/pack', { id }), d => {
+      back = d.back; front = d.front; sides = { front: `/api/example/front-${id}`, back: `/api/example/back-${id}` };
+      fillFood(d.back);
+      $('#foodform').elements.product.value = `Sample protein ${n + 1}`;
+      drawPack(d.back, d.claims);
+    }, 'Reading') }, el('img', { src: `/api/example/front-${id}`, alt: `Made-up pack ${n + 1}`, loading: 'lazy' }))));
   }
   if (status.examples.length) {
     $('#examples').hidden = false;

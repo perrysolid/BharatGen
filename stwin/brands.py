@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
@@ -93,6 +94,22 @@ def resolve(text, brands, products):
     if choices:
         return None, None, choices
     raise Unparsed(f"{', '.join(sorted(comp.names - known))} is not a drug or brand on the lists")
+
+
+def similar(name, strength, brands, limit=3):
+    """Names on the list that look like a misread name and exist in the same strength. Only ever offered to a person, never chosen."""
+    word, number = re.sub(r"[^a-z]", "", name.lower()), re.search(r"\d+(?:\.\d+)?", strength or "")
+    if len(word) < 4 or not number:
+        return []
+    mg, best = float(number.group()), {}
+    for b in brands:
+        if not any(abs(i.mg - mg) < 1e-6 for i in b.comp.ingredients):
+            continue
+        drugs = [i.name for i in b.comp.ingredients]
+        for first, shown in ((key(b.name).split(" ")[0], b.name), *([(drugs[0].replace(" ", ""), f"{drugs[0].capitalize()} {mg:g} mg {b.comp.form}")] if len(drugs) == 1 else [])):
+            if first not in best and abs(len(first) - len(word)) < 4:
+                best[first] = (SequenceMatcher(None, word, first).ratio(), shown)
+    return [shown for score, shown in sorted(best.values(), key=lambda t: (-t[0], t[1]))[:limit] if score >= .6]
 
 
 def alternatives(comp, brands, limit=5):

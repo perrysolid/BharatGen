@@ -2,9 +2,20 @@
 
 **Photograph your medicine strip and see whether the same medicine costs less, with proof from the official price list.**
 
+**Try it:** https://s-twin-bharat.onrender.com (the free server can take a minute to wake up)
+
 Built on [Patram 1.5 7B](https://huggingface.co/bharatgenai/Patram1.5-7B) for the Patram Innovision Hackathon, Track 4.
 
 **Result on 69 new photos, labelled before Patram read them and scored once:** S Twin accepted 42 readings and all 42 were right. It found 29 of 35 possible cheaper medicines and refused all 18 packs it should refuse. The same model with one prompt and no checks accepted 12 readings that broke the answer key. See [the write-up](docs/writeup.md).
+
+| What we tested | Result |
+|---|---|
+| Strips: 69 new photos | 42 of 42 accepted readings right, 18 of 18 bad packs refused |
+| Prescriptions in handwriting-style fonts, phone-photo look | 33 of 36 medicines accepted, all right; 6 of 6 unusable lines refused |
+| Food packs, front against back | 35 of 35 true claims confirmed, 10 of 10 false claims caught |
+| Real doctors' handwriting, 156 names | right salt among the three choices 121 times; copying the word is right 36 times |
+| Attack tests | 31,156 altered or real medicines, 0 wrong matches |
+| Savings | 6,164 brands have an exact twin; the typical twin costs 78% less |
 
 ## How it works
 1. Patram reads the strip three ways: the medicine-name line, all the small print word for word, and the fields as JSON.
@@ -31,6 +42,7 @@ No GPU? [`kaggle/try_your_photo.ipynb`](kaggle/try_your_photo.ipynb) runs on Kag
 ## The app
 ```
 python app/server.py                                  # typed details; no model needed
+python app/server.py --patram space                   # photos, read by full-size Patram in our Hugging Face Space (needs HF_TOKEN)
 python app/server.py --patram bf16                    # photos, on a GPU
 python app/server.py --patram mac --mac-model FOLDER  # photos, on an Apple computer (4-bit community conversion, not yet tested)
 ```
@@ -38,7 +50,11 @@ Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
 
 **Other brands and shops:** type or scan a brand to see others with the same composition, with their March 2025 MRPs, and open a shop's own page for today's price. The app does not scrape shops: Netmeds' terms forbid it, and 1mg, PharmEasy, Netmeds and Apollo ask robots to stay off their search pages. Brands whose release type is unclear are never called the same.
 
-**Printed prescriptions:** Patram reads the page, and a strength, schedule or duration is used only when it is printed beside its own medicine. The person checks every line. Handwriting is not supported. On 12 made-up pages (42 lines) read by Patram: 30 of 34 usable medicines accepted, all 8 unusable lines refused, and no wrong medicine, time or duration. Score it with `python evaluate_prescriptions.py`.
+**Printed prescriptions:** Patram reads the page, and a strength, schedule or duration is used only when it is printed beside its own medicine. The person checks every line. On 12 made-up pages (42 lines) read by Patram: 30 of 34 usable medicines accepted, all 8 unusable lines refused, and no wrong medicine, time or duration. Score it with `python evaluate_prescriptions.py`. On 12 harder pages, in handwriting-style fonts and made to look like phone photos, 33 of 36 usable medicines were accepted, all right, and all 6 unusable lines were refused (`--hard`).
+
+**Doctors' handwriting:** `python benchmark_handwriting.py` scores 156 real handwritten names from a [public Kaggle set](https://www.kaggle.com/datasets/mamun1113/doctors-handwritten-prescription-bd-dataset) (Bangladesh, ODbL), two for each of its 78 brands. Patram copies the word exactly 36 times. S Twin therefore offers three similar names and the person picks: the right name is there 109 times and the right salt 121 times. Those three come from the set's own 78 names. Among 7,137 names, the right one is in the first three 70 times.
+
+**Phone photos:** 35 strips made to look like quick phone photos (`python evaluate.py --phone`): S Twin accepted 22 and 1 was wrong, against 31 and 5 for one prompt.
 
 **Second test set:** scored with the code at commit 8826147; the first scores are kept in `results/*_fresh_first_scoring_8826147.json`. Later code can print slightly different numbers. Run `python evaluate.py --split fresh`, and add `--precision 4bit` for the compressed model.
 
@@ -62,11 +78,15 @@ More than half of the baseline's errors at full precision (7 of 12) took the str
 
 **My medicines:** add several medicines to find the same drug hidden in two packs, total the saving, and add reminders to Google Calendar or download them with alerts. The person copies times and days from their own prescription; the app never suggests a dose and does not check interactions.
 
-**Protein and food:** the app checks that a label's own numbers agree, works out the price of 25 g of protein, and ranks only packs with the same kind of protein. It cannot tell how much protein is really in the pack; only a laboratory can.
+**Food packs, front against back:** Patram reads both sides. Code checks the protein figure, net weight and claims such as "No added sugar", "Vegan" or "High protein" against the nutrition table and ingredients, using [FSSAI's 2018 claim limits](https://fssai.gov.in/docs/food-law/regulations/Compendium_Advertising_Claims_Regulations_14_12_2022.pdf). On 12 made-up packs with 45 claims, all 35 true claims were confirmed and all 10 false ones caught (`python evaluate_claims.py`). The test was committed before Patram read it (`fa3fbcd`).
+
+**Protein:** the app checks that a label's own numbers agree, works out the price of 25 g of protein, and ranks only packs with the same kind of protein. It cannot tell how much protein is really in the pack; only a laboratory can.
 
 ## Data
 - **Prices:** `data/janaushadhi_2026-12-27.csv`, all 2,453 products exported from the [official list](https://www.pmbi.co.in/ProductList.aspx) on 27 December 2026. 1,343 tablets and capsules parse to an exact composition; the rest are skipped, not guessed.
 - **Brands:** 13,309 tablets and capsules, built on first run by `scripts/import_brands.py` from a [public Kaggle set](https://www.kaggle.com/datasets/drowsyng/medicines-dataset) listed as Apache 2.0 and originally collected from netmeds.com. The table is not copied into this repository.
 - **Prescriptions:** 12 made-up pages with 42 medicines, drawn by `scripts/make_prescriptions.py`.
+- **Handwriting:** eight of the public words and the 78 salts are in `eval/handwriting`, under the ODbL.
+- **3D:** the home page uses [three.js](https://threejs.org) (MIT), stored in `app/static`.
 - **Photos:** 118 from a [public Kaggle set](https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset) listed as MIT. Many look like shop photos, so they are downloaded and hash-checked, not copied here. 11 are for development, 38 for the first test and 69 for the second.
 - **Answers:** `eval/labels.csv` was drafted by an AI assistant from the photos and still needs checking by a person. The set's folder names are not used, because some are wrong.

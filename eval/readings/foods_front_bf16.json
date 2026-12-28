@@ -1,0 +1,98 @@
+{
+ "fd01.jpg": {
+  "text": "SAMPLE PROTEIN 1\n24 g\nPROTEIN PER SERVING\nHigh Protein\nNo Added Sugar\nVegan\nNet weight 990 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 24, \"protein_per\": \"serving\", \"net_weight_g\": 990, \"claims\": [\"High Protein\", \"No Added Sugar\", \"Vegan\"]}",
+  "seconds": {
+   "text": 2.87,
+   "fields": 1.54
+  }
+ },
+ "fd02.jpg": {
+  "text": "SAMPLE PROTEIN 2\n27 g\nPROTEIN PER SERVING\n100% Whey Isolate\nSoy Free\nNet weight 900 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 27, \"protein_per\": \"serving\", \"net_weight_g\": 900, \"claims\": [\"100% Whey Isolate\", \"Soy Free\"]}",
+  "seconds": {
+   "text": 2.85,
+   "fields": 1.52
+  }
+ },
+ "fd03.jpg": {
+  "text": "SAMPLE PROTEIN 3\n52 g\nPROTEIN PER 100 G\nPlant Based\nHigh Protein\nNet weight 500 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 52, \"protein_per\": \"100 G\", \"net_weight_g\": 500, \"claims\": [\"Plant Based\", \"High Protein\"]}",
+  "seconds": {
+   "text": 1.52,
+   "fields": 1.38
+  }
+ },
+ "fd04.jpg": {
+  "text": "SAMPLE PROTEIN 4\n30 g\nPROTEIN PER 100 G\nNo Palm Oil\nVegan\nNet weight 480 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 30, \"protein_per\": \"100 G\", \"net_weight_g\": 480, \"claims\": [\"No Palm Oil\", \"Vegan\"]}",
+  "seconds": {
+   "text": 1.57,
+   "fields": 1.41
+  }
+ },
+ "fd05.jpg": {
+  "text": "SAMPLE PROTEIN 5\n27.3 g\nPROTEIN PER SERVING\nGluten Free\nNet weight 1000 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": \"27.3\", \"protein_per\": \"SERVING\", \"net_weight_g\": \"1000\", \"claims\": [\"Gluten Free\"]}",
+  "seconds": {
+   "text": 1.56,
+   "fields": 1.45
+  }
+ },
+ "fd06.jpg": {
+  "text": "SAMPLE PROTEIN 6\n24.6 g\nPROTEIN PER SERVING\nVegan\nNo Soy\nNet weight 480 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 24.6, \"protein_per\": \"serving\", \"net_weight_g\": 480, \"claims\": [\"Vegan\", \"No Soy\"]}",
+  "seconds": {
+   "text": 1.57,
+   "fields": 1.56
+  }
+ },
+ "fd07.jpg": {
+  "text": "SAMPLE PROTEIN 7\n30 g\nPROTEIN PER SERVING\nPlant Based\nNet weight 990 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": \"30 g\", \"protein_per\": \"serving\", \"net_weight_g\": \"990 g\", \"claims\": [\"Plant Based\", \"Synthetic pack. Not a real product.\"]}",
+  "seconds": {
+   "text": 1.45,
+   "fields": 1.63
+  }
+ },
+ "fd08.jpg": {
+  "text": "SAMPLE PROTEIN 8\n24.8 g\nPROTEIN PER SERVING\n100% Whey Isolate\nHigh Protein\nNet weight 990 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 24.8, \"protein_per\": \"serving\", \"net_weight_g\": 990, \"claims\": [\"100% Whey Isolate\", \"High Protein\"]}",
+  "seconds": {
+   "text": 1.67,
+   "fields": 1.59
+  }
+ },
+ "fd09.jpg": {
+  "text": "SAMPLE PROTEIN 9\n27 g\nPROTEIN PER SERVING\nNo Added Sugar\nNet weight 990 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 27, \"protein_per\": \"SERVING\", \"net_weight_g\": 990, \"claims\": [\"No Added Sugar\"]}",
+  "seconds": {
+   "text": 1.48,
+   "fields": 1.33
+  }
+ },
+ "fd10.jpg": {
+  "text": "SAMPLE PROTEIN 10\n24 g\nPROTEIN PER SERVING\n100% Whey Isolate\nNet weight 1390 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 24, \"protein_per\": \"serving\", \"net_weight_g\": 1390, \"claims\": [\"SAMPLE PROTEIN 10\", \"24 g PROTEIN PER SERVING\", \"100% Whey Isolate\", \"Net weight 1390 g\", \"Synthetic pack. Not a real product.\"]}",
+  "seconds": {
+   "text": 1.56,
+   "fields": 2.45
+  }
+ },
+ "fd11.jpg": {
+  "text": "SAMPLE PROTEIN 11\n28 g\nPROTEIN PER SERVING\nSoy Free\nPlant Based\nNet weight 992 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 28, \"protein_per\": \"serving\", \"net_weight_g\": 992, \"claims\": [\"Soy Free\", \"Plant Based\"]}",
+  "seconds": {
+   "text": 1.55,
+   "fields": 1.43
+  }
+ },
+ "fd12.jpg": {
+  "text": "SAMPLE PROTEIN 12\n60 g\nPROTEIN PER 100 G\nNo Added Sugar\nHigh Protein\nNet weight 1000 g\nSynthetic pack. Not a real product.",
+  "fields": "{\"protein_g\": 60, \"protein_per\": \"100 G\", \"net_weight_g\": 1000, \"claims\": [\"No Added Sugar\", \"High Protein\"]}",
+  "seconds": {
+   "text": 1.59,
+   "fields": 1.5
+  }
+ }
+}

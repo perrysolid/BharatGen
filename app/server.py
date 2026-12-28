@@ -23,7 +23,7 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from stwin import bag, brands, claims, food, prescription, reader     # noqa: E402
+from stwin import bag, brands, claims, food, handwriting, prescription, reader     # noqa: E402
 from stwin.composition import Unparsed                        # noqa: E402
 from stwin.match import find, load                            # noqa: E402
 from stwin.space import PatramSpace, SpaceError               # noqa: E402
@@ -181,14 +181,40 @@ def check_bag(d):
                 google=bag.google_links(events, start))
 
 
+def word_out(raw, salts):
+    """A handwritten name: three similar names, each with its salt and what the government list has for that salt."""
+    names = {handwriting.flat(k): k for k in salts}
+    out = []
+    for n in handwriting.shortlist(raw, sorted(names)):
+        text = salts[names[n]]
+        out.append(dict(name=names[n], salt=handwriting.salt(text), products=[
+            dict(name=p.name, pack=p.pack, mrp=p.mrp, unit_price=p.unit_price) for p in handwriting.official(text, PRODUCTS)]))
+    return dict(read=raw["word"], choices=out)
+
+
 class Examples:
     """Photos already read by Patram, for trying the app without a GPU."""
 
     def __init__(self):
-        self.items, folder = {}, ROOT / "eval"
+        self.items, self.pictures, folder = {}, {}, ROOT / "eval"
         self.pages, saved = {}, folder / "readings" / "prescriptions_bf16.json"
         if saved.exists():
             self.pages = {k: (folder / "prescriptions" / k, v) for k, v in json.loads(saved.read_text()).items()}
+        hard = folder / "readings" / "prescriptions_hard_bf16.json"
+        if hard.exists():
+            self.pages = {**{k: (folder / "prescriptions_hard" / k, v) for k, v in json.loads(hard.read_text()).items()}, **self.pages}
+        self.packs, sides = {}, [folder / "readings" / f"{n}_bf16.json" for n in ("foods_front", "foods")]
+        if all(s.exists() for s in sides):
+            front, back = (json.loads(s.read_text()) for s in sides)
+            for k in front:
+                self.packs[k] = (front[k], back[k])
+                self.pictures.update({f"front-{k}": folder / "foods_front" / k, f"back-{k}": folder / "foods" / k})
+        self.words, self.salts, hand = {}, {}, folder / "readings" / "handwriting_bf16.json"
+        if hand.exists():
+            saved = json.loads(hand.read_text())
+            self.salts = json.loads((folder / "handwriting" / "salts.json").read_text())
+            self.words = {f"word-{p.stem}": saved[p.name] for p in sorted((folder / "handwriting").glob("*.png")) if p.name in saved}
+            self.pictures.update({k: folder / "handwriting" / f"{k[5:]}.png" for k in self.words})
         for name in ("bf16", "4bit"):
             f = folder / "readings" / f"{name}.json"
             if f.exists():
@@ -221,12 +247,12 @@ def make_handler(patram, examples):
             path = urlparse(self.path).path
             if path == "/api/status":
                 return self.reply(dict(patram=patram.precision if patram else None, away=isinstance(patram, PatramSpace), products=len(PRODUCTS),
-                                       list_date=LIST_DATE, examples=list(examples.items), pages=list(examples.pages)))
+                                       list_date=LIST_DATE, examples=list(examples.items), pages=list(examples.pages), packs=list(examples.packs), words=list(examples.words)))
             if path.startswith("/api/example/"):
                 name = path.rsplit("/", 1)[1]
-                photo = examples.items.get(name) or examples.pages.get(name)
+                photo = (examples.items.get(name) or examples.pages.get(name) or [examples.pictures.get(name)])[0]
                 if photo:
-                    return self.reply(photo[0].read_bytes(), IMAGES[photo[0].suffix.lower()])
+                    return self.reply(photo.read_bytes(), IMAGES[photo.suffix.lower()])
             f = STATIC / ("index.html" if path == "/" else path.lstrip("/"))
             if f.parent == STATIC and f.suffix in TYPES and f.is_file():
                 return self.reply(f.read_bytes(), TYPES[f.suffix])
@@ -257,6 +283,16 @@ def make_handler(patram, examples):
                     if d.get("id") not in examples.pages:
                         raise BadRequest("That example is not available")
                     return self.reply(prescription_out(examples.pages[d["id"]][1]))
+                if url.path == "/api/word":
+                    if d.get("id") not in examples.words:
+                        raise BadRequest("That example is not available")
+                    return self.reply(word_out(examples.words[d["id"]], examples.salts))
+                if url.path == "/api/pack":
+                    if d.get("id") not in examples.packs:
+                        raise BadRequest("That example is not available")
+                    front, back = examples.packs[d["id"]]
+                    label = food.judge(back)
+                    return self.reply(dict(front=front, back={**label_out(label), "raw": back}, claims=claims.check(front, label, back["text"])))
                 if url.path == "/api/food":
                     return self.reply(label_out(typed_label(d)))
                 if url.path == "/api/claims":

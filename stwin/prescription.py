@@ -2,11 +2,12 @@
 
 Patram transcribes the page and extracts a list. Each strength, schedule and duration
 must appear in the transcription next to its own medicine, so one line's dose cannot
-silently move to another. Handwriting is outside what has been tested.
+silently move to another. Doctors' handwriting is often misread, so an unknown
+name only brings up similar names for the person to choose from.
 """
 import re
 
-from .brands import resolve
+from .brands import resolve, similar
 from .composition import RELEASE, SALTS, STRENGTH, Unparsed, _find
 from .reader import first_json
 
@@ -83,7 +84,7 @@ def judge(raw, brands, products):
         name, strength = str(m["name"]).strip(), str(m.get("strength") or "").strip()
         written = name if not strength or _flat(strength) in names[i] else f"{name} {strength}"
         item = dict(written=" ".join(filter(None, [written, m.get("form")])), status="unread", text=None, times=[], tablets=None, days=None,
-                    choices=[], problems=[], unsure=False)
+                    choices=[], maybe=[], problems=[], unsure=False)
         out.append(item)
         if not spots[i]:
             item["problems"].append("the name was not found in the second reading")
@@ -120,6 +121,7 @@ def judge(raw, brands, products):
             _, brand, item["choices"] = resolve(item["written"], brands, products)
         except Unparsed as e:
             item["problems"].insert(0, str(e))
+            item["maybe"] = similar(name, strength, brands)
             continue
         if item["choices"]:
             item["status"] = "choose"

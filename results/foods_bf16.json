@@ -1,0 +1,11 @@
+{
+ "numbers": 108,
+ "one_prompt_right": 108,
+ "one_prompt_wrong": 0,
+ "checked_right": 108,
+ "checked_wrong": 0,
+ "contradictions": 4,
+ "contradictions_caught": 4,
+ "good_labels": 8,
+ "good_labels_wrongly_flagged": 0
+}

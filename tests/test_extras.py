@@ -20,7 +20,7 @@ def test_every_sentence_on_the_page_has_hindi():
         found, skip = [], False
 
         def handle_starttag(self, tag, attrs):
-            self.skip = tag in ("title", "script", "style")
+            self.skip = tag in ("title", "script", "style") or ("class", "said") in attrs      # quotes stay as printed
 
         def handle_data(self, d):
             if d.strip() and not self.skip:

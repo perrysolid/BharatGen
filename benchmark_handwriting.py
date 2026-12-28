@@ -4,7 +4,8 @@
   python benchmark_handwriting.py --live bf16     read the words again with Patram, then score (GPU)
 
 Doctor's Handwritten Prescription BD dataset, Kaggle, mamun1113: single words with no personal details. Two words for each of
-its 78 medicine names, the first two in file order of its test split. Downloaded, never copied here, never used for training.
+its 78 medicine names, the first two in file order of its test split. Downloaded, never used for training. Eight words are kept in
+eval/handwriting for the website, under the same licence (ODbL).
 """
 import argparse
 import csv
@@ -17,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from stwin.handwriting import flat, readable, salt, shortlist
 from stwin.reader import Patram, save_json
 
 HERE = Path(__file__).parent
@@ -28,10 +30,6 @@ PROMPTS = {
                "Reply with the letters only.",
 }
 MAX_TOKENS = {"word": 20, "letters": 60}
-
-
-def flat(s):
-    return re.sub(r"[^a-z]", "", str(s).lower())
 
 
 def load():
@@ -52,10 +50,6 @@ def load():
     return out, sorted(seen)
 
 
-def readable(raw):
-    return "" if "not visible" in raw["word"].lower() else flat(raw["word"])
-
-
 def exact(raw, names):
     return readable(raw) or None
 
@@ -70,12 +64,6 @@ def checked(raw, names):
     """Accept only a name that is on the list, letter for letter, and that both readings agree on."""
     w = readable(raw)
     return w if w in names and flat(raw["letters"]) == w else None
-
-
-def shortlist(raw, names, n=3):
-    """Names to show the person, who picks one. Never picked for them."""
-    w = readable(raw)
-    return sorted(names, key=lambda x: -SequenceMatcher(None, w, x).ratio())[:n] if w else []
 
 
 def main():
@@ -112,6 +100,9 @@ def main():
         print(f"  {label:26} answered {answered}, right {right}, wrong {answered - right}")
     out["right name in the three shown"] = sum(flat(r["truth"]) in shortlist(r, names) for r in raw.values())
     print(f"  right name in the three shown to the person: {out['right name in the three shown']}")
+    salts = {flat(k): salt(v) for k, v in json.loads((HERE / "eval" / "handwriting" / "salts.json").read_text()).items()}
+    out["right salt in the three shown"] = sum(salts[flat(r["truth"])] in {salts[n] for n in shortlist(r, names)} for r in raw.values())
+    print(f"  right salt in the three shown to the person: {out['right salt in the three shown']}")
     save_json(HERE / "results" / f"handwriting_{o.live or 'bf16'}.json", out)
 
 

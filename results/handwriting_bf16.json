@@ -1,0 +1,21 @@
+{
+ "words": 156,
+ "names": 78,
+ "copied exactly": {
+  "answered": 140,
+  "right": 36,
+  "wrong": 104
+ },
+ "closest name on the list": {
+  "answered": 140,
+  "right": 96,
+  "wrong": 44
+ },
+ "S Twin check": {
+  "answered": 28,
+  "right": 27,
+  "wrong": 1
+ },
+ "right name in the three shown": 109,
+ "right salt in the three shown": 121
+}

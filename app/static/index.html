@@ -11,14 +11,48 @@
 <header>
   <p class="brand">S Twin</p>
   <nav aria-label="What to check">
-    <button data-tab="medicine" aria-pressed="true">Medicine</button>
+    <button data-tab="home" aria-pressed="true">Home</button>
+    <button data-tab="medicine" aria-pressed="false">Medicine</button>
     <button data-tab="bag" aria-pressed="false">My medicines</button>
     <button data-tab="food" aria-pressed="false">Food</button>
     <button id="lang" lang="hi">हिंदी</button>
   </nav>
 </header>
 
-<main id="medicine">
+<main id="home">
+  <section class="hero">
+    <div class="pitch">
+      <h1>Different fronts. Same back.</h1>
+      <p class="lead">The brand is on the front of a medicine strip. What it really is, is in the small print behind. S Twin reads that print and finds the same medicine for less, with the government’s own price list as proof.</p>
+      <div class="start"><button class="go" data-go="medicine">Check a medicine</button><button class="plain" data-go="bag">Read a prescription</button><button class="plain" data-go="food">Check a food pack</button></div>
+    </div>
+    <div class="stage">
+      <div id="stage" role="button" tabindex="0" aria-label="Two medicine strips with different fronts and the same back. Press to turn them over."></div>
+      <p class="hint">Tap or drag to turn the strips over</p>
+    </div>
+  </section>
+  <section class="facts">
+    <p><b>6,164 brands</b> have an exact twin on the Jan Aushadhi list.</p>
+    <p><b>78% less</b> is what the typical twin costs.</p>
+    <p><b>42 of 42</b> accepted readings were right on new test photos.</p>
+  </section>
+  <section class="reads">
+    <h2>Patram reads the strip three times</h2>
+    <div class="three">
+      <div class="strip"><h3>The name line</h3><p class="said" lang="en">FLUOXETINE CAPSULES IP 20 mg</p></div>
+      <div class="strip"><h3>All the small print</h3><p class="said" lang="en">Each Hard Gelatin Capsule Contains: Fluoxetine Hydrochloride I.P. equivalent to Fluoxetine 20 mg</p></div>
+      <div class="strip"><h3>The facts</h3><p class="said" lang="en">Fluoxetine Hydrochloride, 20 mg, capsule</p></div>
+    </div>
+    <p class="lead">Drug, strength, release type and form must agree across the readings. Only then does S Twin look for a twin. If they do not agree, it says so and gives no answer.</p>
+  </section>
+  <section class="more">
+    <div class="wide"><h2>Doctor’s handwriting, down to the salt</h2><p>Patram reads the scribble and S Twin offers the closest names. You pick what the paper says, and see the salt and its government price.</p><div class="scribbles" id="scribbles"></div></div>
+    <div><h2>Prescriptions become reminders</h2><p>Patram reads a printed prescription. You check each line, then send the times to your calendar.</p><button class="plain" data-go="bag">Try a prescription</button></div>
+    <div><h2>Food packs, front against back</h2><p>“No added sugar” on the front, sugar in the ingredients. S Twin compares both sides and shows what does not match.</p><button class="plain" data-go="food">Try a food pack</button></div>
+  </section>
+</main>
+
+<main id="medicine" hidden>
   <section class="ask">
     <h1>Find your medicine's cheaper twin</h1>
     <p class="lead">Photograph the printed side of the strip. S Twin looks for the same drug, strength and form in the government's Jan Aushadhi price list.</p>
@@ -47,6 +81,7 @@
     <label class="shoot"><input type="file" accept="image/*" id="rxphoto">Choose a printed prescription</label>
     <p class="hint" id="rxnote"></p>
     <div id="pages" hidden><p>Or try a made-up prescription Patram has already read</p><div class="thumbs"></div></div>
+    <div id="words" hidden><p>Or try a word written by a real doctor</p><div class="thumbs"></div></div>
     <form id="bagform">
       <label>First day<input type="date" name="start" required></label>
       <div id="bagitems"></div>
@@ -59,10 +94,12 @@
 
 <main id="food" hidden>
   <section class="ask">
-    <h1>See what the protein really costs</h1>
-    <p class="lead">Add two or more packs. S Twin checks each label's own numbers, then ranks packs that use the same kind of protein.</p>
-    <label class="shoot"><input type="file" accept="image/*" id="foodphoto">Choose a label photo</label>
+    <h1>Does the front match the back?</h1>
+    <p class="lead">Photograph both sides of a pack. S Twin checks the claims on the front against the nutrition table and ingredients, then compares what the protein really costs.</p>
+    <label class="shoot"><input type="file" accept="image/*" id="foodphoto">1. Choose the back, with the nutrition table</label>
+    <label class="shoot second"><input type="file" accept="image/*" id="frontphoto">2. Choose the front</label>
     <p class="hint" id="foodnote"></p>
+    <div id="packs" hidden><p>Or try a made-up pack Patram has already read</p><div class="thumbs"></div></div>
     <form id="foodform">
       <label>Product<input name="product" required autocomplete="off"></label>
       <div class="pair">
@@ -88,5 +125,6 @@
 </footer>
 <script src="hindi.js"></script>
 <script src="app.js"></script>
+<script type="module" src="strips3d.js"></script>
 </body>
 </html>
