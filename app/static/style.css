@@ -43,7 +43,7 @@ a.button { display: inline-block; border: 1.5px solid var(--ink); border-radius:
 .pills { display: flex; flex-wrap: wrap; gap: .45rem; }
 .pills i { width: 1.65rem; height: 1.65rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e3e7f5 45%, #9aa3bd); box-shadow: 0 0 0 3px #b9c2cb; }
 .twin .pills i { background: radial-gradient(circle at 35% 30%, #fff, #d6f0e4 45%, #6fb097); }
-#result .empty { padding: 1.2rem 0; }
+#result .empty, .waiting { padding: 1.2rem 0; }
 .SAME h2 { color: var(--leaf); } .ASK h2 { color: var(--ink); } .NONE h2, .UNREAD h2 { color: var(--rx); }
 .paper { display: block; width: 100%; max-height: 34rem; object-fit: contain; object-position: left top; margin-bottom: 1.2rem; }
 .buying { margin-top: 2rem; }

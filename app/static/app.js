@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s);
 const rupees = n => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
-let status = {}, foods = [], bag = [], turn = 0;
+let status = {}, foods = [], bag = [];
+const turns = {};                                     // each answer box has its own count, so work in one never cancels another
 
 // All page text goes through textContent, so nothing printed on a pack can become code.
 function el(tag, props = {}, ...kids) {
@@ -48,7 +49,7 @@ async function askSpace(file, kind) {
 }
 
 async function readPhoto(file, kind) {
-  if (!status.away) return post('/api/read?kind=' + kind, file);
+  if (status.products && !status.away) return post('/api/read?kind=' + kind, file);
   let raw;
   try { raw = await askSpace(file, kind); } catch { return post('/api/read?kind=' + kind, file); }
   return post('/api/judge', { kind, raw });
@@ -56,18 +57,18 @@ async function readPhoto(file, kind) {
 
 // Only the newest request may draw, so a slow old photo cannot replace a newer answer.
 async function run(box, job, draw, waiting, photo) {
-  const mine = ++turn, start = Date.now();
-  const note = el('p', { className: 'empty', textContent: waiting });
+  const mine = turns[box.id] = (turns[box.id] || 0) + 1, start = Date.now();
+  const note = el('p', { className: 'waiting', textContent: waiting });
   box.replaceChildren(...(photo ? [el('div', { className: 'scan' }, el('img', { src: photo, alt: '' }), el('i'))] : []), note);
   if (photo && innerWidth < 832) box.scrollIntoView();
   const tick = setInterval(() => { note.textContent = `${waiting} ${Math.round((Date.now() - start) / 1000)} s`; }, 1000);
   try {
     const d = await job();
-    if (mine !== turn) return;
+    if (mine !== turns[box.id]) return;
     await draw(d);
     if (innerWidth < 832) box.scrollIntoView();          // on a phone the answer is below the form
   } catch (e) {
-    if (mine === turn) box.replaceChildren(el('p', { className: 'error', textContent: e.message }));
+    if (mine === turns[box.id]) box.replaceChildren(el('p', { className: 'error', textContent: e.message }));
   } finally { clearInterval(tick); }
 }
 
@@ -88,7 +89,7 @@ const HEAD = {
 // The same wording the server's parser accepts.
 const asText = d => d.read_as.ingredients.map(i => i.replace('(slow release)', '(SR)').replace('(stomach-protected)', '(GR)')).join(' and ') + ' ' + d.read_as.form;
 
-function drawBag() {
+function drawBag(busy) {
   $('#bagitems').replaceChildren(...bag.map((m, i) => {
     const field = (label, name, props = {}) => el('label', {}, label, el('input', { value: m[name] ?? '', oninput: e => { m[name] = e.target.value; bagHint(); keep(); }, autocomplete: 'off', ...props }));
     return el('fieldset', { className: 'dose' }, el('legend', { textContent: cap(m.title) }),
@@ -98,13 +99,13 @@ function drawBag() {
   }));
   $('#bagform .go').hidden = !bag.length;
   document.querySelector('[data-tab=bag]').textContent = bag.length ? `My medicines (${bag.length})` : 'My medicines';
-  bagHint();
+  if (!busy) bagHint();
   keep();
 }
 
 // Also clears an old result, so reminders with outdated times cannot be downloaded.
 function bagHint() {
-  turn++;
+  turns.bagresult = (turns.bagresult || 0) + 1;
   $('#bagresult').replaceChildren(el('p', { className: 'empty', textContent: bag.length ? 'Press “Check my medicines” when the list is complete.' : 'No medicines added yet. Find one on the Medicine page, then press “Add to my medicines”.' }));
 }
 
@@ -332,7 +333,7 @@ async function whoAmI() {
   localStorage.setItem('signedin', 1);
   comeIn(d.name);
   bag.push(...d.items);
-  drawBag();
+  drawBag($('#bagresult .waiting'));                   // a prescription may already be being read
 }
 let saving = 0;
 function keep() {                                      // a signed-in person's list follows them to another phone
@@ -438,7 +439,7 @@ const EXAMPLES = {
 };
 async function example(tab) {
   if (!EXAMPLES[tab] || !status.products) return;
-  const [box, name, job, draw] = EXAMPLES[tab], before = turn, idle = () => turn === before && $(box + ' > .empty') && !(tab === 'bag' && bag.length) && !(tab === 'food' && foods.length);
+  const [box, name, job, draw] = EXAMPLES[tab], idle = () => $(box + ' > .empty') && !(tab === 'bag' && bag.length) && !(tab === 'food' && foods.length);
   if (!idle()) return;
   try {
     const d = await job();
@@ -455,7 +456,7 @@ async function example(tab) {
   $('#bagform').elements.start.value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   drawBag();
   status = await (await fetch('/api/status')).json();
-  $('#result').replaceChildren(el('p', { className: 'empty', textContent: `${status.products.toLocaleString('en-IN')} government prices, from the list of ${status.list_date}.` }));
+  if (!$('#result').childNodes.length) $('#result').replaceChildren(el('p', { className: 'empty', textContent: `${status.products.toLocaleString('en-IN')} government prices, from the list of ${status.list_date}.` }));
   if (!status.patram) {
     for (const id of ['photo', 'foodphoto', 'frontphoto', 'rxphoto']) { $('#' + id).disabled = true; $('#' + id).parentElement.classList.add('off'); }
     $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Photo reading is off here because Patram needs a GPU. Type a medicine, or try a page Patram has already read.';
