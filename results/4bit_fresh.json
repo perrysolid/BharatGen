@@ -10,7 +10,25 @@
   "right_offers": 32,
   "possible_offers": 35,
   "refused": 9,
-  "should_refuse": 18
+  "should_refuse": 18,
+  "fields_right_of_given": {
+   "drug": [
+    48,
+    50
+   ],
+   "strength": [
+    47,
+    50
+   ],
+   "slow release": [
+    47,
+    50
+   ],
+   "form": [
+    50,
+    50
+   ]
+  }
  },
  "stwin": {
   "photos": 69,
@@ -23,7 +41,25 @@
   "right_offers": 22,
   "possible_offers": 35,
   "refused": 18,
-  "should_refuse": 18
+  "should_refuse": 18,
+  "fields_right_of_given": {
+   "drug": [
+    31,
+    31
+   ],
+   "strength": [
+    31,
+    31
+   ],
+   "slow release": [
+    31,
+    31
+   ],
+   "form": [
+    31,
+    31
+   ]
+  }
  },
  "median_seconds_per_photo": 37.92
 }

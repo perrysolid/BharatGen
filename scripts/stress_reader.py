@@ -2,7 +2,7 @@
 
   python scripts/stress_reader.py
 
-Strips: Patram's real readings of the first photo set, with one of the three readings changed.
+Strips: Patram's real full-size readings of all 118 photos, with one of the three readings changed.
 Prescriptions: perfect readings of the made-up pages, with one line changed.
 """
 import json

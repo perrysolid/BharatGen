@@ -9,6 +9,7 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote
 
@@ -38,6 +39,7 @@ class Brand:
         return round(self.mrp / self.units, 2)
 
 
+@lru_cache(maxsize=50_000)
 def key(text):
     """'Tab. Pantocid 40 mg' and "Pantocid 40mg Tablet 15'S" both become 'pantocid 40'."""
     t = re.sub(r"^\s*(?:tab(?:let)?s?|cap(?:sule)?s?|t|c)\s*[.:]?\s+", "", text.lower())

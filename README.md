@@ -16,11 +16,17 @@ It never tells anyone to switch. Medicines where small changes matter, such as w
 
 ## Run it
 ```
+pip install -r requirements.txt
+python run_all.py                   # every result, no GPU, about a minute
 python -m pytest -q
-python evaluate.py --live bf16      # 20 GB+ of GPU memory, or two 16 GB GPUs; needs HF_TOKEN
-python evaluate.py                  # score saved readings, no GPU
 ```
-`kaggle/read_strips.ipynb` does the GPU part on Kaggle's free T4 x2.
+To read photos with Patram you need a 20 GB+ GPU, or two 16 GB GPUs, and `HF_TOKEN`:
+```
+pip install -r requirements-gpu.txt
+python read_photo.py strip.jpg                          # your own photo; also --kind prescription or food
+python evaluate.py --split fresh --live bf16            # read the test photos again, then score
+```
+No GPU? [`kaggle/try_your_photo.ipynb`](kaggle/try_your_photo.ipynb) runs on Kaggle's free T4 x2.
 
 ## The app
 ```
@@ -44,9 +50,15 @@ Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
 
 More than half of the baseline's errors at full precision (7 of 12) took the strength from a brand name such as "Terkey-250". That breaks the answer key's rule, but the guess is probably right. The other 5 are plain mistakes, such as dropping "extended release".
 
-**Attack tests:** `python scripts/stress_match.py` changes every official product (wrong strength, dropped drug, swapped strengths, slow release flipped) and checks 13,309 real brands: 31,156 attempts, 0 wrong matches. `python scripts/stress_reader.py` corrupts Patram's real readings: with one of the three readings wrong, 0 of 315 mistakes are accepted. When two readings make the same mistake 37 of 124 are accepted, and when all three do 114 of 124 are. The checks cannot catch a mistake Patram makes the same way every time.
+**Each field:** on the 51 readable packs, Patram's one-prompt answers got the drug right 50 times of 50, the strength 49 of 50, slow release 47 of 50 and the form 50 of 50. S Twin's 41 accepted answers were right in every field.
+
+**Attack tests:** `python scripts/stress_match.py` changes every official product (wrong strength, dropped drug, swapped strengths, slow release flipped) and checks 13,309 real brands: 31,156 attempts, 0 wrong matches. `python scripts/stress_reader.py` corrupts Patram's real readings: with one of the three readings wrong, 0 of 685 mistakes are accepted. It was 1 until this test found it. When two readings make the same mistake 56 of 269 are accepted, and when all three do 241 of 287 are. The checks cannot catch a mistake Patram makes the same way every time.
+
+**What it could save:** 6,164 of 11,601 brands have an exact twin on the official list, and the typical twin costs 78% less (`python scripts/savings.py`). Brand prices are from March 2025 and official prices from December 2026. Each brand counts once, however much it sells.
 
 **Public benchmark:** `python benchmark_cord.py` scores Patram's saved 4-bit readings of 95 receipts from [CORD v2](https://huggingface.co/datasets/naver-clova-ix/cord-v2) (NAVER Clova, CC BY 4.0). Cross-checking the total cuts wrong answers from 6 to 1, and right answers from 88 to 61. The first scoring ignored answers given without JSON; it is kept in `results/cord_4bit_first_scoring_29b7565.json`.
+
+**Hindi:** one button switches the page, including the safety reasons, to Hindi, and **Read aloud** speaks the answer. Drug names stay in English so they can be matched against the pack. The Hindi was written by an AI assistant and has not been checked by a fluent reader.
 
 **My medicines:** add several medicines to find the same drug hidden in two packs, total the saving, and add reminders to Google Calendar or download them with alerts. The person copies times and days from their own prescription; the app never suggests a dose and does not check interactions.
 

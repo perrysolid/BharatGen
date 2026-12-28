@@ -60,3 +60,10 @@ def test_salt_in_the_name_line_is_kept():
     assert r.accepted and r.composition.ingredients[0].salt == "etexilate"
     r = judge(raw("Potassium Chloride Tablets", "Potassium Chloride 600 mg", [I("Potassium Chloride", "600")]))
     assert r.composition.ingredients[0].salt is None
+
+
+def test_form_must_match_the_name_line_even_if_the_other_word_is_printed():
+    raw = dict(title="Zolpidem Tablets IP 10 mg", text="Zolpidem Tartrate Tablets IP 10 mg\nCap. removed", fields=(
+        '{"ingredients": [{"name": "Zolpidem Tartrate", "strength": "10", "unit": "mg", "release": null}], "form": "capsule"}'))
+    assert not judge(raw).accepted
+    assert judge({**raw, "fields": raw["fields"].replace("capsule", "tablet")}).accepted

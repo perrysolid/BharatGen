@@ -138,6 +138,10 @@ def judge(raw):
         problems.append("the readings disagree about slow release")
     if not re.search(r"\bcap(?:s|sules?)?\b" if "capsule" in comp.form else r"\btab(?:s|lets?)?\b", seen, re.I):
         problems.append(f"the form ({comp.form}) was not found in the pack's text")
+    # Seen in testing: a tablet passed as a capsule because "cap" was printed elsewhere on the pack.
+    named = {w for w, pat in (("tablet", r"\btab(?:s|lets?)?\b"), ("capsule", r"\bcap(?:s|sules?)?\b")) if re.search(pat, title, re.I)}
+    if len(named) == 1 and named != {"capsule" if "capsule" in comp.form else "tablet"}:
+        problems.append("the name line shows a different form")
     for word, pat in SPECIAL.items():
         if (word in comp.form) != bool(re.search(pat, seen, re.I)):
             problems.append(f"the readings disagree about whether this is {word}")
