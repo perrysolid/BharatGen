@@ -1,0 +1,1538 @@
+{
+ "0.png": {
+  "word": "Acetaminophen",
+  "letters": "A e e t a",
+  "seconds": {
+   "both": 10.16
+  },
+  "truth": "Aceta"
+ },
+ "40.png": {
+  "word": "Act",
+  "letters": "A c l",
+  "seconds": {
+   "both": 10.6
+  },
+  "truth": "Ace"
+ },
+ "80.png": {
+  "word": "A Catnui",
+  "letters": "A L a t w i l",
+  "seconds": {
+   "both": 6.31
+  },
+  "truth": "Alatrol"
+ },
+ "120.png": {
+  "word": "Amolol",
+  "letters": "A m o l i",
+  "seconds": {
+   "both": 10.8
+  },
+  "truth": "Amodis"
+ },
+ "160.png": {
+  "word": "Atrizir",
+  "letters": "? t r u i z i r",
+  "seconds": {
+   "both": 3.04
+  },
+  "truth": "Atrizin"
+ },
+ "200.png": {
+  "word": "Axodin",
+  "letters": "A x o d i n",
+  "seconds": {
+   "both": 0.83
+  },
+  "truth": "Axodin"
+ },
+ "240.png": {
+  "word": "Azithromycin",
+  "letters": "A j i t h r o o i n",
+  "seconds": {
+   "both": 0.97
+  },
+  "truth": "Azithrocin"
+ },
+ "280.png": {
+  "word": "Azyth",
+  "letters": "A 2 y t h",
+  "seconds": {
+   "both": 1.26
+  },
+  "truth": "Azyth"
+ },
+ "320.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?",
+  "seconds": {
+   "both": 2.01
+  },
+  "truth": "Az"
+ },
+ "360.png": {
+  "word": "Benzid",
+  "letters": "B e e u i d",
+  "seconds": {
+   "both": 9.21
+  },
+  "truth": "Bacaid"
+ },
+ "400.png": {
+  "word": "Backbone",
+  "letters": "B e a k t o n e",
+  "seconds": {
+   "both": 10.48
+  },
+  "truth": "Backtone"
+ },
+ "440.png": {
+  "word": "Benzofen",
+  "letters": "B a n d o f e r",
+  "seconds": {
+   "both": 9.92
+  },
+  "truth": "Baclofen"
+ },
+ "480.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?n?m",
+  "seconds": {
+   "both": 1.77
+  },
+  "truth": "Baclon"
+ },
+ "520.png": {
+  "word": "Cocaine",
+  "letters": "coach",
+  "seconds": {
+   "both": 1.03
+  },
+  "truth": "Bacmax"
+ },
+ "560.png": {
+  "word": "Paklo",
+  "letters": "P a k l o",
+  "seconds": {
+   "both": 2.61
+  },
+  "truth": "Beklo"
+ },
+ "600.png": {
+  "word": "Bisuzin",
+  "letters": "?i?u?in",
+  "seconds": {
+   "both": 3.4
+  },
+  "truth": "Bicozin"
+ },
+ "640.png": {
+  "word": "Omeprazole",
+  "letters": "?m?e?e?e",
+  "seconds": {
+   "both": 1.79
+  },
+  "truth": "Canazole"
+ },
+ "680.png": {
+  "word": "Condini",
+  "letters": "C o m d i n u",
+  "seconds": {
+   "both": 2.02
+  },
+  "truth": "Candinil"
+ },
+ "720.png": {
+  "word": "Cetirizine",
+  "letters": "c e t i n d f t",
+  "seconds": {
+   "both": 4.73
+  },
+  "truth": "Cetisoft"
+ },
+ "760.png": {
+  "word": "Ginorm",
+  "letters": "G i n a l",
+  "seconds": {
+   "both": 4.42
+  },
+  "truth": "Conaz"
+ },
+ "800.png": {
+  "word": "Dancel",
+  "letters": "D a n c e l",
+  "seconds": {
+   "both": 11.44
+  },
+  "truth": "Dancel"
+ },
+ "840.png": {
+  "word": "Dunixil",
+  "letters": "D u n i x u l",
+  "seconds": {
+   "both": 11.58
+  },
+  "truth": "Denixil"
+ },
+ "880.png": {
+  "word": "Disulfiram",
+  "letters": "dis?",
+  "seconds": {
+   "both": 8.52
+  },
+  "truth": "Diflu"
+ },
+ "920.png": {
+  "word": "Dinofex",
+  "letters": "Dinafz?",
+  "seconds": {
+   "both": 8.04
+  },
+  "truth": "Dinafex"
+ },
+ "960.png": {
+  "word": "Disopan",
+  "letters": "Disopan",
+  "seconds": {
+   "both": 1.31
+  },
+  "truth": "Disopan"
+ },
+ "1000.png": {
+  "word": "Enamix",
+  "letters": "E m a n i",
+  "seconds": {
+   "both": 0.95
+  },
+  "truth": "Esonix"
+ },
+ "1040.png": {
+  "word": "Doxorubicin",
+  "letters": "D o o t e v",
+  "seconds": {
+   "both": 1.33
+  },
+  "truth": "Esoral"
+ },
+ "1080.png": {
+  "word": "Sitzim",
+  "letters": "S i t z i m",
+  "seconds": {
+   "both": 1.1
+  },
+  "truth": "Etizin"
+ },
+ "1120.png": {
+  "word": "Erythromycin",
+  "letters": "E a i u w",
+  "seconds": {
+   "both": 1.2
+  },
+  "truth": "Exium"
+ },
+ "1160.png": {
+  "word": "Fenadil",
+  "letters": "F e n a l i n",
+  "seconds": {
+   "both": 6.91
+  },
+  "truth": "Fenadin"
+ },
+ "1200.png": {
+  "word": "Fexofast",
+  "letters": "F e x o f a s t",
+  "seconds": {
+   "both": 6.42
+  },
+  "truth": "Fexofast"
+ },
+ "1241.png": {
+  "word": "Cipro",
+  "letters": "C e x o",
+  "seconds": {
+   "both": 0.96
+  },
+  "truth": "Fexo"
+ },
+ "1280.png": {
+  "word": "Fimuf",
+  "letters": "F i l m f",
+  "seconds": {
+   "both": 0.94
+  },
+  "truth": "Filmet"
+ },
+ "1320.png": {
+  "word": "Finam",
+  "letters": "fin?",
+  "seconds": {
+   "both": 1.22
+  },
+  "truth": "Fixal"
+ },
+ "1360.png": {
+  "word": "Flamyd",
+  "letters": "Flamy",
+  "seconds": {
+   "both": 1.74
+  },
+  "truth": "Flamyd"
+ },
+ "1400.png": {
+  "word": "Fluciprac",
+  "letters": "F l c p i b a c",
+  "seconds": {
+   "both": 1.47
+  },
+  "truth": "Flexibac"
+ },
+ "1440.png": {
+  "word": "Flupi",
+  "letters": "F L P L a y",
+  "seconds": {
+   "both": 0.94
+  },
+  "truth": "Flexilax"
+ },
+ "1480.png": {
+  "word": "Flugel",
+  "letters": "F l u g a l",
+  "seconds": {
+   "both": 1.32
+  },
+  "truth": "Flugal"
+ },
+ "1520.png": {
+  "word": "Ketocon",
+  "letters": "Kitom",
+  "seconds": {
+   "both": 0.65
+  },
+  "truth": "Ketocon"
+ },
+ "1560.png": {
+  "word": "ketonorm",
+  "letters": "let on ?",
+  "seconds": {
+   "both": 3.75
+  },
+  "truth": "Ketoral"
+ },
+ "1600.png": {
+  "word": "Kylotab",
+  "letters": "k u t o t u b",
+  "seconds": {
+   "both": 1.11
+  },
+  "truth": "Ketotab"
+ },
+ "1640.png": {
+  "word": "Leptozol",
+  "letters": "le?to?el",
+  "seconds": {
+   "both": 0.94
+  },
+  "truth": "Ketozol"
+ },
+ "1680.png": {
+  "word": "Lapthic",
+  "letters": "L a p t i c",
+  "seconds": {
+   "both": 1.66
+  },
+  "truth": "Leptic"
+ },
+ "1720.png": {
+  "word": "Lumip",
+  "letters": "L u e n ?",
+  "seconds": {
+   "both": 0.91
+  },
+  "truth": "Lucan-R"
+ },
+ "1760.png": {
+  "word": "Lumon",
+  "letters": "L u m m e r",
+  "seconds": {
+   "both": 1.25
+  },
+  "truth": "Lumona"
+ },
+ "1800.png": {
+  "word": "M-Vent",
+  "letters": "m l e n t",
+  "seconds": {
+   "both": 8.06
+  },
+  "truth": "M-Kast"
+ },
+ "1840.png": {
+  "word": "NOT VISIBLE",
+  "letters": "M u i m a",
+  "seconds": {
+   "both": 8.57
+  },
+  "truth": "Maxima"
+ },
+ "1880.png": {
+  "word": "Sergel",
+  "letters": "S e r g e l",
+  "seconds": {
+   "both": 10.27
+  },
+  "truth": "Maxpro"
+ },
+ "1920.png": {
+  "word": "Metha",
+  "letters": "M u t n o",
+  "seconds": {
+   "both": 1.23
+  },
+  "truth": "Metro"
+ },
+ "1960.png": {
+  "word": "Methadone",
+  "letters": "m u t a u m i ?",
+  "seconds": {
+   "both": 4.33
+  },
+  "truth": "Metsina"
+ },
+ "2000.png": {
+  "word": "Monaz",
+  "letters": "M o n a r",
+  "seconds": {
+   "both": 2.14
+  },
+  "truth": "Monas"
+ },
+ "2040.png": {
+  "word": "Montair",
+  "letters": "M u n t a i n",
+  "seconds": {
+   "both": 2.83
+  },
+  "truth": "Montair"
+ },
+ "2080.png": {
+  "word": "Montele",
+  "letters": "M o n t e n e",
+  "seconds": {
+   "both": 0.98
+  },
+  "truth": "Montene"
+ },
+ "2120.png": {
+  "word": "NOT VISIBLE",
+  "letters": "M u r D r",
+  "seconds": {
+   "both": 0.82
+  },
+  "truth": "Montex"
+ },
+ "2160.png": {
+  "word": "Naproxen",
+  "letters": "W a p e s t e n d",
+  "seconds": {
+   "both": 0.97
+  },
+  "truth": "Napa Extend"
+ },
+ "2200.png": {
+  "word": "Naproxen",
+  "letters": "N d y p o n",
+  "seconds": {
+   "both": 1.07
+  },
+  "truth": "Napa"
+ },
+ "2240.png": {
+  "word": "Neurolyp",
+  "letters": "N e p c a y p",
+  "seconds": {
+   "both": 1.1
+  },
+  "truth": "Nexcap"
+ },
+ "2280.png": {
+  "word": "NOT VISIBLE",
+  "letters": "N?x?m",
+  "seconds": {
+   "both": 1.28
+  },
+  "truth": "Nexum"
+ },
+ "2320.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? u i ? a ? a ?",
+  "seconds": {
+   "both": 0.83
+  },
+  "truth": "Nidazyl"
+ },
+ "2360.png": {
+  "word": "Nizodur",
+  "letters": "N i z o d u r",
+  "seconds": {
+   "both": 1.43
+  },
+  "truth": "Nizoder"
+ },
+ "2400.png": {
+  "word": "NOT VISIBLE",
+  "letters": "b d m m a n",
+  "seconds": {
+   "both": 7.99
+  },
+  "truth": "Odmon"
+ },
+ "2440.png": {
+  "word": "Omnifir",
+  "letters": "O m u r f i r",
+  "seconds": {
+   "both": 7.63
+  },
+  "truth": "Omastin"
+ },
+ "2480.png": {
+  "word": "Optan",
+  "letters": "O p t a n",
+  "seconds": {
+   "both": 7.29
+  },
+  "truth": "Opton"
+ },
+ "2520.png": {
+  "word": "Pragyl",
+  "letters": "p r a g k",
+  "seconds": {
+   "both": 1.64
+  },
+  "truth": "Progut"
+ },
+ "2560.png": {
+  "word": "Provain",
+  "letters": "P r u v a i n",
+  "seconds": {
+   "both": 3.39
+  },
+  "truth": "Provair"
+ },
+ "2600.png": {
+  "word": "Rumivir",
+  "letters": "R u m v n",
+  "seconds": {
+   "both": 0.93
+  },
+  "truth": "Renova"
+ },
+ "2640.png": {
+  "word": "phenil",
+  "letters": "p h i n i l",
+  "seconds": {
+   "both": 3.07
+  },
+  "truth": "Rhinil"
+ },
+ "2680.png": {
+  "word": "Pitav",
+  "letters": "P i t e r",
+  "seconds": {
+   "both": 2.12
+  },
+  "truth": "Ritch"
+ },
+ "2720.png": {
+  "word": "Pirotril",
+  "letters": "?io?n?l",
+  "seconds": {
+   "both": 1.22
+  },
+  "truth": "Rivotril"
+ },
+ "2760.png": {
+  "word": "Rumcin",
+  "letters": "R m u m",
+  "seconds": {
+   "both": 2.22
+  },
+  "truth": "Romycin"
+ },
+ "2800.png": {
+  "word": "Prozith",
+  "letters": "P o z i t h",
+  "seconds": {
+   "both": 2.08
+  },
+  "truth": "Rozith"
+ },
+ "2840.png": {
+  "word": "Sorrel",
+  "letters": "S e n a g e",
+  "seconds": {
+   "both": 1.09
+  },
+  "truth": "Sergel"
+ },
+ "2880.png": {
+  "word": "Tamam",
+  "letters": "T a m m",
+  "seconds": {
+   "both": 8.12
+  },
+  "truth": "Tamen"
+ },
+ "2920.png": {
+  "word": "Tolfant",
+  "letters": "t o f a u t",
+  "seconds": {
+   "both": 5.9
+  },
+  "truth": "Telfast"
+ },
+ "2960.png": {
+  "word": "Triamcinol",
+  "letters": "T r i d o m i l",
+  "seconds": {
+   "both": 5.04
+  },
+  "truth": "Tridosil"
+ },
+ "3000.png": {
+  "word": "NOT VISIBLE",
+  "letters": "k e l l a",
+  "seconds": {
+   "both": 4.25
+  },
+  "truth": "Trilock"
+ },
+ "3040.png": {
+  "word": "Ufam",
+  "letters": "u f a n",
+  "seconds": {
+   "both": 2.67
+  },
+  "truth": "Vifas"
+ },
+ "3080.png": {
+  "word": "Zithromax",
+  "letters": "Zithrun",
+  "seconds": {
+   "both": 2.95
+  },
+  "truth": "Zithrin"
+ },
+ "1.png": {
+  "word": "Aceeta",
+  "letters": "A c e t a",
+  "seconds": {
+   "both": 2.94
+  },
+  "truth": "Aceta"
+ },
+ "41.png": {
+  "word": "Ace",
+  "letters": "A e e",
+  "seconds": {
+   "both": 6.77
+  },
+  "truth": "Ace"
+ },
+ "81.png": {
+  "word": "Aladrol",
+  "letters": "A L a t h o l",
+  "seconds": {
+   "both": 8.93
+  },
+  "truth": "Alatrol"
+ },
+ "121.png": {
+  "word": "Amodis",
+  "letters": "A m o d i s",
+  "seconds": {
+   "both": 6.62
+  },
+  "truth": "Amodis"
+ },
+ "161.png": {
+  "word": "Amoxicillin",
+  "letters": "A h n i z i n",
+  "seconds": {
+   "both": 9.43
+  },
+  "truth": "Atrizin"
+ },
+ "201.png": {
+  "word": "Andrin",
+  "letters": "A n d i n",
+  "seconds": {
+   "both": 2.34
+  },
+  "truth": "Axodin"
+ },
+ "241.png": {
+  "word": "Arthromycin",
+  "letters": "A r i t h r e c i n",
+  "seconds": {
+   "both": 12.96
+  },
+  "truth": "Azithrocin"
+ },
+ "281.png": {
+  "word": "A24th",
+  "letters": "A z y t h",
+  "seconds": {
+   "both": 13.84
+  },
+  "truth": "Azyth"
+ },
+ "321.png": {
+  "word": "AZ",
+  "letters": "A ?",
+  "seconds": {
+   "both": 11.08
+  },
+  "truth": "Az"
+ },
+ "361.png": {
+  "word": "bacoid",
+  "letters": "b a c a i d",
+  "seconds": {
+   "both": 13.85
+  },
+  "truth": "Bacaid"
+ },
+ "401.png": {
+  "word": "Penicillin",
+  "letters": "B n e k t o n e",
+  "seconds": {
+   "both": 1.23
+  },
+  "truth": "Backtone"
+ },
+ "441.png": {
+  "word": "backlofen",
+  "letters": "backlofen",
+  "seconds": {
+   "both": 0.69
+  },
+  "truth": "Baclofen"
+ },
+ "481.png": {
+  "word": "Boelom",
+  "letters": "b o e l o n",
+  "seconds": {
+   "both": 7.03
+  },
+  "truth": "Baclon"
+ },
+ "521.png": {
+  "word": "Pacemaker",
+  "letters": "P a e l m a y a",
+  "seconds": {
+   "both": 1.49
+  },
+  "truth": "Bacmax"
+ },
+ "561.png": {
+  "word": "Beclomethasone",
+  "letters": "B e k l o",
+  "seconds": {
+   "both": 7.35
+  },
+  "truth": "Beklo"
+ },
+ "601.png": {
+  "word": "Bicetin",
+  "letters": "B i c e z h",
+  "seconds": {
+   "both": 1.07
+  },
+  "truth": "Bicozin"
+ },
+ "641.png": {
+  "word": "Cymazole",
+  "letters": "C m z l e",
+  "seconds": {
+   "both": 0.93
+  },
+  "truth": "Canazole"
+ },
+ "681.png": {
+  "word": "Candidil",
+  "letters": "C a m d i n i",
+  "seconds": {
+   "both": 0.97
+  },
+  "truth": "Candinil"
+ },
+ "721.png": {
+  "word": "CATSOFIT",
+  "letters": "C A T S O F T",
+  "seconds": {
+   "both": 1.46
+  },
+  "truth": "Cetisoft"
+ },
+ "761.png": {
+  "word": "Cronaz",
+  "letters": "G r a z",
+  "seconds": {
+   "both": 5.59
+  },
+  "truth": "Conaz"
+ },
+ "801.png": {
+  "word": "Dancil",
+  "letters": "D a n c u l",
+  "seconds": {
+   "both": 1.0
+  },
+  "truth": "Dancel"
+ },
+ "841.png": {
+  "word": "denimil",
+  "letters": "d e n i ? l",
+  "seconds": {
+   "both": 5.45
+  },
+  "truth": "Denixil"
+ },
+ "881.png": {
+  "word": "NOT VISIBLE",
+  "letters": "D K E L",
+  "seconds": {
+   "both": 0.95
+  },
+  "truth": "Diflu"
+ },
+ "921.png": {
+  "word": "Dinofex",
+  "letters": "D i n f e x",
+  "seconds": {
+   "both": 0.77
+  },
+  "truth": "Dinafex"
+ },
+ "961.png": {
+  "word": "Risperidone",
+  "letters": "R i s p u m",
+  "seconds": {
+   "both": 0.96
+  },
+  "truth": "Disopan"
+ },
+ "1001.png": {
+  "word": "Tsonix",
+  "letters": "E s o n i x",
+  "seconds": {
+   "both": 0.86
+  },
+  "truth": "Esonix"
+ },
+ "1041.png": {
+  "word": "Esorol",
+  "letters": "E s o r a l",
+  "seconds": {
+   "both": 1.05
+  },
+  "truth": "Esoral"
+ },
+ "1081.png": {
+  "word": "elizim",
+  "letters": "e h i z i m",
+  "seconds": {
+   "both": 1.09
+  },
+  "truth": "Etizin"
+ },
+ "1121.png": {
+  "word": "EQUIN",
+  "letters": "E q i w n",
+  "seconds": {
+   "both": 1.09
+  },
+  "truth": "Exium"
+ },
+ "1161.png": {
+  "word": "Fenad",
+  "letters": "F e n e d",
+  "seconds": {
+   "both": 0.9
+  },
+  "truth": "Fenadin"
+ },
+ "1201.png": {
+  "word": "NOT VISIBLE",
+  "letters": "b e r o b o u t",
+  "seconds": {
+   "both": 5.68
+  },
+  "truth": "Fexofast"
+ },
+ "1242.png": {
+  "word": "NOT VISIBLE",
+  "letters": "f l u a ?",
+  "seconds": {
+   "both": 9.31
+  },
+  "truth": "Fexo"
+ },
+ "1281.png": {
+  "word": "Hilmet",
+  "letters": "film?",
+  "seconds": {
+   "both": 4.4
+  },
+  "truth": "Filmet"
+ },
+ "1321.png": {
+  "word": "Fizol",
+  "letters": "F i z a l",
+  "seconds": {
+   "both": 6.49
+  },
+  "truth": "Fixal"
+ },
+ "1361.png": {
+  "word": "Flamyd",
+  "letters": "F l a m y d",
+  "seconds": {
+   "both": 1.65
+  },
+  "truth": "Flamyd"
+ },
+ "1401.png": {
+  "word": "Fexofenadine",
+  "letters": "flexible",
+  "seconds": {
+   "both": 1.3
+  },
+  "truth": "Flexibac"
+ },
+ "1441.png": {
+  "word": "Flexilax",
+  "letters": "F l e x i l a x",
+  "seconds": {
+   "both": 1.34
+  },
+  "truth": "Flexilax"
+ },
+ "1481.png": {
+  "word": "Flucyral",
+  "letters": "f u n e r a l",
+  "seconds": {
+   "both": 1.11
+  },
+  "truth": "Flugal"
+ },
+ "1521.png": {
+  "word": "RETOCON",
+  "letters": "retocon",
+  "seconds": {
+   "both": 9.04
+  },
+  "truth": "Ketocon"
+ },
+ "1561.png": {
+  "word": "Ketoral",
+  "letters": "k e d o r a l",
+  "seconds": {
+   "both": 15.01
+  },
+  "truth": "Ketoral"
+ },
+ "1601.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?u?d?b",
+  "seconds": {
+   "both": 14.1
+  },
+  "truth": "Ketotab"
+ },
+ "1641.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? e t u e ?",
+  "seconds": {
+   "both": 9.3
+  },
+  "truth": "Ketozol"
+ },
+ "1681.png": {
+  "word": "Lefluc",
+  "letters": "lept?c",
+  "seconds": {
+   "both": 9.49
+  },
+  "truth": "Leptic"
+ },
+ "1721.png": {
+  "word": "Lecithin",
+  "letters": "u u e u n - k",
+  "seconds": {
+   "both": 8.49
+  },
+  "truth": "Lucan-R"
+ },
+ "1761.png": {
+  "word": "Lumonax",
+  "letters": "L u m o n x",
+  "seconds": {
+   "both": 10.23
+  },
+  "truth": "Lumona"
+ },
+ "1801.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? ? a ?",
+  "seconds": {
+   "both": 10.91
+  },
+  "truth": "M-Kast"
+ },
+ "1841.png": {
+  "word": "MAXIMA",
+  "letters": "M A X I M A",
+  "seconds": {
+   "both": 0.96
+  },
+  "truth": "Maxima"
+ },
+ "1882.png": {
+  "word": "NOT VISIBLE",
+  "letters": "h u y p h o",
+  "seconds": {
+   "both": 1.36
+  },
+  "truth": "Maxpro"
+ },
+ "1921.png": {
+  "word": "NOT VISIBLE",
+  "letters": "M e h r e",
+  "seconds": {
+   "both": 1.77
+  },
+  "truth": "Metro"
+ },
+ "1961.png": {
+  "word": "Metasina",
+  "letters": "m e t s i n a",
+  "seconds": {
+   "both": 3.07
+  },
+  "truth": "Metsina"
+ },
+ "2001.png": {
+  "word": "NOT VISIBLE",
+  "letters": "M e m e s",
+  "seconds": {
+   "both": 0.77
+  },
+  "truth": "Monas"
+ },
+ "2041.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? my ?",
+  "seconds": {
+   "both": 2.08
+  },
+  "truth": "Montair"
+ },
+ "2081.png": {
+  "word": "Montene",
+  "letters": "M o N t e n e",
+  "seconds": {
+   "both": 1.32
+  },
+  "truth": "Montene"
+ },
+ "2121.png": {
+  "word": "NOT VISIBLE",
+  "letters": "m o n d e r",
+  "seconds": {
+   "both": 1.66
+  },
+  "truth": "Montex"
+ },
+ "2161.png": {
+  "word": "Naproxen",
+  "letters": "N o p e E x t e n d",
+  "seconds": {
+   "both": 14.17
+  },
+  "truth": "Napa Extend"
+ },
+ "2201.png": {
+  "word": "Napa",
+  "letters": "W a P a",
+  "seconds": {
+   "both": 9.73
+  },
+  "truth": "Napa"
+ },
+ "2241.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?es?e?",
+  "seconds": {
+   "both": 8.2
+  },
+  "truth": "Nexcap"
+ },
+ "2281.png": {
+  "word": "Neurobion",
+  "letters": "N e ? u w",
+  "seconds": {
+   "both": 11.87
+  },
+  "truth": "Nexum"
+ },
+ "2321.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?i?d?y?",
+  "seconds": {
+   "both": 1.42
+  },
+  "truth": "Nidazyl"
+ },
+ "2361.png": {
+  "word": "Nizodex",
+  "letters": "N i z a d e r",
+  "seconds": {
+   "both": 5.57
+  },
+  "truth": "Nizoder"
+ },
+ "2401.png": {
+  "word": "Odmon",
+  "letters": "o d m o n",
+  "seconds": {
+   "both": 1.8
+  },
+  "truth": "Odmon"
+ },
+ "2441.png": {
+  "word": "Omeprazole",
+  "letters": "O m a s h i n",
+  "seconds": {
+   "both": 1.55
+  },
+  "truth": "Omastin"
+ },
+ "2481.png": {
+  "word": "option",
+  "letters": "o p t o n",
+  "seconds": {
+   "both": 1.27
+  },
+  "truth": "Opton"
+ },
+ "2521.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? a u t ?",
+  "seconds": {
+   "both": 1.14
+  },
+  "truth": "Progut"
+ },
+ "2561.png": {
+  "word": "Provain",
+  "letters": "Prova?",
+  "seconds": {
+   "both": 1.39
+  },
+  "truth": "Provair"
+ },
+ "2601.png": {
+  "word": "Renovac",
+  "letters": "? R e n o v e",
+  "seconds": {
+   "both": 9.64
+  },
+  "truth": "Renova"
+ },
+ "2641.png": {
+  "word": "Rhimil",
+  "letters": "R D i m i l",
+  "seconds": {
+   "both": 7.63
+  },
+  "truth": "Rhinil"
+ },
+ "2681.png": {
+  "word": "Ritac",
+  "letters": "R i t e p",
+  "seconds": {
+   "both": 6.86
+  },
+  "truth": "Ritch"
+ },
+ "2721.png": {
+  "word": "NOT VISIBLE",
+  "letters": "R u d m l",
+  "seconds": {
+   "both": 6.58
+  },
+  "truth": "Rivotril"
+ },
+ "2761.png": {
+  "word": "Romylin",
+  "letters": "R o m y l i n",
+  "seconds": {
+   "both": 15.18
+  },
+  "truth": "Romycin"
+ },
+ "2801.png": {
+  "word": "Rozith",
+  "letters": "R o z i t h",
+  "seconds": {
+   "both": 0.88
+  },
+  "truth": "Rozith"
+ },
+ "2841.png": {
+  "word": "Sangol",
+  "letters": "S e n g e l",
+  "seconds": {
+   "both": 7.92
+  },
+  "truth": "Sergel"
+ },
+ "2881.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? F a m w h ?",
+  "seconds": {
+   "both": 0.79
+  },
+  "truth": "Tamen"
+ },
+ "2921.png": {
+  "word": "Lefast",
+  "letters": "?e?y?",
+  "seconds": {
+   "both": 0.8
+  },
+  "truth": "Telfast"
+ },
+ "2961.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?re?is?",
+  "seconds": {
+   "both": 0.94
+  },
+  "truth": "Tridosil"
+ },
+ "3001.png": {
+  "word": "Trilock",
+  "letters": "TriLock",
+  "seconds": {
+   "both": 0.64
+  },
+  "truth": "Trilock"
+ },
+ "3041.png": {
+  "word": "vitafas",
+  "letters": "v i f a s",
+  "seconds": {
+   "both": 1.68
+  },
+  "truth": "Vifas"
+ },
+ "3081.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? F i m a r n",
+  "seconds": {
+   "both": 2.3
+  },
+  "truth": "Zithrin"
+ },
+ "2.png": {
+  "word": "Aceet",
+  "letters": "A e e t ?",
+  "seconds": {
+   "both": 2.42
+  },
+  "truth": "Aceta"
+ },
+ "42.png": {
+  "word": "Ace",
+  "letters": "? a e",
+  "seconds": {
+   "both": 3.21
+  },
+  "truth": "Ace"
+ },
+ "82.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?l?d?",
+  "seconds": {
+   "both": 0.91
+  },
+  "truth": "Alatrol"
+ },
+ "122.png": {
+  "word": "Amoxicillin",
+  "letters": "A m e d i s",
+  "seconds": {
+   "both": 1.82
+  },
+  "truth": "Amodis"
+ },
+ "162.png": {
+  "word": "Amoxicillin",
+  "letters": "A h m i v",
+  "seconds": {
+   "both": 1.22
+  },
+  "truth": "Atrizin"
+ },
+ "202.png": {
+  "word": "Axodin",
+  "letters": "A x o d i n",
+  "seconds": {
+   "both": 1.29
+  },
+  "truth": "Axodin"
+ },
+ "242.png": {
+  "word": "AZITHROMYCIN",
+  "letters": "A Z I T H R O C I A",
+  "seconds": {
+   "both": 4.95
+  },
+  "truth": "Azithrocin"
+ },
+ "282.png": {
+  "word": "Azypl",
+  "letters": "A r u g f l",
+  "seconds": {
+   "both": 3.89
+  },
+  "truth": "Azyth"
+ },
+ "322.png": {
+  "word": "AZ",
+  "letters": "A ?",
+  "seconds": {
+   "both": 4.08
+  },
+  "truth": "Az"
+ },
+ "362.png": {
+  "word": "Bacaid",
+  "letters": "B a e a i d",
+  "seconds": {
+   "both": 9.29
+  },
+  "truth": "Bacaid"
+ },
+ "402.png": {
+  "word": "Bacitracin",
+  "letters": "B e a l t o n e",
+  "seconds": {
+   "both": 1.11
+  },
+  "truth": "Backtone"
+ },
+ "442.png": {
+  "word": "Backlofen",
+  "letters": "Backlofen",
+  "seconds": {
+   "both": 0.95
+  },
+  "truth": "Baclofen"
+ },
+ "482.png": {
+  "word": "Baelom",
+  "letters": "B a e l o n",
+  "seconds": {
+   "both": 8.1
+  },
+  "truth": "Baclon"
+ },
+ "522.png": {
+  "word": "Lancetmg",
+  "letters": "backman",
+  "seconds": {
+   "both": 8.0
+  },
+  "truth": "Bacmax"
+ },
+ "562.png": {
+  "word": "Beklo",
+  "letters": "? B e k l o",
+  "seconds": {
+   "both": 7.2
+  },
+  "truth": "Beklo"
+ },
+ "602.png": {
+  "word": "Bifenzyl",
+  "letters": "B i t o z h",
+  "seconds": {
+   "both": 8.84
+  },
+  "truth": "Bicozin"
+ },
+ "642.png": {
+  "word": "Ceftriaxone",
+  "letters": "C a m p l e d",
+  "seconds": {
+   "both": 12.55
+  },
+  "truth": "Canazole"
+ },
+ "682.png": {
+  "word": "Cevamini",
+  "letters": "C e w d i m i",
+  "seconds": {
+   "both": 12.57
+  },
+  "truth": "Candinil"
+ },
+ "722.png": {
+  "word": "Ceftriaxone",
+  "letters": "C e t i s o f t",
+  "seconds": {
+   "both": 11.65
+  },
+  "truth": "Cetisoft"
+ },
+ "762.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?one?",
+  "seconds": {
+   "both": 16.22
+  },
+  "truth": "Conaz"
+ },
+ "802.png": {
+  "word": "Dantrol",
+  "letters": "D a n c e l",
+  "seconds": {
+   "both": 5.26
+  },
+  "truth": "Dancel"
+ },
+ "842.png": {
+  "word": "Denimil",
+  "letters": "D e m i ?",
+  "seconds": {
+   "both": 4.42
+  },
+  "truth": "Denixil"
+ },
+ "882.png": {
+  "word": "Diphenhydramine",
+  "letters": "D i R l u",
+  "seconds": {
+   "both": 5.85
+  },
+  "truth": "Diflu"
+ },
+ "922.png": {
+  "word": "Dinmefex",
+  "letters": "D i m f e x",
+  "seconds": {
+   "both": 6.85
+  },
+  "truth": "Dinafex"
+ },
+ "962.png": {
+  "word": "DISOPAM",
+  "letters": "D is o p a n",
+  "seconds": {
+   "both": 6.87
+  },
+  "truth": "Disopan"
+ },
+ "1002.png": {
+  "word": "Esonix",
+  "letters": "? s o m i x",
+  "seconds": {
+   "both": 6.11
+  },
+  "truth": "Esonix"
+ },
+ "1042.png": {
+  "word": "Bisoprolol",
+  "letters": "B l o r a l",
+  "seconds": {
+   "both": 7.88
+  },
+  "truth": "Esoral"
+ },
+ "1082.png": {
+  "word": "EtiZim",
+  "letters": "E f i z m",
+  "seconds": {
+   "both": 8.08
+  },
+  "truth": "Etizin"
+ },
+ "1122.png": {
+  "word": "Exium",
+  "letters": "E X i u m",
+  "seconds": {
+   "both": 6.97
+  },
+  "truth": "Exium"
+ },
+ "1162.png": {
+  "word": "Trenadol",
+  "letters": "h e m e d i",
+  "seconds": {
+   "both": 6.77
+  },
+  "truth": "Fenadin"
+ },
+ "1202.png": {
+  "word": "fexofast",
+  "letters": "f e x o f a s t",
+  "seconds": {
+   "both": 8.81
+  },
+  "truth": "Fexofast"
+ },
+ "1243.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?le?",
+  "seconds": {
+   "both": 6.27
+  },
+  "truth": "Fexo"
+ },
+ "1282.png": {
+  "word": "Filmet",
+  "letters": "F i l m e t",
+  "seconds": {
+   "both": 8.61
+  },
+  "truth": "Filmet"
+ },
+ "1322.png": {
+  "word": "Folod",
+  "letters": "f a d",
+  "seconds": {
+   "both": 8.19
+  },
+  "truth": "Fixal"
+ },
+ "1362.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? lam yd",
+  "seconds": {
+   "both": 9.41
+  },
+  "truth": "Flamyd"
+ },
+ "1402.png": {
+  "word": "Herbale",
+  "letters": "?e?b?e",
+  "seconds": {
+   "both": 8.3
+  },
+  "truth": "Flexibac"
+ }
+}

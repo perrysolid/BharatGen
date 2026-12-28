@@ -1,0 +1,40 @@
+{
+ "photos": 107,
+ "versions": [
+  {
+   "version": "Patram, one prompt",
+   "commit": null,
+   "right": 72,
+   "wrong": 19,
+   "none": 16
+  },
+  {
+   "version": "Readings compared",
+   "commit": "1da81d0",
+   "right": 64,
+   "wrong": 2,
+   "none": 41
+  },
+  {
+   "version": "Copied strengths refused",
+   "commit": "05c2278",
+   "right": 64,
+   "wrong": 1,
+   "none": 42
+  },
+  {
+   "version": "Whole words, form confirmed",
+   "commit": "8826147",
+   "right": 64,
+   "wrong": 0,
+   "none": 43
+  },
+  {
+   "version": "Unknown drugs refused",
+   "commit": "HEAD",
+   "right": 63,
+   "wrong": 0,
+   "none": 44
+  }
+ ]
+}

@@ -45,6 +45,8 @@ const HINDI = {
   'Netmeds, Tata 1mg, PharmEasy and Apollo all sell online. Compare them before you buy.': 'Netmeds, Tata 1mg, PharmEasy और Apollo ऑनलाइन बेचते हैं। ख़रीदने से पहले तुलना करें।',
   'Patram reads a strip three times. All three readings must agree.': 'Patram पत्ते को तीन बार पढ़ता है। तीनों रीडिंग मेल खानी चाहिए।',
   'A pack can say “No added sugar” and still list sugar on the back.': 'पैक पर “No added sugar” लिखा हो सकता है और पीछे चीनी भी।',
+  'Patram with one question': 'एक सवाल के साथ Patram', 'Patram with S Twin’s checks': 'S Twin की जाँच के साथ Patram', '19 wrong': '19 ग़लत', '0 wrong': '0 ग़लत',
+  'Wrong answers on 107 strip photos.': '107 पत्तों की फ़ोटो पर ग़लत जवाब।', 'See how we improved': 'देखें हमने इसे कैसे सुधारा',
   'Home': 'होम', 'Different fronts. Same back.': 'आगे अलग। पीछे एक।',
   'The brand is on the front of a medicine strip. What it really is, is in the small print behind. S Twin reads that print and finds the same medicine for less, with the government’s own price list as proof.': 'दवा के पत्ते पर आगे ब्रांड लिखा होता है। असल में दवा क्या है, यह पीछे छोटे अक्षरों में छपा होता है। S Twin वही पढ़कर कम दाम में वही दवा खोजता है, और सबूत में सरकारी दाम सूची दिखाता है।',
   'Check a medicine': 'दवा जाँचें', 'Read a prescription': 'पर्चा पढ़ें', 'Check a food pack': 'खाने का पैक जाँचें', 'Tap or drag to turn the strips over': 'पत्ते पलटने के लिए छुएँ या खींचें',

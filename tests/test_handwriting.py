@@ -29,3 +29,18 @@ def test_only_the_same_single_drug_is_listed():
     products = products[0] if isinstance(products, tuple) else products
     for text in set(SALTS.values()):
         assert all(p.mrp > 0 and len(p.comp.ingredients) == 1 and p.comp.ingredients[0].name == handwriting.salt(text) for p in handwriting.official(text, products))
+
+
+def test_the_ranker_was_not_trained_on_test_words():
+    from benchmark_handwriting import HERE
+    train = json.loads((HERE / "eval/readings/handwriting_train_bf16.json").read_text())
+    model = json.loads((HERE / "data/handwriting_model.json").read_text())
+    assert model["words"] == len(train) and len(train) >= 78
+    script = (HERE / "scripts/train_handwriting.py").read_text()
+    assert "handwriting_train_bf16.json" in script and '"handwriting_bf16.json"' not in script
+
+
+def test_the_ranker_finds_a_name_in_a_long_list_and_can_offer_nothing():
+    names = ["napa", "monas", "montex", "fexofast"] + [f"zz{chr(97 + i // 26)}{chr(97 + i % 26)}ol" for i in range(400)]
+    assert handwriting.shortlist(dict(word="Fexofust", letters="F e x o f u s t"), names)[0] == "fexofast"
+    assert handwriting.shortlist(dict(word="NOT VISIBLE", letters="? ?"), names) == []

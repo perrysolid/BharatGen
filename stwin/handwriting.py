@@ -1,10 +1,11 @@
-"""A doctor's handwritten medicine name: Patram reads it, the person picks from three similar names, code compares the salt.
+"""A doctor's handwritten medicine name: Patram reads it, a trained ranker offers three names, the person picks, code compares the salt.
 
 Similar names are only ever offered. Nothing here chooses a medicine.
 """
 import re
 from difflib import SequenceMatcher
 
+from . import learned
 from .composition import Unparsed, drug_name
 
 
@@ -16,9 +17,15 @@ def readable(raw):
     return "" if "not visible" in raw["word"].lower() else flat(raw["word"])
 
 
-def shortlist(raw, names, n=3):
+def closest(raw, names, n=3):
+    """The names spelled most like the reading. Used before we trained a model, and kept to compare with."""
     w = readable(raw)
     return sorted(names, key=lambda x: -SequenceMatcher(None, w, x).ratio())[:n] if w else []
+
+
+def shortlist(raw, names, n=3):
+    """The names a person chooses from, ranked by the model trained on Patram's own mistakes."""
+    return learned.rank(raw, names, n)
 
 
 def salt(text):

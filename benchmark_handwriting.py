@@ -4,21 +4,22 @@
   python benchmark_handwriting.py --live bf16     read the words again with Patram, then score (GPU)
 
 Doctor's Handwritten Prescription BD dataset, Kaggle, mamun1113: single words with no personal details. Two words for each of
-its 78 medicine names, the first two in file order of its test split. Downloaded, never used for training. Eight words are kept in
+its 78 medicine names, the first two in file order of its test split. Downloaded, never used for training: the ranker in
+stwin/learned.py was trained on other words, from the dataset's training split. Eight words are kept in
 eval/handwriting for the website, under the same licence (ODbL).
 """
 import argparse
 import csv
 import io
 import json
-import re
 import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 from pathlib import Path
 
-from stwin.handwriting import flat, readable, salt, shortlist
+from stwin import brands
+from stwin.handwriting import closest, flat, readable, salt, shortlist
 from stwin.reader import Patram, save_json
 
 HERE = Path(__file__).parent
@@ -48,6 +49,12 @@ def load():
             seen[name] += 1
             out.append((file, z.read(files[file]), name))
     return out, sorted(seen)
+
+
+def lexicon(extra):
+    """Every brand's first word with the dataset's own names: the hard, realistic list."""
+    words = (flat(brands.key(b.name).split(" ")[0]) for b in brands.load() if brands.key(b.name))
+    return sorted({w for w in words if len(w) > 2} | set(extra))
 
 
 def exact(raw, names):
@@ -103,6 +110,14 @@ def main():
     salts = {flat(k): salt(v) for k, v in json.loads((HERE / "eval" / "handwriting" / "salts.json").read_text()).items()}
     out["right salt in the three shown"] = sum(salts[flat(r["truth"])] in {salts[n] for n in shortlist(r, names)} for r in raw.values())
     print(f"  right salt in the three shown to the person: {out['right salt in the three shown']}")
+    everything = lexicon(names)
+    out["all names"] = len(everything)
+    for label, method in (("spelling only", closest), ("learned", shortlist)):
+        out[label] = {}
+        for size, options in (("78", names), ("all", everything)):
+            got = [(method(r, options), flat(r["truth"])) for r in raw.values()]
+            out[label][size] = dict(first=sum(g[:1] == [t] for g, t in got), three=sum(t in g for g, t in got))
+            print(f"  {'closest spelling' if method is closest else 'trained ranker':17} {len(options):5} names to choose from: right first {out[label][size]['first']}, in three {out[label][size]['three']}")
     save_json(HERE / "results" / f"handwriting_{o.live or 'bf16'}.json", out)
 
 
