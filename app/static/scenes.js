@@ -289,8 +289,8 @@ const lazy = (box, make) => new IntersectionObserver(([e], me) => { if (e.isInte
   const shapes = await (await fetch('shapes.json')).json();
   capsules($('#capsules'), shapes.paracetamol);
   await document.fonts.load('700 60px Anek');
-  lazy($('#stage'), () => turning($('#stage'), strips, 12.4, 6.5, $('#striptell')));
-  lazy($('#pack'), () => turning($('#pack'), pack, 11.2, 4.4, $('#packtell')));
+  lazy($('#stage'), () => turning($('#stage'), strips, 11.7, 6.3, $('#striptell')));
+  lazy($('#pack'), () => turning($('#pack'), pack, 9.9, 4.2, $('#packtell')));
   lazy($('#shape'), () => {
     const set = shifting($('#shape'), 9.5), buttons = [...document.querySelectorAll('[data-shape]')];
     const pick = b => { buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); set([shapes[b.dataset.shape]]); };

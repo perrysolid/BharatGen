@@ -80,6 +80,7 @@ const HINDI = {
   'Same drug, strength, release type and form': 'वही दवा, वही मात्रा, वही असर का तरीक़ा और वही रूप', 'No product in the official list is the same': 'सरकारी सूची में ऐसी कोई दवा नहीं है',
 };
 const PATTERNS = [
+  [/^Example: Amlong 5$/, 'उदाहरण: Amlong 5'], [/^Example: a word written by a real doctor$/, 'उदाहरण: असली डॉक्टर का लिखा शब्द'], [/^Example: a sample pack$/, 'उदाहरण: नमूना पैक'],
   [/^Sign out, (.+)$/, 'साइन आउट, $1'], [/^The real shape of (.+)$/, '$1 का असली आकार'],
   [/^Pack of (\S+)$/, '$1 का पैक'],
   [/^The salt in (.+) is (.+)$/, '$1 का सॉल्ट है: $2'], [/^Patram reads “(.+)”$/, 'Patram ने पढ़ा: “$1”'],

@@ -16,8 +16,8 @@ if (new URLSearchParams(location.search).has('mine')) localStorage.setItem('mine
 const USED = { '/api/medicine': 'medicine', '/api/example': 'medicine', '/api/page': 'prescription', '/api/word': 'word', '/api/pack': 'food', '/api/judge': 'photo' };
 const click = what => { if (what && !localStorage.getItem('mine')) fetch('/api/click', { method: 'POST', body: JSON.stringify({ what }), keepalive: true }).catch(() => {}); };
 
-async function post(url, body) {
-  click(USED[url]);
+async function post(url, body, count = true) {
+  if (count) click(USED[url]);
   const r = await fetch(url, { method: 'POST', body: body instanceof Blob ? body : JSON.stringify(body) });
   const d = await r.json();
   if (!r.ok) throw new Error(d.error);
@@ -291,6 +291,7 @@ function go(tab) {
   document.querySelectorAll('nav [data-tab]').forEach(x => x.setAttribute('aria-pressed', x.dataset.tab === tab));
   document.querySelectorAll('main').forEach(m => { m.hidden = m.id !== tab; });
   scrollTo(0, 0);
+  example(tab);
 }
 
 /* Coming in: with Google, or as a guest */
@@ -361,7 +362,7 @@ $('#rxphoto').onchange = e => {
   run($('#bagresult'), () => readPhoto(f, 'prescription'), d => drawPrescription(d, url), 'Patram is reading the prescription.', url);
 };
 const VERDICT = { 'matches': 'yes', 'does not match': 'no', 'cannot tell': 'maybe' };
-let back = null, front = null, sides = {};
+let back = null, front = null, sides = {}, sample = false;
 
 function fillFood(d) {
   const form = $('#foodform');
@@ -390,6 +391,7 @@ function side(input, kind, take) {
     const f = e.target.files[0];
     e.target.value = '';
     if (!f) return;
+    if (sample) { back = front = null; sides = {}; sample = false; }       // a sample's other side must not be checked against this photo
     const url = URL.createObjectURL(f);
     run($('#foodresult'), () => readPhoto(f, kind), async d => {
       take(d, url);
@@ -422,6 +424,30 @@ $('#bagform').onsubmit = e => {
   run($('#bagresult'), () => post('/api/bag', { start: e.target.elements.start.value, items: bag }), drawBagResult, 'Checking');
 };
 
+// A real answer to look at before the visitor adds anything. It is labelled, not counted, and never enters their list or form.
+const EXAMPLES = {
+  medicine: ['#result', 'Amlong 5', () => post('/api/medicine', { text: 'Amlong 5' }, false), d => drawMedicine(d)],
+  bag: ['#bagresult', 'a word written by a real doctor', () => post('/api/word', { id: status.words[0] }, false), d => { drawWord(d, `/api/example/${status.words[0]}`); $('#bagresult .choices button').click(); }],
+  food: ['#foodresult', 'a sample pack', () => post('/api/pack', { id: 'fd09.jpg' }, false), d => {
+    const mine = sides;
+    sides = { front: '/api/example/front-fd09.jpg', back: '/api/example/back-fd09.jpg' };
+    drawPack(d.back, d.claims);
+    sides = mine;
+    $('#foodresult > .hint').remove();
+  }],
+};
+async function example(tab) {
+  if (!EXAMPLES[tab] || !status.products) return;
+  const [box, name, job, draw] = EXAMPLES[tab], before = turn, idle = () => turn === before && $(box + ' > .empty') && !(tab === 'bag' && bag.length) && !(tab === 'food' && foods.length);
+  if (!idle()) return;
+  try {
+    const d = await job();
+    if (!idle()) return;
+    draw(d);
+    $(box).prepend(el('p', { className: 'example', textContent: `Example: ${name}` }));
+  } catch { /* the page still works without it */ }
+}
+
 (async () => {
   emptyFood();
   whoAmI().catch(() => {});
@@ -435,6 +461,8 @@ $('#bagform').onsubmit = e => {
     $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Photo reading is off here because Patram needs a GPU. Type a medicine, or try a page Patram has already read.';
     $('#typed').open = true;
   }
+  example(document.querySelector('nav [data-tab][aria-pressed=true]').dataset.tab);
+  if (!status.examples.length) $('#typed').open = true;
   if (status.pages.length) {
     $('#pages').hidden = false;
     $('#pages .thumbs').append(...status.pages.map((id, n) => el('button', { type: 'button', className: 'page', onclick: () => run($('#bagresult'), () => post('/api/page', { id }), d => drawPrescription(d, `/api/example/${id}`), 'Reading') },
@@ -450,6 +478,7 @@ $('#bagform').onsubmit = e => {
   if (status.packs.length) {
     $('#packs').hidden = false;
     $('#packs .thumbs').append(...status.packs.map((id, n) => el('button', { type: 'button', className: 'page', onclick: () => run($('#foodresult'), () => post('/api/pack', { id }), d => {
+      sample = true;
       back = d.back; front = d.front; sides = { front: `/api/example/front-${id}`, back: `/api/example/back-${id}` };
       fillFood(d.back);
       $('#foodform').elements.product.value = `Sample protein ${n + 1}`;
