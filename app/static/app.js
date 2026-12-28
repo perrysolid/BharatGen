@@ -103,6 +103,23 @@ function slip(d) {
   return el('div', { className: 'slip' }, el('h3', { textContent: 'Show this to your doctor or pharmacist' }), el('pre', { textContent: text }), copy, ' ', print);
 }
 
+// Speaks the answer in the page's language, for someone who cannot read it. Uses the voices already on the phone or computer.
+function speaker(box) {
+  if (!window.speechSynthesis) return null;
+  const b = el('button', { type: 'button', className: 'plain', textContent: 'Read aloud' });
+  b.onclick = () => {
+    if (speechSynthesis.speaking) return speechSynthesis.cancel();
+    const words = [...box.querySelectorAll('h2, .twins .count, .answer li, .official p')].filter(x => !x.closest('.buying')).map(x => x.textContent).join('. ');
+    const u = new SpeechSynthesisUtterance(words), lang = document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-IN';
+    u.lang = lang;
+    u.voice = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-') === lang) || null;
+    u.onend = u.onerror = () => { b.textContent = 'Read aloud'; };
+    b.textContent = 'Stop';
+    speechSynthesis.speak(u);
+  };
+  return b;
+}
+
 const out = (text, url) => el('a', { className: 'button', href: url, target: '_blank', rel: 'noopener', textContent: text });
 
 function drawChoices(d) {
@@ -131,7 +148,7 @@ function drawMedicine(d, photo) {
   box.append(el('h2', { textContent: HEAD[d.decision](d) }));
   if (d.decision === 'UNREAD') {
     box.append(el('p', { textContent: 'S Twin gives no answer when its readings of the strip do not agree. Photograph the printed side in good light, or type the details.' }), list(d.problems));
-  } else if (d.decision !== 'SAME') box.append(list(d.reasons));
+  } else if (d.decision !== 'SAME') box.append(el('div', { className: 'answer' }, list(d.reasons)));
 
   if (d.decision === 'SAME' && d.your_unit_price && d.twin.unit_price < d.your_unit_price) {
     const n = Math.floor(d.mrp / d.twin.unit_price + 1e-9);
@@ -145,11 +162,13 @@ function drawMedicine(d, photo) {
   if (d.read_as) read.append(el('p', { textContent: cap(`${d.read_as.ingredients.join(' + ')}, ${d.read_as.form}`) }));
   if (d.raw) read.append(el('p', { className: 'hint', textContent: `Name line: “${d.raw.title}”` }));
   if (d.mrp && d.units) read.append(el('p', { className: 'hint', textContent: `${rupees(d.mrp)} for ${d.units}, or ${rupees(d.mrp / d.units)} each${d.price_from ? `. MRP from ${d.price_from}; type yours for an exact answer` : ''}` }));
-  const official = el('div', {}, el('h3', { textContent: 'What the official list says' }));
+  const official = el('div', { className: 'official' }, el('h3', { textContent: 'What the official list says' }));
   if (d.twin) official.append(el('p', { textContent: d.twin.name }), el('p', { className: 'hint', textContent: `Code ${d.twin.code}. Pack of ${d.twin.pack}, MRP ${rupees(d.twin.mrp)}, or ${rupees(d.twin.unit_price)} each. List of ${d.list_date}.` }));
   else official.append(el('p', { textContent: d.decision === 'UNREAD' ? 'Not searched, because the strip was not read with certainty.' : `Nothing on the list of ${d.list_date} matches.` }));
   if (d.near?.length) official.append(el('p', { className: 'hint', textContent: 'Close, but not the same:' }), list(d.near.map(n => `${n.name} (${n.why})`)));
   box.append(el('div', { className: 'proof' }, read, official));
+  const say = speaker($('#result'));
+  if (say) box.append(say, ' ');
 
   if (d.decision === 'SAME' && !d.your_unit_price) {
     const f = el('form', {}, el('h3', { textContent: 'What did you pay?' }),
@@ -193,8 +212,8 @@ function drawFoods(d) {
 const refreshFoods = () => foods.length ? run($('#foodresult'), () => post('/api/compare', { items: foods }), drawFoods, 'Comparing') : emptyFood();
 const emptyFood = () => $('#foodresult').replaceChildren(el('p', { className: 'empty', textContent: 'Your packs will be compared here. A price is shown only when the label agrees with itself.' }));
 
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-pressed', x === b));
+document.querySelectorAll('nav [data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav [data-tab]').forEach(x => x.setAttribute('aria-pressed', x === b));
   document.querySelectorAll('main').forEach(m => { m.hidden = m.id !== b.dataset.tab; });
 });
 $('#medform').onsubmit = e => {

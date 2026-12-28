@@ -70,6 +70,22 @@ def stwin(raw):
     return r.composition if r.accepted else None
 
 
+FIELDS = {"drug": lambda c: sorted(i.name for i in c.ingredients), "strength": lambda c: [(i.name, i.mg) for i in c.ingredients],
+          "slow release": lambda c: [(i.name, i.release == "prolonged") for i in c.ingredients], "form": lambda c: c.form}
+
+
+def per_field(rows, readings, method):
+    """For each field, over packs with a readable answer: [right, given]."""
+    out = {f: [0, 0] for f in FIELDS}
+    for r in rows:
+        got = method(readings[r["id"]]) if r["truth"] else None
+        for f, part in FIELDS.items():
+            if got is not None:
+                out[f][1] += 1
+                out[f][0] += part(got) == part(parse(r["truth"]))
+    return out
+
+
 def score(name, rows, readings, method, products):
     offered = wrong = right_offers = possible = refused_ok = refusals = read_right = read_n = readable = 0
     mistakes = []
@@ -100,11 +116,13 @@ def score(name, rows, readings, method, products):
     print(f"  cheaper medicine offered         {offered}, of which wrong {wrong}")
     print(f"  offers found, out of possible    {right_offers}/{possible}")
     print(f"  unreadable photos refused        {refused_ok}/{refusals}")
+    fields = per_field(rows, readings, method)
+    print(f"  each field right, of given       " + ", ".join(f"{k} {a}/{b}" for k, (a, b) in fields.items()) + f" ({readable} readable packs)")
     for m in mistakes:
         print("   wrong:", *m, sep=" | ")
     return dict(photos=len(rows), readable=readable, accepted=read_n, accepted_right=read_right, silent_errors=read_n - read_right,
                 offers=offered, wrong_offers=wrong, right_offers=right_offers, possible_offers=possible,
-                refused=refused_ok, should_refuse=refusals)
+                refused=refused_ok, should_refuse=refusals, fields_right_of_given=fields)
 
 
 def _as_product(c):

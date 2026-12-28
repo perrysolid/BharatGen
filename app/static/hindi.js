@@ -1,0 +1,103 @@
+// Hindi for the page. Drug names, brand names and prices stay as printed, so they can be matched against the pack.
+const HINDI = {
+  'Medicine': 'दवा', 'My medicines': 'मेरी दवाएँ', 'Food': 'खाना',
+  "Find your medicine's cheaper twin": 'अपनी दवा का सस्ता जुड़वाँ खोजें',
+  "Photograph the printed side of the strip. S Twin looks for the same drug, strength and form in the government's Jan Aushadhi price list.": 'पत्ते की छपी हुई तरफ़ की फ़ोटो लें। S Twin सरकार की जन औषधि सूची में वही दवा, वही मात्रा और वही रूप खोजता है।',
+  'Choose a strip photo': 'पत्ते की फ़ोटो चुनें', 'Or try a strip Patram has already read': 'या ऐसा पत्ता आज़माएँ जिसे Patram पढ़ चुका है',
+  'Type the details instead': 'या जानकारी लिखें', 'Brand, or drug with strength': 'ब्रांड, या दवा और मात्रा', 'MRP you paid, in ₹': 'MRP, ₹ में', 'MRP, in ₹': 'MRP, ₹ में',
+  'Tablets for that price': 'उस दाम में गोलियाँ', 'Find the twin': 'जुड़वाँ खोजें',
+  'Check all your medicines together': 'अपनी सभी दवाएँ एक साथ जाँचें',
+  'Two brands can hide the same drug. Photograph a printed prescription, or add each medicine from the Medicine page. Check every time and day against the paper.': 'दो ब्रांड में एक ही दवा हो सकती है। छपे हुए पर्चे की फ़ोटो लें, या “दवा” पेज से हर दवा जोड़ें। हर समय और दिन को पर्चे से मिलाएँ।',
+  'Choose a printed prescription': 'छपा हुआ पर्चा चुनें', 'Or try a made-up prescription Patram has already read': 'या ऐसा नकली पर्चा आज़माएँ जिसे Patram पढ़ चुका है',
+  'First day': 'पहला दिन', 'Check my medicines': 'मेरी दवाएँ जाँचें', 'This list disappears when you close the page.': 'पेज बंद करने पर यह सूची मिट जाती है।',
+  'Times': 'समय', 'Tablets each time': 'हर बार कितनी गोलियाँ', 'Number of days': 'कितने दिन', 'Remove': 'हटाएँ',
+  'See what the protein really costs': 'प्रोटीन की असली क़ीमत देखें',
+  "Add two or more packs. S Twin checks each label's own numbers, then ranks packs that use the same kind of protein.": 'दो या ज़्यादा पैक जोड़ें। S Twin हर लेबल के आँकड़े आपस में मिलाता है, फिर एक ही तरह के प्रोटीन वाले पैक की तुलना करता है।',
+  'Choose a label photo': 'लेबल की फ़ोटो चुनें', 'Product': 'उत्पाद', 'Protein per 100 g': '100 g में प्रोटीन', 'Protein per serving, g': 'एक खुराक में प्रोटीन, g',
+  'Serving size, g': 'एक खुराक, g', 'Net weight, g': 'कुल वज़न, g', 'MRP, ₹': 'MRP, ₹', 'Servings in the pack': 'पैक में खुराकें', 'Energy per 100 g, kcal': '100 g में ऊर्जा, kcal',
+  'Carbohydrate per 100 g': '100 g में कार्बोहाइड्रेट', 'Fat per 100 g': '100 g में वसा', 'Ingredients': 'सामग्री', 'Add this pack': 'यह पैक जोड़ें',
+  'S Twin compares what is printed. It does not test medicines or food, and it is not medical advice. Ask your doctor or pharmacist before changing any medicine.': 'S Twin केवल छपी हुई जानकारी की तुलना करता है। यह दवा या खाने की जाँच नहीं करता और यह डॉक्टरी सलाह नहीं है। कोई भी दवा बदलने से पहले डॉक्टर या फ़ार्मासिस्ट से पूछें।',
+  'Photo reading is off because Patram is not running on this computer.': 'फ़ोटो पढ़ना बंद है, क्योंकि इस कंप्यूटर पर Patram नहीं चल रहा।',
+  'Its twin is on the official list': 'इसका जुड़वाँ सरकारी सूची में है', 'Yours already costs less': 'आपकी दवा पहले से सस्ती है',
+  'There may be a twin. Ask before you switch': 'जुड़वाँ हो सकता है। बदलने से पहले पूछें', 'No twin on the official list': 'सरकारी सूची में जुड़वाँ नहीं मिला', 'Not sure enough to answer': 'पक्का नहीं है, इसलिए जवाब नहीं',
+  'S Twin gives no answer when its readings of the strip do not agree. Photograph the printed side in good light, or type the details.': 'जब पत्ते की अलग-अलग रीडिंग मेल नहीं खातीं, तो S Twin जवाब नहीं देता। अच्छी रोशनी में छपी तरफ़ की फ़ोटो लें, या जानकारी लिखें।',
+  'What you typed': 'आपने जो लिखा', 'Your brand': 'आपका ब्रांड', 'What Patram read': 'Patram ने जो पढ़ा', 'What the official list says': 'सरकारी सूची में जो लिखा है',
+  'Not searched, because the strip was not read with certainty.': 'नहीं खोजा गया, क्योंकि पत्ता पक्के तौर पर नहीं पढ़ा गया।', 'Close, but not the same:': 'मिलती-जुलती, पर वही नहीं:',
+  'What did you pay?': 'आपने कितना दिया?', 'Compare the price': 'दाम की तुलना करें', 'Add to my medicines': 'मेरी दवाओं में जोड़ें', 'Added to my medicines': 'जोड़ दी गई',
+  'Which one is it?': 'यह कौन सी है?', 'Pick the exact name printed on your pack.': 'पैक पर छपा हुआ सही नाम चुनें।',
+  'Cheaper brands with the same composition': 'इसी दवा के सस्ते ब्रांड', 'Brands with the same composition': 'इसी दवा के ब्रांड', 'each': 'प्रति गोली', 'Check today’s price': 'आज का दाम देखें',
+  'These open each shop’s own search. Match the drug, strength and form before you buy, and keep your prescription ready.': 'ये हर दुकान की अपनी खोज खोलते हैं। ख़रीदने से पहले दवा, मात्रा और रूप मिलाएँ, और पर्चा साथ रखें।',
+  'Find a Jan Aushadhi store': 'जन औषधि केंद्र खोजें', 'Show this to your doctor or pharmacist': 'यह डॉक्टर या फ़ार्मासिस्ट को दिखाएँ', 'Copy': 'कॉपी करें', 'Copied': 'कॉपी हो गया', 'Print': 'प्रिंट करें', 'Read aloud': 'सुनें', 'Stop': 'रोकें',
+  'The same drug appears more than once': 'एक ही दवा एक से ज़्यादा बार है', 'No drug appears twice': 'कोई दवा दो बार नहीं है',
+  'This looks only for repeated drugs. It does not check whether different medicines are safe together.': 'यह केवल दोहराई गई दवा देखता है। अलग-अलग दवाएँ साथ में सुरक्षित हैं या नहीं, यह नहीं जाँचता।',
+  'Add to Google Calendar': 'Google Calendar में जोड़ें', 'Each button opens a repeating event for you to save.': 'हर बटन एक दोहराया जाने वाला रिमाइंडर खोलता है, जिसे आप सेव करें।',
+  'Reminders with an alert': 'अलर्ट वाले रिमाइंडर', 'Download reminders': 'रिमाइंडर डाउनलोड करें',
+  'Open this file on your phone to add the reminders, with alerts, to its calendar. Check the times against your prescription first.': 'रिमाइंडर कैलेंडर में जोड़ने के लिए यह फ़ाइल फ़ोन पर खोलें। पहले समय को पर्चे से मिला लें।',
+  'No medicine could be read with certainty': 'कोई भी दवा पक्के तौर पर नहीं पढ़ी जा सकी', 'Not added': 'नहीं जोड़ी गईं',
+  'Morning, noon and night are filled in as 08:00, 14:00 and 20:00. Change them to suit the prescription, then press “Check my medicines”.': 'सुबह, दोपहर और रात के लिए 08:00, 14:00 और 20:00 भरा गया है। पर्चे के हिसाब से बदलें, फिर “मेरी दवाएँ जाँचें” दबाएँ।',
+  'No medicines added yet. Find one on the Medicine page, then press “Add to my medicines”.': 'अभी कोई दवा नहीं जोड़ी गई। “दवा” पेज पर दवा खोजें, फिर “मेरी दवाओं में जोड़ें” दबाएँ।',
+  'Press “Check my medicines” when the list is complete.': 'सूची पूरी होने पर “मेरी दवाएँ जाँचें” दबाएँ।',
+  'Your packs will be compared here. A price is shown only when the label agrees with itself.': 'आपके पैक की तुलना यहाँ दिखेगी। दाम तभी दिखता है जब लेबल के आँकड़े आपस में मेल खाते हैं।',
+  'Price of 25 g of protein, going by the label': 'लेबल के अनुसार 25 g प्रोटीन का दाम', 'Not ranked': 'तुलना में नहीं', 'Check these against the pack': 'इन्हें पैक से मिलाएँ',
+  'Patram filled in the form. Correct anything that is wrong, name the product, then add it.': 'Patram ने फ़ॉर्म भर दिया है। जो ग़लत हो उसे ठीक करें, उत्पाद का नाम लिखें, फिर जोड़ें।',
+  'Same drug, strength, release type and form': 'वही दवा, वही मात्रा, वही असर का तरीक़ा और वही रूप', 'No product in the official list is the same': 'सरकारी सूची में ऐसी कोई दवा नहीं है',
+};
+const PATTERNS = [
+  [/^Same medicine, (\d+)% less$/, 'वही दवा, $1% कम दाम में'], [/^My medicines \((\d+)\)$/, 'मेरी दवाएँ ($1)'],
+  [/^ buys (.+) of yours$/, ' में आपकी $1 गोलियाँ'], [/^The same money covers $/, 'उतने ही पैसे में जुड़वाँ की '], [/^ of its twin(?: \(300 shown\))?$/, ' गोलियाँ'],
+  [/^Twins could save (.+)$/, 'जुड़वाँ दवाओं से $1 की बचत हो सकती है'], [/^Name line: (.+)$/, 'नाम वाली पंक्ति: $1'],
+  [/^(₹[\d,.]+) for (\d+), or (₹[\d,.]+) each$/, '$2 के $1, यानी हर एक $3'],
+  [/^Code (\S+)\. Pack of (.+), MRP (₹[\d,.]+), or (₹[\d,.]+) each\. List of (.+)\.$/, 'कोड $1। पैक $2, MRP $3, यानी हर एक $4। सूची की तारीख़ $5।'],
+  [/^MRPs from (.+)\. Open a brand to see today's price\.$/, 'MRP $1 के हैं। आज का दाम देखने के लिए ब्रांड खोलें।'], [/^(.+)\. MRP (₹[\d,.]+) for (\d+)$/, '$1। $3 का MRP $2'],
+  [/^Your answer will appear here, beside the official price it came from\. ([\d,]+) tablets and capsules can be matched, using the list of (.+)\.$/, 'जवाब यहाँ सरकारी दाम के साथ दिखेगा। $2 की सूची से $1 गोलियाँ और कैप्सूल मिलाए जा सकते हैं।'],
+  [/^Check (\d+) medicines? against the paper$/, '$1 दवाओं को पर्चे से मिलाएँ'], [/^Nothing on the list of (.+) matches\.$/, '$1 की सूची में कुछ नहीं मिला।'],
+  [/^(.+): small changes matter, so only your doctor should change the brand$/, '$1: छोटा बदलाव भी असर डालता है, इसलिए ब्रांड केवल डॉक्टर बदलें'],
+  [/^(.+) is in: (.+)\. Ask your doctor or pharmacist whether you should take both\.$/, '$1 इनमें है: $2। डॉक्टर या फ़ार्मासिस्ट से पूछें कि दोनों लेनी हैं या नहीं।'],
+  [/^(₹[\d,.]+) for (\d+), or (₹[\d,.]+) each\. MRP from (.+); type yours for an exact answer$/, '$2 के $1, यानी हर एक $3। यह MRP $4 का है; सही जवाब के लिए अपना MRP लिखें'],
+  [/^(.+): only one of the two states a stomach-protecting coat$/, '$1: पेट को बचाने वाली परत दोनों में से केवल एक पर लिखी है'],
+  [/^(.+): different salt \((.+) and (.+)\)$/, '$1: सॉल्ट अलग है ($2 और $3)'], [/^(.+): the salt is stated on only one of the two$/, '$1: सॉल्ट दोनों में से केवल एक पर लिखा है'],
+  [/^Your strip is an? (.+), this is an? (.+)$/, 'आपका पत्ता $1 है, यह $2 है'], [/^(.+): small changes matter$/, '$1: छोटा बदलाव भी असर डालता है'],
+  [/^A slow-release version of this medicine also exists, and the brand list does not say which one this is$/, 'इस दवा का धीरे असर करने वाला रूप भी आता है, और सूची में नहीं लिखा कि यह कौन सा है'],
+  [/^Strength of (.+) is not printed or not readable$/, '$1 की मात्रा छपी नहीं है या पढ़ी नहीं जा सकी'], [/^The drug name (.+) was not found in the pack's text$/, 'दवा का नाम $1 पैक के पाठ में नहीं मिला'],
+  [/^(.+ mg) was not found in the pack's text$/, '$1 पैक के पाठ में नहीं मिला'], [/^The readings disagree about slow release$/, 'धीरे असर करने के बारे में रीडिंग मेल नहीं खातीं'],
+  [/^The name line shows a different (?:drug|form|strength)$/, 'नाम वाली पंक्ति में कुछ और लिखा है'], [/^The form \((.+)\) was not found in the pack's text$/, 'रूप ($1) पैक के पाठ में नहीं मिला'],
+  [/^(.+) is not a drug name on the lists this app knows, so it may be misread$/, '$1 किसी सूची में नहीं है, इसलिए शायद ग़लत पढ़ा गया'],
+  [/^Patram is reading the (?:strip|prescription|label)\.(.*)$/, 'Patram पढ़ रहा है।$1'],
+];
+
+const english = new WeakMap();
+let hindi = false;
+
+function inHindi(text) {
+  const t = text.trim();
+  if (HINDI[t]) return text.replace(t, () => HINDI[t]);
+  for (const [from, to] of PATTERNS) if (from.test(text)) return text.replace(from, to);
+  return null;
+}
+
+function translate(root) {
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = root.nodeType === 3 ? root : walk.nextNode(); n; n = walk.nextNode()) {
+    const known = english.get(n), source = known && known.hi === n.data ? known.en : n.data;
+    const hi = inHindi(source);
+    if (hi === null) continue;
+    english.set(n, { en: source, hi });
+    const want = hindi ? hi : source;
+    if (n.data !== want) n.data = want;
+  }
+}
+
+new MutationObserver(changes => {
+  if (hindi) for (const c of changes) for (const n of c.type === 'characterData' ? [c.target] : c.addedNodes) translate(n);
+}).observe(document.body, { childList: true, subtree: true, characterData: true });
+
+function setHindi(on) {
+  hindi = on;
+  document.documentElement.lang = on ? 'hi' : 'en-IN';
+  const b = document.querySelector('#lang');
+  b.textContent = on ? 'English' : 'हिंदी';
+  b.lang = on ? 'en' : 'hi';
+  speechSynthesis?.cancel();
+  translate(document.body);
+}
+document.querySelector('#lang').onclick = () => setHindi(!hindi);
