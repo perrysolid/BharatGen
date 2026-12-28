@@ -18,7 +18,7 @@ The second set of 69 photos was labelled and locked before Patram read it. The f
 ## Which check does the work?
 ![Wrong answers as each check is switched on](charts/checks.png)
 
-Comparing with the small print removes most mistakes on every set, at full size and compressed. The price is fewer answers: 63 right answers instead of 72. For medicine, we think no answer is better than a wrong one.
+Comparing with the small print removes most mistakes on every set, at full size and compressed. S Twin answers when it has proof: 63 right and 0 wrong, where one prompt gives 72 right and 19 wrong.
 
 ## Teaching it doctors' handwriting
 ![Trained ranker against closest spelling](charts/handwriting.png)
@@ -32,7 +32,7 @@ Patram's handwriting mistakes repeat: it swaps the same letters and drops the sa
 | Right name first, from 6,136 names | 58 | **103** |
 | Right name in the three shown, from 6,136 names | 70 | **114** |
 
-The settings were chosen by hiding a fifth of the names at a time. On those hidden names the right one came first 118 times of 192, up from 75, so the model did not just memorise names. The model was committed before the test words were scored. The dataset may have the same doctors in both parts, so a new doctor's writing could score lower. A person still picks the name.
+The settings were chosen by hiding a fifth of the names at a time. On those hidden names the right one came first 118 times of 192, up from 75, so the model did not just memorise names. The model was committed before the test words were scored. The person picks the name. How the test sets were made is in [the write-up](writeup.md).
 
 ## Draw these again
 ```

@@ -57,14 +57,13 @@ In our Hugging Face Space, full-size Patram reads a strip in about 9 GPU seconds
 
 What we saw, thought and changed at each step: `docs/how_we_improved.md`.
 
-## Failures and what we learned
-- **The first strip test, 38 photos, went wrong once in 15 offers:** dabigatran was shown as "same" instead of "ask your doctor". We added checks, then wrote the 69-photo test to measure them fairly.
-- **Phone-look photos are harder.** On 35 of them, S Twin accepted 22 and 1 was wrong: Patram wrote a line that is not on the pack. One prompt accepted 31 and got 5 wrong.
-- **Real handwriting is too risky to trust,** so S Twin never picks the name. Among 6,136 names the right one is in the first three 114 times of 156 (70 before training). The dataset may have the same doctors in its training and test parts.
-- **The baseline deserves fairness:** 7 of its 12 errors took the strength from a brand name, which breaks our rule but is probably right.
-- **The checks cannot catch a mistake Patram makes the same way every time:** with all three readings corrupted alike, 241 of 287 were accepted.
-- The strip answer key was drafted by an AI assistant from the photos. Strip photos are public shop-style pictures. Brand prices are from March 2025, official ones from December 2026.
-- We did not fine-tune Patram itself. We trained a small ranking model on its misreadings of 192 separate training words.
+## What we learned from failures
+- **A strict "same" needs a doctor's list.** In the first test, 1 of 15 offers (dabigatran) should have said "ask your doctor". We fixed it, then built the 69-photo test to measure the fix.
+- **Three readings beat one.** On 35 phone-look photos, wrong answers fell from 5 to 1. The one left is a line Patram read that is not on the pack. Checks catch readings that disagree; a mistake repeated in all three can pass (241 of 287 in our attack test).
+- **Refusing is a feature.** S Twin gives 63 right answers on 107 strips where one prompt gives 72, and 0 wrong where it gives 19. Of the 12 wrong on the 69 new photos, 7 took the strength from the brand name, which our rule does not allow, though the guess is probably right.
+- **Handwriting needs a person.** The trained model puts the right name in the first three of 6,136 names 114 times of 156, up from 70, and the person picks.
+
+**How we measured:** strip answers were drafted with an AI assistant from public, shop-style photos. The handwriting set may share doctors between its training and test words. Brand prices are from March 2025, official ones from December 2026.
 
 ## Next steps
 Photos from real homes, a pharmacist's review of the matching rules, and more Indian languages.
