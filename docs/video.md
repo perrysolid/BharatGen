@@ -2,9 +2,9 @@
 
 | Time | On screen | Say |
 |---|---|---|
-| 0:00 | Home page. The 3D strips turn over | "Two brands. Different fronts. Turn them over: the same medicine." |
+| 0:00 | Home page. The capsules open, then scroll to the strips and let the scan finish | "Two brands. Different outside, same salt inside. One costs ₹2.80 a tablet. The government price is 57 paise." |
 | 0:12 | The three facts | "Over six thousand brands have an exact twin on the government list. The typical twin costs 78% less." |
-| 0:25 | Medicine: choose a strip photo | "Patram reads the small print three ways, and code checks that the readings agree." |
+| 0:25 | Medicine: choose a strip photo. The scan line runs over it | "Patram reads the small print three ways, and code checks that the readings agree." |
 | 0:45 | Type "Amlodipine 5 mg tablets", MRP 60, 15 tablets | "Same drug, same strength, same form, and the government's own price as proof." |
 | 1:05 | Type "Warfarin 5 mg tablets" | "Some medicines should never be switched without a doctor. It says so." |
 | 1:18 | My medicines: a real doctor's scribble, pick a name | "This is a real doctor's handwriting. Patram reads it, I pick the name, and I get the salt and its price." |
