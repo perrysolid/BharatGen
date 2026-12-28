@@ -386,7 +386,8 @@ def make_handler(patram, examples):
                         raw = patram.read_kind(small.getvalue(), kind)
                     except SpaceError as e:
                         print("space:", e, file=sys.stderr, flush=True)
-                        raise BadRequest("Patram is busy or has used its free time for today. Try again in a minute, or type the details.")
+                        raise BadRequest("Today's free photo reading is used up on this connection. Try a sample, or type the details." if "quota" in str(e).lower()
+                                         else "Patram is busy. Try again in a minute, or type the details.")
                 else:
                     raw = patram.read(io.BytesIO(body), *READ[kind])
             return {**judged(kind, raw, patram.precision), "seconds": round(time.perf_counter() - t, 1)}

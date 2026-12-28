@@ -14,7 +14,11 @@ KINDS = {"Medicine strip": "medicine", "Prescription": "prescription", "Protein 
 PATRAM = Patram("bf16", device_map="cuda")
 
 
-@spaces.GPU(duration=60)
+# Hugging Face refuses a visitor whose free time left is less than this, so ask for little more than the longest read of each kind.
+LONGEST = {"medicine": 28, "prescription": 20, "food": 25, "front": 14}
+
+
+@spaces.GPU(duration=lambda image, kind: LONGEST[kind])
 def ask(image, kind):
     prompts, limits = READ[kind]
     out, seconds = {}, {}
@@ -69,4 +73,4 @@ with gr.Blocks(title="S Twin: Patram reads your photo", delete_cache=(600, 600))
     gr.api(read_word, api_name="read_word", concurrency_limit=4)
 
 if __name__ == "__main__":
-    demo.queue(max_size=20).launch()
+    demo.queue(max_size=20).launch(show_error=True)
