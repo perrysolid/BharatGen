@@ -1,0 +1,13 @@
+# Render runs the whole app without a GPU: typed medicines, saved Patram readings, reminders and food comparison.
+services:
+  - type: web
+    name: s-twin-bharat
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt && python scripts/import_brands.py
+    startCommand: python app/server.py --host 0.0.0.0
+    healthCheckPath: /api/status
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7

@@ -268,7 +268,7 @@ $('#bagform').onsubmit = e => {
   $('#result').replaceChildren(el('p', { className: 'empty', textContent: `Your answer will appear here, beside the official price it came from. ${status.products.toLocaleString('en-IN')} tablets and capsules can be matched, using the list of ${status.list_date}.` }));
   if (!status.patram) {
     for (const id of ['photo', 'foodphoto', 'rxphoto']) { $('#' + id).disabled = true; $('#' + id).parentElement.classList.add('off'); }
-    $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Photo reading is off because Patram is not running on this computer.';
+    $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Photo reading is off here because Patram needs a GPU. Type a medicine, or try a page Patram has already read.';
     $('#typed').open = true;
   }
   if (status.pages.length) {

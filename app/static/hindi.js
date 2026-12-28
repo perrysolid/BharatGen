@@ -17,7 +17,7 @@ const HINDI = {
   'Serving size, g': 'एक खुराक, g', 'Net weight, g': 'कुल वज़न, g', 'MRP, ₹': 'MRP, ₹', 'Servings in the pack': 'पैक में खुराकें', 'Energy per 100 g, kcal': '100 g में ऊर्जा, kcal',
   'Carbohydrate per 100 g': '100 g में कार्बोहाइड्रेट', 'Fat per 100 g': '100 g में वसा', 'Ingredients': 'सामग्री', 'Add this pack': 'यह पैक जोड़ें',
   'S Twin compares what is printed. It does not test medicines or food, and it is not medical advice. Ask your doctor or pharmacist before changing any medicine.': 'S Twin केवल छपी हुई जानकारी की तुलना करता है। यह दवा या खाने की जाँच नहीं करता और यह डॉक्टरी सलाह नहीं है। कोई भी दवा बदलने से पहले डॉक्टर या फ़ार्मासिस्ट से पूछें।',
-  'Photo reading is off because Patram is not running on this computer.': 'फ़ोटो पढ़ना बंद है, क्योंकि इस कंप्यूटर पर Patram नहीं चल रहा।',
+  'Photo reading is off here because Patram needs a GPU. Type a medicine, or try a page Patram has already read.': 'यहाँ फ़ोटो पढ़ना बंद है, क्योंकि Patram को GPU चाहिए। दवा का नाम लिखें, या ऐसा पेज आज़माएँ जिसे Patram पढ़ चुका है।',
   'Its twin is on the official list': 'इसका जुड़वाँ सरकारी सूची में है', 'Yours already costs less': 'आपकी दवा पहले से सस्ती है',
   'There may be a twin. Ask before you switch': 'जुड़वाँ हो सकता है। बदलने से पहले पूछें', 'No twin on the official list': 'सरकारी सूची में जुड़वाँ नहीं मिला', 'Not sure enough to answer': 'पक्का नहीं है, इसलिए जवाब नहीं',
   'S Twin gives no answer when its readings of the strip do not agree. Photograph the printed side in good light, or type the details.': 'जब पत्ते की अलग-अलग रीडिंग मेल नहीं खातीं, तो S Twin जवाब नहीं देता। अच्छी रोशनी में छपी तरफ़ की फ़ोटो लें, या जानकारी लिखें।',

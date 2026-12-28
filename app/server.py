@@ -10,6 +10,7 @@ import argparse
 import csv
 import io
 import json
+import os
 import re
 import sys
 import threading
@@ -285,14 +286,15 @@ def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--patram", choices=["bf16", "8bit", "4bit", "mac"])
     a.add_argument("--mac-model", type=Path, help="folder of the MLX conversion")
-    a.add_argument("--port", type=int, default=8200)
+    a.add_argument("--host", default="127.0.0.1", help="0.0.0.0 lets other computers open the app")
+    a.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8200)))
     o = a.parse_args()
     if o.patram == "mac" and not o.mac_model:
         a.error("--patram mac needs --mac-model")
     patram = reader.PatramMac(o.mac_model) if o.patram == "mac" else reader.Patram(o.patram) if o.patram else None
     ThreadingHTTPServer.request_queue_size = 64          # a page of photos opens many connections at once
-    server = ThreadingHTTPServer(("127.0.0.1", o.port), make_handler(patram, Examples()))
-    print(f"S Twin is ready at http://127.0.0.1:{o.port}", flush=True)
+    server = ThreadingHTTPServer((o.host, o.port), make_handler(patram, Examples()))
+    print(f"S Twin is ready at http://{o.host}:{o.port}", flush=True)
     server.serve_forever()
 
 
