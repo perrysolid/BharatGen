@@ -25,7 +25,7 @@
     <div id="capsules" aria-hidden="true"></div>
     <div class="pitch">
       <h1>Different outside. Same inside.</h1>
-      <p class="lead">Photograph your medicine. S Twin reads the small print and finds the same salt for less, with the government’s price as proof.</p>
+      <p class="lead">Photograph a medicine to see the government price for the same salt. Photograph a food pack to check its claims.</p>
       <div class="enter" id="enter">
         <button class="go" id="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.2-3.100-.4-4.500H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600l8-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><span>Continue with Google</span></button>
         <button class="plain" id="guest">Continue as guest</button>
@@ -35,16 +35,17 @@
     </div>
   </section>
   <section class="facts">
-    <p><b>6,164 brands</b> have an exact twin on the Jan Aushadhi list.</p>
-    <p><b>78% less</b> is what the typical twin costs.</p>
-    <p><b>42 of 42</b> accepted readings were right on new test photos.</p>
+    <p><b>Government price</b> for 6,164 brands, from the Jan Aushadhi list.</p>
+    <p class="low"><b>78% lower price</b> is typical for the same salt.</p>
+    <p><b>Food claims checked</b> on the front of the pack against the back.</p>
   </section>
   <section class="show">
     <div class="stage" id="stage" role="button" tabindex="0" aria-label="Two medicine strips with different fronts and the same back. Press to turn them over."></div>
-    <div><h2>The truth is on the back</h2><p class="lead">Two brands, two prices. Turn them over and the small print is the same.</p><button class="plain" data-go="medicine">Find a twin</button></div>
+    <div><h2>Same salt. Lower price.</h2><p class="lead">S Twin scans the back of the strip and finds the government price.</p>
+      <div class="prices" id="striptell"><p class="was"><b>₹2.80</b><span>Amlong 5 mg, each</span></p><p class="now"><b>₹0.57</b><span>Government price, each</span></p></div><button class="plain" data-go="medicine">Find a twin</button></div>
   </section>
   <section class="show other">
-    <div><h2>Meet your medicine</h2><p class="lead">This is the real shape of the salt. Every brand of it carries the same molecule, and every answer shows you yours.</p>
+    <div><h2>Meet your medicine</h2><p class="lead">This is the real shape of the salt. Every brand of it carries the same molecule.</p>
       <div class="chips"><button data-shape="paracetamol">Paracetamol</button><button data-shape="amlodipine">Amlodipine</button><button data-shape="metformin">Metformin</button><button data-shape="atorvastatin">Atorvastatin</button><button data-shape="cetirizine">Cetirizine</button><button data-shape="ibuprofen">Ibuprofen</button></div></div>
     <div class="stage" id="shape" aria-hidden="true"></div>
   </section>
@@ -55,27 +56,28 @@
       <div class="strip"><h3>All the small print</h3><p class="said" lang="en">Each Hard Gelatin Capsule Contains: Fluoxetine Hydrochloride I.P. equivalent to Fluoxetine 20 mg</p></div>
       <div class="strip"><h3>The facts</h3><p class="said" lang="en">Fluoxetine Hydrochloride, 20 mg, capsule</p></div>
     </div>
-    <p class="lead">All three must agree. If they do not, S Twin says so and gives no answer.</p>
+    <p class="lead">All three must agree before you get an answer. On new test photos, 42 of 42 accepted readings were right.</p>
   </section>
   <section class="reads">
     <h2>Doctor’s handwriting, down to the salt</h2>
-    <p class="lead">Patram reads the scribble. You pick the name, and see the salt and its government price. Try one written by a real doctor.</p>
+    <p class="lead">Pick a word written by a real doctor. See the salt and its government price.</p>
     <div class="scribbles" id="scribbles"></div>
     <button class="plain" data-go="bag">Turn a prescription into reminders</button>
   </section>
   <section class="show">
     <div class="stage" id="pack" role="button" tabindex="0" aria-label="A protein pack that says no added sugar on the front and lists sugar on the back. Press to turn it over."></div>
-    <div><h2>The front says one thing</h2><p class="lead">“No added sugar”, until you turn it over. S Twin checks every claim on the front against the back.</p><button class="plain" data-go="food">Check a food pack</button></div>
+    <div><h2>“No added sugar”? Check the back.</h2><p class="lead">S Twin scans both sides and checks every claim.</p>
+      <ul class="checks" id="packtell"><li class="yes"><b>21 g protein</b><span>Matches</span></li><li class="no"><b>No added sugar</b><span>Does not match</span></li></ul><button class="plain" data-go="food">Check a food pack</button></div>
   </section>
 </main>
 
 <main id="medicine" hidden>
   <section class="ask">
     <h1>Find your medicine's cheaper twin</h1>
-    <p class="lead">Photograph the printed side of the strip. S Twin looks for the same drug, strength and form in the government's Jan Aushadhi price list.</p>
+    <p class="lead">Photograph the back of the strip to see the government price for the same drug, strength and form.</p>
     <label class="shoot"><input type="file" accept="image/*" id="photo">Choose a strip photo</label>
     <p class="hint" id="modelnote"></p>
-    <div id="examples" hidden><p>Or try a strip Patram has already read</p><div class="thumbs"></div></div>
+    <div id="examples" hidden><p>Or try a sample strip</p><div class="thumbs"></div></div>
     <details id="typed">
       <summary>Type the details instead</summary>
       <form id="medform">
@@ -94,10 +96,10 @@
 <main id="bag" hidden>
   <section class="ask">
     <h1>Check all your medicines together</h1>
-    <p class="lead">Two brands can hide the same drug. Photograph a printed prescription, or add each medicine from the Medicine page. Check every time and day against the paper.</p>
+    <p class="lead">Photograph a printed prescription to find repeated drugs and set reminders.</p>
     <label class="shoot"><input type="file" accept="image/*" id="rxphoto">Choose a printed prescription</label>
     <p class="hint" id="rxnote"></p>
-    <div id="pages" hidden><p>Or try a made-up prescription Patram has already read</p><div class="thumbs"></div></div>
+    <div id="pages" hidden><p>Or try a sample prescription</p><div class="thumbs"></div></div>
     <div id="words" hidden><p>Or try a word written by a real doctor</p><div class="thumbs"></div></div>
     <form id="bagform">
       <label>First day<input type="date" name="start" required></label>
@@ -112,11 +114,11 @@
 <main id="food" hidden>
   <section class="ask">
     <h1>Does the front match the back?</h1>
-    <p class="lead">Photograph both sides of a pack. S Twin checks the claims on the front against the nutrition table and ingredients, then compares what the protein really costs.</p>
+    <p class="lead">Photograph both sides to check every claim and see what the protein really costs.</p>
     <label class="shoot"><input type="file" accept="image/*" id="foodphoto">1. Choose the back, with the nutrition table</label>
     <label class="shoot second"><input type="file" accept="image/*" id="frontphoto">2. Choose the front</label>
     <p class="hint" id="foodnote"></p>
-    <div id="packs" hidden><p>Or try a made-up pack Patram has already read</p><div class="thumbs"></div></div>
+    <div id="packs" hidden><p>Or try a sample pack</p><div class="thumbs"></div></div>
     <details>
       <summary>See or type the label details</summary>
     <form id="foodform">

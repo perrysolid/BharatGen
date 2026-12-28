@@ -55,10 +55,11 @@ async function readPhoto(file, kind) {
 }
 
 // Only the newest request may draw, so a slow old photo cannot replace a newer answer.
-async function run(box, job, draw, waiting) {
+async function run(box, job, draw, waiting, photo) {
   const mine = ++turn, start = Date.now();
   const note = el('p', { className: 'empty', textContent: waiting });
-  box.replaceChildren(note);
+  box.replaceChildren(...(photo ? [el('div', { className: 'scan' }, el('img', { src: photo, alt: '' }), el('i'))] : []), note);
+  if (photo && innerWidth < 832) box.scrollIntoView();
   const tick = setInterval(() => { note.textContent = `${waiting} ${Math.round((Date.now() - start) / 1000)} s`; }, 1000);
   try {
     const d = await job();
@@ -193,13 +194,21 @@ function drawChoices(d) {
 
 function buying(d) {
   const box = el('div', { className: 'buying' });
+  const least = Math.min(...d.others.map(b => b.unit_price));
   if (d.others.length) box.append(el('h2', { textContent: d.your_unit_price ? 'Cheaper brands with the same composition' : 'Brands with the same composition' }),
     el('p', { className: 'hint', textContent: `MRPs from ${d.brand_date}. Open a brand to see today's price.` }),
-    ...d.others.map(b => el('div', { className: 'row' }, el('div', {}, el('h3', {}, el('a', { href: b.url, target: '_blank', rel: 'noopener', textContent: b.name })), el('p', { textContent: `${b.maker}. MRP ${rupees(b.mrp)} for ${b.units}` })),
+    ...d.others.map(b => el('div', { className: 'row' + (b.unit_price === least ? ' best' : '') }, el('div', {}, el('h3', {}, el('a', { href: b.url, target: '_blank', rel: 'noopener', textContent: b.name })), el('p', { textContent: `${b.maker}. MRP ${rupees(b.mrp)} for ${b.units}` })),
       el('div', {}, el('p', { className: 'price', textContent: rupees(b.unit_price) }), el('p', { textContent: 'each' })))));
   box.append(el('h2', { textContent: 'Check today’s price' }), el('p', { textContent: 'These open each shop’s own search. Match the drug, strength and form before you buy, and keep your prescription ready.' }),
     ...d.shops.map(s => out(s.shop, s.url)), out('Find a Jan Aushadhi store', 'https://janaushadhi.gov.in/near-by-kendra'));
   return box;
+}
+
+// The two prices, large. Yours is struck out only when the government price is lower.
+function prices(d) {
+  const one = (kind, price, words) => el('p', { className: kind }, el('b', { textContent: rupees(price) }), el('span', { textContent: words }));
+  const lower = d.your_unit_price && d.twin.unit_price < d.your_unit_price;
+  return el('div', { className: 'prices' }, d.your_unit_price && one(lower ? 'was' : 'own', d.your_unit_price, 'Your price, each'), one(lower || !d.your_unit_price ? 'now' : 'own', d.twin.unit_price, 'Government price, each'));
 }
 
 function drawMedicine(d, photo) {
@@ -210,6 +219,7 @@ function drawMedicine(d, photo) {
     box.append(el('p', { textContent: 'S Twin gives no answer when its readings of the strip do not agree. Photograph the printed side in good light, or type the details.' }), list(d.problems));
   } else if (d.decision !== 'SAME') box.append(el('div', { className: 'answer' }, list(d.reasons)));
 
+  if (d.decision === 'SAME') box.append(prices(d));
   if (d.decision === 'SAME' && d.your_unit_price && d.twin.unit_price < d.your_unit_price) {
     const n = Math.floor(d.mrp / d.twin.unit_price + 1e-9);
     box.append(el('div', { className: 'twins' },
@@ -339,12 +349,16 @@ $('#medform').onsubmit = e => {
 $('#photo').onchange = e => {
   const f = e.target.files[0];
   e.target.value = '';
-  if (f) run($('#result'), () => readPhoto(f, 'medicine'), d => drawMedicine(d, URL.createObjectURL(f)), 'Patram is reading the strip.');
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  run($('#result'), () => readPhoto(f, 'medicine'), d => drawMedicine(d, url), 'Patram is reading the strip.', url);
 };
 $('#rxphoto').onchange = e => {
   const f = e.target.files[0];
   e.target.value = '';
-  if (f) run($('#bagresult'), () => readPhoto(f, 'prescription'), d => drawPrescription(d, URL.createObjectURL(f)), 'Patram is reading the prescription.');
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  run($('#bagresult'), () => readPhoto(f, 'prescription'), d => drawPrescription(d, url), 'Patram is reading the prescription.', url);
 };
 const VERDICT = { 'matches': 'yes', 'does not match': 'no', 'cannot tell': 'maybe' };
 let back = null, front = null, sides = {};
@@ -375,13 +389,15 @@ function side(input, kind, take) {
   $(input).onchange = e => {
     const f = e.target.files[0];
     e.target.value = '';
-    if (f) run($('#foodresult'), async () => { const d = await readPhoto(f, kind); return { d, url: URL.createObjectURL(f) }; }, async ({ d, url }) => {
+    if (!f) return;
+    const url = URL.createObjectURL(f);
+    run($('#foodresult'), () => readPhoto(f, kind), async d => {
       take(d, url);
       try {
         if (back) drawPack(back, front && await bothSides());
         else $('#foodresult').replaceChildren(el('h2', { textContent: 'Now add the back' }), el('div', { className: 'sides' }, el('img', { src: url, alt: 'Front of the pack' })));
       } catch (err) { $('#foodresult').replaceChildren(el('p', { className: 'error', textContent: err.message })); }
-    }, 'Patram is reading the label.');
+    }, 'Patram is reading the label.', url);
   };
 }
 side('#foodphoto', 'food', (d, url) => { back = d; sides.back = url; fillFood(d); });
@@ -413,12 +429,12 @@ $('#bagform').onsubmit = e => {
   $('#bagform').elements.start.value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   drawBag();
   status = await (await fetch('/api/status')).json();
-  $('#result').replaceChildren(el('p', { className: 'empty', textContent: `Your answer will appear here, beside the official price it came from. ${status.products.toLocaleString('en-IN')} tablets and capsules can be matched, using the list of ${status.list_date}.` }));
+  $('#result').replaceChildren(el('p', { className: 'empty', textContent: `${status.products.toLocaleString('en-IN')} government prices, from the list of ${status.list_date}.` }));
   if (!status.patram) {
     for (const id of ['photo', 'foodphoto', 'frontphoto', 'rxphoto']) { $('#' + id).disabled = true; $('#' + id).parentElement.classList.add('off'); }
     $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Photo reading is off here because Patram needs a GPU. Type a medicine, or try a page Patram has already read.';
     $('#typed').open = true;
-  } else if (status.away) $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Hide any names first. Your photo is sent to our Hugging Face page, where Patram reads it in about 15 seconds.';
+  }
   if (status.pages.length) {
     $('#pages').hidden = false;
     $('#pages .thumbs').append(...status.pages.map((id, n) => el('button', { type: 'button', className: 'page', onclick: () => run($('#bagresult'), () => post('/api/page', { id }), d => drawPrescription(d, `/api/example/${id}`), 'Reading') },

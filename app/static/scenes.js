@@ -136,17 +136,33 @@ function capsules(box, shape) {
 }
 
 /* Things with a front and a back */
-function turning(box, build, far, fit) {
-  let turn = -.35, wait = 0;
+// Whenever a new side comes round, a red scan line passes down it. The words it finds light up, then the result beside it appears.
+function turning(box, build, far, fit, tell) {
+  const { parts, marks, wide, tall, deep, fronts } = build();
+  let turn = -.35, wait = 3.2, side = 0, scan = 1;
+  const line = new T.Group(), beam = new T.MeshBasicMaterial({ color: '#ff1f45', transparent: true, depthWrite: false }), glow = beam.clone();
+  glow.map = sheet(8, 128, g => { const f = g.createLinearGradient(0, 0, 0, 128); f.addColorStop(0, 'rgba(255,255,255,0)'); f.addColorStop(1, 'rgba(255,255,255,.5)'); g.fillStyle = f; g.fillRect(0, 0, 8, 128); });
+  const trail = new T.Mesh(new T.PlaneGeometry(wide, 1.1), glow); trail.position.y = .55;
+  line.add(new T.Mesh(new T.PlaneGeometry(wide, .035), beam), trail); line.visible = false;
   const h = hand(box, () => s.draw(), true), g = new T.Group();
   h.y = -.35;
   const s = stage(box, { far, fit, tick: (t, step) => {
-    if (!h.held && performance.now() - h.touched > 3800) { wait += step; if (wait > 4.2) { wait = 0; h.y += Math.PI; } } else wait = 0;
+    if (!h.held && performance.now() - h.touched > 3800) { wait += step; if (wait > 3.6) { wait = 0; h.y += Math.PI; } } else wait = 0;
     turn = still ? h.y : turn + (h.y - turn) * (1 - Math.exp(-step / (h.held ? .06 : .33)));
     g.rotation.set(-.12 + Math.sin(t / 2.1) * .035, turn, 0);
     g.position.y = Math.sin(t / 1.5) * .07;
+    const now = Math.cos(turn) < 0 ? 1 : 2;
+    if (still) { marks.forEach(m => { m.opacity = 1; }); return; }
+    if (now !== side && Math.abs(h.y - turn) < .25) { side = now; if (now === 1 || fronts) scan = 0; if (now === 1) tell.classList.add('before'); }
+    if (scan < 1) {
+      scan = Math.min(1, scan + step / 1.9);
+      line.visible = scan < 1; line.position.set(0, tall * (.5 - scan), side === 1 ? -deep : deep); line.rotation.y = side === 1 ? Math.PI : 0;
+      if (scan === 1 && side === 1) tell.classList.remove('before');
+    }
+    const lit = side === 1 ? ease(scan * 1.6 - .6) : 0;
+    marks.forEach(m => { m.opacity = lit; });
   } });
-  g.add(...build()); s.scene.add(g); s.start();
+  g.add(...parts, line); s.scene.add(g); s.start();
 }
 
 function sheet(w, h, paint) {
@@ -163,6 +179,12 @@ function rounded(w, h, r) {
   return s;
 }
 
+// Highlighter pen over the words the scan found.
+function lit(w, h, shapes) {
+  const map = sheet(w, h, g => { g.fillStyle = 'rgba(255,214,60,.36)'; g.beginPath(); shapes(g); g.fill(); });
+  return new T.MeshBasicMaterial({ map, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+}
+
 function strips() {
   const W = 2.5, H = 5.2, DEEP = .07, foil = new T.MeshStandardMaterial({ color: '#e3e8ee', metalness: 1, roughness: .24 });
   const back = sheet(1000, 2080, (g, w, h) => {
@@ -175,14 +197,16 @@ function strips() {
       for (const [t, size, weight] of [['Amlodipine Tablets IP', 78, 800], ['5 mg', 128, 800], ['Each tablet contains:', 50, 500], ['Amlodipine Besylate IP', 50, 500], ['equivalent to Amlodipine 5 mg', 50, 500]]) { write(g, t, 150, y, size, weight, '#241f63'); y += size * 1.32; }
     }
   });
+  const found = lit(1000, 2080, g => { for (const y of [130, 1140]) { g.roundRect(135, y, 800, 262, 24); } });
   const pill = new T.LatheGeometry([[0, -.13], [.3, -.13], [.36, -.09], [.375, 0], [.36, .09], [.3, .13], [0, .13]].map(p => new T.Vector2(...p)), 40).rotateX(Math.PI / 2);
   const dome = new T.SphereGeometry(.46, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(1, 1, .8);
   const clear = new T.MeshPhysicalMaterial({ color: '#ffffff', transparent: true, opacity: .2, roughness: .04, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false });
-  return [['#3a2fb0', -1.42, .3, .09], ['#0b8a5e', 1.42, -.3, -.07]].map(([tint, x, y, tilt]) => {
+  const parts = [['#3a2fb0', -1.42, .3, .09], ['#0b8a5e', 1.42, -.3, -.07]].map(([tint, x, y, tilt]) => {
     const g = new T.Group(), coat = gloss(tint, { envMapIntensity: .42 });
     g.add(new T.Mesh(new T.ExtrudeGeometry(rounded(W, H, .2), { depth: DEEP, bevelEnabled: true, bevelSize: .02, bevelThickness: .02, bevelSegments: 3, curveSegments: 10 }).translate(0, 0, -DEEP / 2), foil));
     const label = new T.Mesh(new T.PlaneGeometry(W * .97, H * .97), new T.MeshStandardMaterial({ map: back, metalness: .35, roughness: .42 }));
     label.rotation.y = Math.PI; label.position.z = -DEEP / 2 - .024; g.add(label);
+    const mark = new T.Mesh(label.geometry, found); mark.rotation.y = Math.PI; mark.position.z = label.position.z - .012; g.add(mark);
     for (let r = 0; r < 5; r++) for (const px of [-.58, .58]) {
       const p = new T.Mesh(pill, coat), d = new T.Mesh(dome, clear), py = (r - 2) * .98;
       p.position.set(px, py, DEEP / 2 + .14); d.position.set(px, py, DEEP / 2 + .02); g.add(p, d);
@@ -190,13 +214,14 @@ function strips() {
     g.position.set(x, y, 0); g.rotation.z = tilt;
     return g;
   });
+  return { parts, marks: [found], wide: 6, tall: 6.2, deep: .62 };
 }
 
 function pack() {
   const W = 3.3, H = 4.7, w = 990, h = 1410;
   const front = sheet(w, h, g => {
     g.fillStyle = '#2a2472'; g.fillRect(0, 0, w, h);
-    write(g, 'Sample protein', 110, 250, 96, 800, '#ffffff'); write(g, '27 g', 100, 610, 330, 800, '#ffffff'); write(g, 'protein per serving', 110, 775, 70, 500, '#cfd0f3');
+    write(g, 'Sample protein', 110, 250, 96, 800, '#ffffff'); write(g, '21 g', 100, 610, 330, 800, '#ffffff'); write(g, 'protein per serving', 110, 775, 70, 500, '#cfd0f3');
     g.fillStyle = '#ffd34d'; g.beginPath(); g.roundRect(110, 890, 670, 150, 75); g.fill();
     write(g, 'No added sugar', 165, 990, 80, 800, '#2a2472'); write(g, '990 g', 110, 1250, 64, 500, '#cfd0f3');
   });
@@ -206,20 +231,24 @@ function pack() {
     [['Energy', '394 kcal'], ['Protein', '70 g'], ['Carbohydrate', '15 g'], ['Fat', '6 g']].forEach(([a, b], i) => {
       g.fillStyle = '#b7bfca'; g.fillRect(110, 285 + i * 105, 770, 3); write(g, a, 110, 360 + i * 105, 58, 500, '#23263a'); write(g, b, 640, 360 + i * 105, 58, 700, '#23263a');
     });
-    write(g, 'Ingredients', 110, 850, 70, 800, '#2a2472'); write(g, 'Whey protein concentrate,', 110, 950, 60, 500, '#23263a'); write(g, 'sugar', 110, 1060, 96, 800, '#c8102e');
-    g.fillStyle = '#c8102e'; g.fillRect(108, 1080, 232, 10);
+    write(g, 'Serving size', 110, 755, 52, 500, '#23263a'); write(g, '30 g', 640, 755, 52, 700, '#23263a');
+    write(g, 'Ingredients', 110, 880, 70, 800, '#2a2472'); write(g, 'Whey protein concentrate,', 110, 975, 60, 500, '#23263a'); write(g, 'sugar', 110, 1085, 96, 800, '#c8102e');
+    g.fillStyle = '#c8102e'; g.fillRect(108, 1105, 232, 10);
   });
-  return [[front, 0], [back, Math.PI]].map(([map, turn]) => {
+  const found = lit(w, h, g => { g.roundRect(90, 398, 810, 90, 18); g.roundRect(85, 995, 290, 130, 24); });
+  const parts = [[front, 0], [back, Math.PI], [null, Math.PI]].map(([map, turn]) => {
     const geo = new T.PlaneGeometry(W, H, 40, 56), p = geo.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i) / W * 2, y = p.getY(i) / H * 2;
       p.setZ(i, .56 * Math.pow(Math.max(0, 1 - Math.abs(x) ** 2.6), .62) * Math.pow(Math.max(0, 1 - Math.abs(y) ** 3.4), .7) + .02 * Math.sin(y * 9 + x * 4) * (1 - x * x));
     }
     geo.computeVertexNormals();
-    const m = new T.Mesh(geo, new T.MeshPhysicalMaterial({ map, roughness: .38, clearcoat: .5, clearcoatRoughness: .3, envMapIntensity: .55, side: T.DoubleSide }));
+    if (!map) geo.translate(0, 0, .015);
+    const m = new T.Mesh(geo, !map ? found : new T.MeshPhysicalMaterial({ map, roughness: .38, clearcoat: .5, clearcoatRoughness: .3, envMapIntensity: .55, side: T.DoubleSide }));
     m.rotation.y = turn;
     return m;
   });
+  return { parts, marks: [found], wide: 3.9, tall: 5, deep: .66, fronts: true };
 }
 
 /* A molecule that changes when asked. Used on the home page and beside every answer. */
@@ -260,8 +289,8 @@ const lazy = (box, make) => new IntersectionObserver(([e], me) => { if (e.isInte
   const shapes = await (await fetch('shapes.json')).json();
   capsules($('#capsules'), shapes.paracetamol);
   await document.fonts.load('700 60px Anek');
-  lazy($('#stage'), () => turning($('#stage'), strips, 12.4, 6.5));
-  lazy($('#pack'), () => turning($('#pack'), pack, 11.2, 4.4));
+  lazy($('#stage'), () => turning($('#stage'), strips, 12.4, 6.5, $('#striptell')));
+  lazy($('#pack'), () => turning($('#pack'), pack, 11.2, 4.4, $('#packtell')));
   lazy($('#shape'), () => {
     const set = shifting($('#shape'), 9.5), buttons = [...document.querySelectorAll('[data-shape]')];
     const pick = b => { buttons.forEach(x => x.setAttribute('aria-pressed', x === b)); set([shapes[b.dataset.shape]]); };

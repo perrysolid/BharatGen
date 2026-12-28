@@ -91,7 +91,7 @@ header { position: relative; z-index: 2; }
 .stage:active, #capsules:active { cursor: grabbing; }
 .stage:focus-visible { outline: 3px solid var(--rx); }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 3rem; padding: 1rem 0; }
-.facts p { margin: 0; font-size: 1.15rem; } .facts b { display: block; color: var(--ink); font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; font-stretch: 78%; line-height: 1; margin-bottom: .3rem; }
+.facts p { margin: 0; font-size: 1.15rem; } .facts b { display: block; color: var(--ink); font-size: clamp(2.2rem, 3.2vw, 2.7rem); font-weight: 800; font-stretch: 78%; line-height: 1; margin-bottom: .3rem; }
 .show { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(4rem, 10vw, 8rem); }
 .show.other { grid-template-columns: 1fr 1.35fr; }
 .show h2, .reads h2 { color: var(--ink); font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: .95; font-stretch: 78%; margin-bottom: 1rem; }
@@ -138,3 +138,21 @@ img.word { height: 9rem; max-width: 100%; object-fit: contain; background: #fff;
   .pitch { display: flex; flex-direction: column; max-width: none; width: 100%; } .pitch .lead { margin-top: auto; font-size: 1.1rem; } .hero h1 { font-size: clamp(3.1rem, 15.5vw, 4.6rem); }
   .enter { margin-top: .4rem; } .enter button { flex: 1 1 100%; justify-content: center; }
 }
+
+/* Prices, claim checks and scanning. "before" is set while a scan is running. */
+.facts .low b, .now b { color: var(--leaf); }
+.prices { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 2.2rem; margin: 1.4rem 0; }
+.prices p { margin: 0; } .prices b { display: block; font-weight: 800; font-stretch: 78%; line-height: 1; color: var(--ink); font-size: 2.6rem; } .prices span { font-size: 1.05rem; }
+.prices .was b { color: #4c5268; width: max-content; background: linear-gradient(var(--rx), var(--rx)) 0 52% / 100% 4px no-repeat; transition: background-size .5s; }
+.prices .now b { font-size: clamp(4rem, 8vw, 6rem); color: var(--leaf); }
+.prices .now { transform-origin: 0 100%; transition: transform .45s cubic-bezier(.2, 1.5, .4, 1), opacity .25s; }
+.before .was b { background-size: 0 4px; } .before.prices .now { opacity: 0; transform: scale(.7); }
+.checks { list-style: none; margin: 1.4rem 0; padding: 0; max-width: 26rem; }
+.checks li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--foil-dark); font-size: 1.3rem; } .checks b { color: var(--ink); }
+.checks span { font-weight: 800; transition: opacity .3s; } .checks li:last-child span { transition-delay: .35s; }
+.checks .yes span { color: var(--leaf); } .checks .no span { color: var(--rx); } .before.checks span { opacity: 0; transition-delay: 0s; }
+.scan { position: relative; width: fit-content; max-width: 100%; overflow: hidden; border-radius: .6rem; margin-bottom: 1rem; }
+.scan img { display: block; max-width: 100%; max-height: 60svh; }
+.scan i { position: absolute; inset: 0; border-bottom: 3px solid #ff1f45; background: linear-gradient(transparent 70%, rgba(255, 31, 69, .32)); animation: scan 2.2s ease-in-out infinite alternate; }
+@keyframes scan { from { transform: translateY(-100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .scan i { animation: none; opacity: 0; } .prices *, .prices p, .checks span { transition: none !important; } }
