@@ -87,6 +87,8 @@ More than half of the baseline's errors at full precision (7 of 12) took the str
 - **Brands:** 13,309 tablets and capsules, built on first run by `scripts/import_brands.py` from a [public Kaggle set](https://www.kaggle.com/datasets/drowsyng/medicines-dataset) listed as Apache 2.0 and originally collected from netmeds.com. The table is not copied into this repository.
 - **Prescriptions:** 12 made-up pages with 42 medicines, drawn by `scripts/make_prescriptions.py`.
 - **Handwriting:** eight of the public words and the 78 salts are in `eval/handwriting`, under the ODbL.
-- **3D:** the home page uses [three.js](https://threejs.org) (MIT), stored in `app/static`.
+- **Molecules:** real 3D structures of 747 drugs from [PubChem](https://pubchem.ncbi.nlm.nih.gov), fetched by `scripts/import_molecules.py`. They are pictures only; no answer depends on them.
+- **3D:** the site uses [three.js](https://threejs.org) (MIT), stored in `app/static`.
+- **Accounts and clicks:** Google sign-in is optional and runs on Neon Auth. A signed-in person can save a medicine list, which only they can read. Clicks are counted by time, site, and phone or computer, with no name or IP address.
 - **Photos:** 118 from a [public Kaggle set](https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset) listed as MIT. Many look like shop photos, so they are downloaded and hash-checked, not copied here. 11 are for development, 38 for the first test and 69 for the second.
 - **Answers:** `eval/labels.csv` was drafted by an AI assistant from the photos and still needs checking by a person. The set's folder names are not used, because some are wrong.

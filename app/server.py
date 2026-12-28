@@ -23,17 +23,18 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from stwin import bag, brands, claims, food, handwriting, prescription, reader     # noqa: E402
+from stwin import account, bag, brands, claims, food, handwriting, prescription, reader     # noqa: E402
 from stwin.composition import Unparsed                        # noqa: E402
 from stwin.match import find, load                            # noqa: E402
 from stwin.space import PatramSpace, SpaceError               # noqa: E402
 
 STATIC = Path(__file__).parent / "static"
-TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".ttf": "font/ttf", ".svg": "image/svg+xml"}
+TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".ttf": "font/ttf", ".svg": "image/svg+xml", ".json": "application/json"}
 IMAGES = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}   # what browsers can show
 MAX_BYTES = 15_000_000
 PRODUCTS, _ = load()
 BRANDS = brands.load()
+MOLECULES = json.loads((ROOT / "data" / "molecules.json").read_text())      # pictures only
 LIST_DATE = "27 December 2026"
 READ = {"medicine": (reader.PROMPTS, reader.MAX_TOKENS), "food": (food.PROMPTS, food.MAX_TOKENS),
         "prescription": (prescription.PROMPTS, prescription.MAX_TOKENS), "front": (claims.PROMPTS, claims.MAX_TOKENS)}
@@ -79,7 +80,7 @@ def answer(comp, mrp=None, units=None, source="typed", raw=None, problems=(), br
 
 
 def describe(comp):
-    return dict(ingredients=[str(i) for i in comp.ingredients], form=comp.form)
+    return dict(ingredients=[str(i) for i in comp.ingredients], form=comp.form, drugs=[i.name for i in comp.ingredients if MOLECULES.get(i.name)])
 
 
 def medicine_from(raw, source):
@@ -238,21 +239,37 @@ class Examples:
 
 
 def make_handler(patram, examples):
+    clicks = account.Clicks()
     lock = threading.Semaphore(3 if isinstance(patram, PatramSpace) else 1)
 
     class Handler(BaseHTTPRequestHandler):
-        def reply(self, body, kind="application/json", code=200):
+        def reply(self, body, kind="application/json", code=200, cookies=(), cache="no-cache"):
             data = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode()
             self.send_response(code)
             self.send_header("Content-Type", kind)
             self.send_header("Content-Length", str(len(data)))
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Cache-Control", cache)
+            for c in cookies:
+                self.send_header("Set-Cookie", c)
             self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' blob:; connect-src 'self' https://perrysolidd-s-twin.hf.space")
             self.end_headers()
             self.wfile.write(data)
 
         def do_GET(self):
-            path = urlparse(self.path).path
+            url = urlparse(self.path)
+            path = url.path
+            if path == "/api/me":
+                try:
+                    name, cookies = account.person(self.headers.get("Cookie"), self.site(), parse_qs(url.query).get("verifier", [None])[0])
+                    items = account.saved_list(self.headers.get("Cookie") if not cookies else "; ".join(c.split(";")[0] for c in cookies), self.site()) if name else []
+                    return self.reply(dict(name=name, items=items), cookies=cookies, cache="no-store")
+                except account.AccountError as e:
+                    print("account:", e, file=sys.stderr, flush=True)
+                    return self.reply(dict(name=None, items=[], error="Sign-in did not work. You can continue as a guest."), cache="no-store")
+            if path == "/api/molecule":
+                shape = MOLECULES.get(parse_qs(url.query).get("name", [""])[0])
+                return self.reply(shape, cache="max-age=86400")
             if path == "/api/status":
                 return self.reply(dict(patram=patram.precision if patram else None, away=isinstance(patram, PatramSpace), products=len(PRODUCTS),
                                        list_date=LIST_DATE, examples=list(examples.items), pages=list(examples.pages), packs=list(examples.packs), words=list(examples.words)))
@@ -265,6 +282,34 @@ def make_handler(patram, examples):
             if f.parent == STATIC and f.suffix in TYPES and f.is_file():
                 return self.reply(f.read_bytes(), TYPES[f.suffix])
             self.reply(dict(error="Not found"), code=404)
+
+        def site(self):
+            """The address the visitor sees, if it is one of ours. Vercel passes requests on, so the Host header is not enough."""
+            origin = self.headers.get("Origin") or "/".join((self.headers.get("Referer") or "").split("/")[:3])
+            return origin if origin in account.SITES else "https://s-twin.vercel.app"
+
+        def account_post(self, path, d):
+            if self.headers.get("Origin") not in account.SITES:
+                raise BadRequest("Open this from the S Twin website")
+            cookies, site = self.headers.get("Cookie"), self.site()
+            if path == "/api/click":
+                if d.get("what") in account.CLICKS:
+                    clicks.add(d["what"], site, "Mobi" in (self.headers.get("User-Agent") or ""))
+                return self.reply({}, cache="no-store")
+            try:
+                if path == "/api/login":
+                    url, new = account.login(site)
+                    return self.reply(dict(url=url), cookies=new, cache="no-store")
+                if path == "/api/logout":
+                    return self.reply({}, cookies=account.logout(cookies, site), cache="no-store")
+                items = d.get("items")
+                if not isinstance(items, list) or len(items) > 20 or len(json.dumps(items)) > 15_000 or not all(isinstance(x, dict) for x in items):
+                    raise BadRequest("Add up to 20 medicines")
+                account.save_list(cookies, site, items)
+                return self.reply({}, cache="no-store")
+            except account.AccountError as e:
+                print("account:", e, file=sys.stderr, flush=True)
+                raise BadRequest("Sign-in did not work. You can continue as a guest." if path == "/api/login" else "Your list could not be saved")
 
         def do_POST(self):
             try:
@@ -280,6 +325,8 @@ def make_handler(patram, examples):
                     raise BadRequest("Expected JSON")
                 if not isinstance(d, dict):
                     raise BadRequest("Expected a JSON object")
+                if url.path in ("/api/click", "/api/login", "/api/logout", "/api/list"):
+                    return self.account_post(url.path, d)
                 if url.path == "/api/medicine":
                     return self.reply(medicine_typed(d))
                 if url.path == "/api/judge":                  # the visitor's browser asked our Space to read the photo

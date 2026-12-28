@@ -7,7 +7,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="outside">
 <header>
   <p class="brand">S Twin</p>
   <nav aria-label="What to check">
@@ -16,25 +16,37 @@
     <button data-tab="bag" aria-pressed="false">My medicines</button>
     <button data-tab="food" aria-pressed="false">Food</button>
     <button id="lang" lang="hi">हिंदी</button>
+    <button id="logout" hidden>Sign out</button>
   </nav>
 </header>
 
 <main id="home">
   <section class="hero">
+    <div id="capsules" aria-hidden="true"></div>
     <div class="pitch">
-      <h1>Different fronts. Same back.</h1>
-      <p class="lead">The brand is on the front of a medicine strip. What it really is, is in the small print behind. S Twin reads that print and finds the same medicine for less, with the government’s own price list as proof.</p>
-      <div class="start"><button class="go" data-go="medicine">Check a medicine</button><button class="plain" data-go="bag">Read a prescription</button><button class="plain" data-go="food">Check a food pack</button></div>
-    </div>
-    <div class="stage">
-      <div id="stage" role="button" tabindex="0" aria-label="Two medicine strips with different fronts and the same back. Press to turn them over."></div>
-      <p class="hint">Tap or drag to turn the strips over</p>
+      <h1>Different outside. Same inside.</h1>
+      <p class="lead">Photograph your medicine. S Twin reads the small print and finds the same salt for less, with the government’s price as proof.</p>
+      <div class="enter" id="enter">
+        <button class="go" id="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.500c0-1.600-.2-3.100-.4-4.500H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.500z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600l8-6.200z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><span>Continue with Google</span></button>
+        <button class="plain" id="guest">Continue as guest</button>
+      </div>
+      <div class="enter" id="inside" hidden><button class="go" data-go="medicine">Check a medicine</button><button class="plain" data-go="bag">Read a prescription</button><button class="plain" data-go="food">Check a food pack</button></div>
+      <p class="error" id="loginnote" role="status"></p>
     </div>
   </section>
   <section class="facts">
     <p><b>6,164 brands</b> have an exact twin on the Jan Aushadhi list.</p>
     <p><b>78% less</b> is what the typical twin costs.</p>
     <p><b>42 of 42</b> accepted readings were right on new test photos.</p>
+  </section>
+  <section class="show">
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="Two medicine strips with different fronts and the same back. Press to turn them over."></div>
+    <div><h2>The truth is on the back</h2><p class="lead">Two brands, two prices. Turn them over and the small print is the same.</p><button class="plain" data-go="medicine">Find a twin</button></div>
+  </section>
+  <section class="show other">
+    <div><h2>Meet your medicine</h2><p class="lead">This is the real shape of the salt. Every brand of it carries the same molecule, and every answer shows you yours.</p>
+      <div class="chips"><button data-shape="paracetamol">Paracetamol</button><button data-shape="amlodipine">Amlodipine</button><button data-shape="metformin">Metformin</button><button data-shape="atorvastatin">Atorvastatin</button><button data-shape="cetirizine">Cetirizine</button><button data-shape="ibuprofen">Ibuprofen</button></div></div>
+    <div class="stage" id="shape" aria-hidden="true"></div>
   </section>
   <section class="reads">
     <h2>Patram reads the strip three times</h2>
@@ -43,12 +55,17 @@
       <div class="strip"><h3>All the small print</h3><p class="said" lang="en">Each Hard Gelatin Capsule Contains: Fluoxetine Hydrochloride I.P. equivalent to Fluoxetine 20 mg</p></div>
       <div class="strip"><h3>The facts</h3><p class="said" lang="en">Fluoxetine Hydrochloride, 20 mg, capsule</p></div>
     </div>
-    <p class="lead">Drug, strength, release type and form must agree across the readings. Only then does S Twin look for a twin. If they do not agree, it says so and gives no answer.</p>
+    <p class="lead">All three must agree. If they do not, S Twin says so and gives no answer.</p>
   </section>
-  <section class="more">
-    <div class="wide"><h2>Doctor’s handwriting, down to the salt</h2><p>Patram reads the scribble and S Twin offers the closest names. You pick what the paper says, and see the salt and its government price.</p><div class="scribbles" id="scribbles"></div></div>
-    <div><h2>Prescriptions become reminders</h2><p>Patram reads a printed prescription. You check each line, then send the times to your calendar.</p><button class="plain" data-go="bag">Try a prescription</button></div>
-    <div><h2>Food packs, front against back</h2><p>“No added sugar” on the front, sugar in the ingredients. S Twin compares both sides and shows what does not match.</p><button class="plain" data-go="food">Try a food pack</button></div>
+  <section class="reads">
+    <h2>Doctor’s handwriting, down to the salt</h2>
+    <p class="lead">Patram reads the scribble. You pick the name, and see the salt and its government price. Try one written by a real doctor.</p>
+    <div class="scribbles" id="scribbles"></div>
+    <button class="plain" data-go="bag">Turn a prescription into reminders</button>
+  </section>
+  <section class="show">
+    <div class="stage" id="pack" role="button" tabindex="0" aria-label="A protein pack that says no added sugar on the front and lists sugar on the back. Press to turn it over."></div>
+    <div><h2>The front says one thing</h2><p class="lead">“No added sugar”, until you turn it over. S Twin checks every claim on the front against the back.</p><button class="plain" data-go="food">Check a food pack</button></div>
   </section>
 </main>
 
@@ -87,7 +104,7 @@
       <div id="bagitems"></div>
       <button class="go">Check my medicines</button>
     </form>
-    <p class="hint">This list disappears when you close the page.</p>
+    <p class="hint" id="kept">This list disappears when you close the page.</p>
   </section>
   <section id="bagresult" aria-live="polite"></section>
 </main>
@@ -100,6 +117,8 @@
     <label class="shoot second"><input type="file" accept="image/*" id="frontphoto">2. Choose the front</label>
     <p class="hint" id="foodnote"></p>
     <div id="packs" hidden><p>Or try a made-up pack Patram has already read</p><div class="thumbs"></div></div>
+    <details>
+      <summary>See or type the label details</summary>
     <form id="foodform">
       <label>Product<input name="product" required autocomplete="off"></label>
       <div class="pair">
@@ -116,15 +135,17 @@
       <label>Ingredients<textarea name="ingredients" rows="3" required></textarea></label>
       <button class="go">Add this pack</button>
     </form>
+    </details>
   </section>
   <section id="foodresult" aria-live="polite"></section>
 </main>
 
 <footer>
   <p>S Twin compares what is printed. It does not test medicines or food, and it is not medical advice. Ask your doctor or pharmacist before changing any medicine.</p>
+  <p>We count clicks to see what is useful. No name or address is stored with them. Molecule shapes are from PubChem.</p>
 </footer>
 <script src="hindi.js"></script>
 <script src="app.js"></script>
-<script type="module" src="strips3d.js"></script>
+<script type="module" src="scenes.js"></script>
 </body>
 </html>

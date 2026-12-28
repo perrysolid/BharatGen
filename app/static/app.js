@@ -11,7 +11,13 @@ function el(tag, props = {}, ...kids) {
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 const list = items => el('ul', {}, ...items.map(t => el('li', { textContent: cap(t) })));
 
+// Counts what is used: time, site, and phone or computer. Opening the site once with ?mine leaves this browser out.
+if (new URLSearchParams(location.search).has('mine')) localStorage.setItem('mine', 1);
+const USED = { '/api/medicine': 'medicine', '/api/example': 'medicine', '/api/page': 'prescription', '/api/word': 'word', '/api/pack': 'food', '/api/judge': 'photo' };
+const click = what => { if (what && !localStorage.getItem('mine')) fetch('/api/click', { method: 'POST', body: JSON.stringify({ what }), keepalive: true }).catch(() => {}); };
+
 async function post(url, body) {
+  click(USED[url]);
   const r = await fetch(url, { method: 'POST', body: body instanceof Blob ? body : JSON.stringify(body) });
   const d = await r.json();
   if (!r.ok) throw new Error(d.error);
@@ -83,7 +89,7 @@ const asText = d => d.read_as.ingredients.map(i => i.replace('(slow release)', '
 
 function drawBag() {
   $('#bagitems').replaceChildren(...bag.map((m, i) => {
-    const field = (label, name, props = {}) => el('label', {}, label, el('input', { value: m[name] ?? '', oninput: e => { m[name] = e.target.value; bagHint(); }, autocomplete: 'off', ...props }));
+    const field = (label, name, props = {}) => el('label', {}, label, el('input', { value: m[name] ?? '', oninput: e => { m[name] = e.target.value; bagHint(); keep(); }, autocomplete: 'off', ...props }));
     return el('fieldset', { className: 'dose' }, el('legend', { textContent: cap(m.title) }),
       el('div', { className: 'pair' }, field('Times', 'times', { placeholder: '08:00, 20:00' }), field('Tablets each time', 'tablets', { inputMode: 'decimal' }), field('Number of days', 'days', { inputMode: 'numeric' })),
       m.problems?.length > 0 && el('p', { className: 'note bad', textContent: cap(m.problems.join('; ')) + '.' }),
@@ -92,6 +98,7 @@ function drawBag() {
   $('#bagform .go').hidden = !bag.length;
   document.querySelector('[data-tab=bag]').textContent = bag.length ? `My medicines (${bag.length})` : 'My medicines';
   bagHint();
+  keep();
 }
 
 // Also clears an old result, so reminders with outdated times cannot be downloaded.
@@ -209,6 +216,11 @@ function drawMedicine(d, photo) {
       el('div', { className: 'strip' }, el('p', { className: 'count' }, el('b', { textContent: rupees(d.mrp) }), ` buys ${d.units} of yours`), pills(d.units)),
       el('div', { className: 'strip twin' }, el('p', { className: 'count' }, 'The same money covers ', el('b', { textContent: n }), ' of its twin' + (n > 300 ? ' (300 shown)' : '')), pills(n))));
   }
+  if (d.read_as?.drugs.length) {
+    const inside = el('div', {}, el('p', { className: 'hint', textContent: `The real shape of ${d.read_as.drugs.slice(0, 3).join(', ')}` }));
+    box.append(inside);
+    setTimeout(() => window.showMolecule?.(inside, d.read_as.drugs));
+  }
   const read = el('div', {}, el('h3', { textContent: d.source === 'typed' ? 'What you typed' : d.source === 'brand list' ? 'Your brand' : 'What Patram read' }));
   if (photo) read.append(el('img', { src: photo, alt: 'Your strip' }));
   if (d.brand) read.append(el('p', {}, el('a', { href: d.brand.url, target: '_blank', rel: 'noopener', textContent: d.brand.name }), `, ${d.brand.maker}`));
@@ -270,8 +282,55 @@ function go(tab) {
   document.querySelectorAll('main').forEach(m => { m.hidden = m.id !== tab; });
   scrollTo(0, 0);
 }
+
+/* Coming in: with Google, or as a guest */
+let me = null;
+function comeIn(name) {
+  document.body.classList.remove('outside');
+  $('#enter').hidden = true;
+  $('#inside').hidden = false;
+  $('#logout').hidden = !name;
+  $('#logout').textContent = `Sign out, ${name}`;
+  me = name;
+  $('#kept').textContent = name ? 'Saved to your account. Remove every medicine to delete the list.' : 'This list disappears when you close the page.';
+}
+function asGuest() {
+  if (!document.body.classList.contains('outside')) return;
+  click('guest');
+  sessionStorage.setItem('guest', 1);
+  comeIn(null);
+}
+$('#guest').onclick = () => { asGuest(); go('medicine'); };
+$('#google').onclick = async e => {
+  const b = e.currentTarget;
+  b.disabled = true;
+  $('#loginnote').textContent = '';
+  click('google');
+  try { location.href = (await post('/api/login', {})).url; } catch (err) { $('#loginnote').textContent = err.message; b.disabled = false; }
+};
+$('#logout').onclick = async () => { await post('/api/logout', {}).catch(() => {}); localStorage.removeItem('signedin'); location.href = '/'; };
+async function whoAmI() {
+  const q = new URLSearchParams(location.search), verifier = q.get('neon_auth_session_verifier');
+  if (q.size) history.replaceState(null, '', '/');
+  if (q.has('error')) $('#loginnote').textContent = 'Sign-in did not work. You can continue as a guest.';
+  if (sessionStorage.getItem('guest')) comeIn(null);
+  if (!verifier && !localStorage.getItem('signedin')) return;
+  const d = await (await fetch('/api/me' + (verifier ? '?verifier=' + encodeURIComponent(verifier) : ''))).json();
+  if (d.error) $('#loginnote').textContent = d.error;
+  if (!d.name) return localStorage.removeItem('signedin');
+  localStorage.setItem('signedin', 1);
+  comeIn(d.name);
+  bag.push(...d.items);
+  drawBag();
+}
+let saving = 0;
+function keep() {                                      // a signed-in person's list follows them to another phone
+  if (!me) return;
+  clearTimeout(saving);
+  saving = setTimeout(() => post('/api/list', { items: bag }).catch(err => { $('#kept').textContent = err.message; }), 800);
+}
 document.querySelectorAll('nav [data-tab]').forEach(b => { b.onclick = () => go(b.dataset.tab); });
-document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go); });
+document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => { asGuest(); go(b.dataset.go); }; });
 $('#medform').onsubmit = e => {
   e.preventDefault();
   const v = Object.fromEntries(new FormData(e.target));
@@ -343,11 +402,13 @@ $('#foodform').onsubmit = async e => {
 $('#bagform').elements.start.oninput = bagHint;
 $('#bagform').onsubmit = e => {
   e.preventDefault();
+  keep();
   run($('#bagresult'), () => post('/api/bag', { start: e.target.elements.start.value, items: bag }), drawBagResult, 'Checking');
 };
 
 (async () => {
   emptyFood();
+  whoAmI().catch(() => {});
   const now = new Date();
   $('#bagform').elements.start.value = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   drawBag();
@@ -365,7 +426,7 @@ $('#bagform').onsubmit = e => {
   }
   if (status.words.length) {
     $('#words').hidden = false;
-    const word = id => el('button', { type: 'button', className: 'scribble', onclick: () => { go('bag'); run($('#bagresult'), () => post('/api/word', { id }), d => drawWord(d, `/api/example/${id}`), 'Reading'); } },
+    const word = id => el('button', { type: 'button', className: 'scribble', onclick: () => { asGuest(); go('bag'); run($('#bagresult'), () => post('/api/word', { id }), d => drawWord(d, `/api/example/${id}`), 'Reading'); } },
       el('img', { src: `/api/example/${id}`, alt: 'A medicine name written by a doctor' }));
     $('#words .thumbs').append(...status.words.map(word));
     $('#scribbles').append(...status.words.slice(0, 4).map(word));
