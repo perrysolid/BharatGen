@@ -10,7 +10,7 @@
 
 A heart tablet called Cardivas 6.25 costs ₹8.35. The government sells the same medicine for ₹0.79. The proof is printed on the strip, in small technical words most people cannot use.
 
-**S Twin reads the strip and finds the same medicine for less, with proof from the official price list.** Built for the Patram Innovision Hackathon, Track 4: Built for Bharat.
+**S Twin reads the strip and finds the same medicine for less, with proof from the official price list.** Built by **Team BitStorm** for the Patram Innovision Hackathon, Track 4: Built for Bharat.
 
 ## Watch it
 
