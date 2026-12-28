@@ -38,7 +38,7 @@ The baseline is the same Patram model with one prompt and every answer trusted. 
 
 **Attack tests:** 31,156 altered or real medicines gave no wrong match. With one of Patram's three readings corrupted, 0 of 315 mistakes were accepted. With all three corrupted the same way, 114 of 124 were.
 
-**Public benchmark, CORD v2:** no public benchmark covers Indian medicine strips, so we tested the cross-checking idea on 95 photographed receipts, reading the total at 4-bit. One prompt gave 88 right and 6 wrong. Accepting a total only when the word-for-word text also printed it gave 61 right and 1 wrong. Our first scoring wrongly threw away answers given without JSON (30 right and 2 wrong, against 18 and 0); we fixed that for both methods.
+**Public benchmark, CORD v2:** we did not find a public benchmark for Indian medicine strips, so we tested the cross-checking idea on 95 photographed receipts, reading the total at 4-bit. One prompt gave 88 right and 6 wrong. Accepting a total only when the word-for-word text also printed it gave 61 right and 1 wrong. Our first scoring wrongly threw away answers given without JSON (30 right and 2 wrong, against 18 and 0); we fixed that for both methods.
 
 Cost uses average time and Google Cloud's listed $0.35 an hour for each T4, December 2026, without the computer around it.
 
