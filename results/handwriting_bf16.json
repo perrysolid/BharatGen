@@ -16,6 +16,27 @@
   "right": 27,
   "wrong": 1
  },
- "right name in the three shown": 109,
- "right salt in the three shown": 121
+ "right name in the three shown": 140,
+ "right salt in the three shown": 145,
+ "all names": 6136,
+ "spelling only": {
+  "78": {
+   "first": 96,
+   "three": 109
+  },
+  "all": {
+   "first": 58,
+   "three": 70
+  }
+ },
+ "learned": {
+  "78": {
+   "first": 129,
+   "three": 140
+  },
+  "all": {
+   "first": 103,
+   "three": 114
+  }
+ }
 }

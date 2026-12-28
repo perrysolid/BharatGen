@@ -15,9 +15,15 @@ Built on [Patram 1.5 7B](https://huggingface.co/bharatgenai/Patram1.5-7B) for th
 | Strips: 69 new photos | 42 of 42 accepted readings right, 18 of 18 bad packs refused |
 | Prescriptions in handwriting-style fonts, phone-photo look | 33 of 36 medicines accepted, all right; 6 of 6 unusable lines refused |
 | Food packs, front against back | 35 of 35 true claims confirmed, 10 of 10 false claims caught |
-| Real doctors' handwriting, 156 names | right salt among the three choices 121 times; copying the word is right 36 times |
+| Real doctors' handwriting, 156 names | right salt among the three choices 145 times, up from 121 before we trained on Patram's misreadings |
 | Attack tests | 31,156 altered or real medicines, 0 wrong matches |
 | Savings | 6,164 brands have an exact twin; the typical twin costs 78% less |
+
+## How it got better
+![Wrong answers fell from 19 to 0](docs/charts/journey.png)
+![Training on Patram's own mistakes finds more handwritten names](docs/charts/handwriting.png)
+
+What went wrong at each step, what we thought and what we changed: [how we improved](docs/how_we_improved.md).
 
 ## How it works
 1. Patram reads the strip three ways: the medicine-name line, all the small print word for word, and the fields as JSON.
@@ -54,7 +60,7 @@ Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
 
 **Printed prescriptions:** Patram reads the page, and a strength, schedule or duration is used only when it is printed beside its own medicine. The person checks every line. On 12 made-up pages (42 lines) read by Patram: 30 of 34 usable medicines accepted, all 8 unusable lines refused, and no wrong medicine, time or duration. Score it with `python evaluate_prescriptions.py`. On 12 harder pages, in handwriting-style fonts and made to look like phone photos, 33 of 36 usable medicines were accepted, all right, and all 6 unusable lines were refused (`--hard`).
 
-**Doctors' handwriting:** `python benchmark_handwriting.py` scores 156 real handwritten names from a [public Kaggle set](https://www.kaggle.com/datasets/mamun1113/doctors-handwritten-prescription-bd-dataset) (Bangladesh, ODbL), two for each of its 78 brands. Patram copies the word exactly 36 times. S Twin therefore offers three similar names and the person picks: the right name is there 109 times and the right salt 121 times. Those three come from the set's own 78 names. Among 7,137 names, the right one is in the first three 70 times.
+**Doctors' handwriting:** `python benchmark_handwriting.py` scores 156 real handwritten names from a [public Kaggle set](https://www.kaggle.com/datasets/mamun1113/doctors-handwritten-prescription-bd-dataset) (Bangladesh, ODbL), two for each of its 78 brands. Patram copies the word exactly 36 times. S Twin therefore offers three names and the person picks. The names are ranked by a small model trained on Patram's misreadings of 192 other words, from the dataset's training part (`python scripts/train_handwriting.py`, no GPU). The right name is among the three 140 times (109 before training) and the right salt 145 times (121 before). Those come from the set's own 78 names. Among 6,136 names, the right one is in the first three 114 times (70 before).
 
 **Phone photos:** 35 strips made to look like quick phone photos (`python evaluate.py --phone`): S Twin accepted 22 and 1 was wrong, against 31 and 5 for one prompt.
 
