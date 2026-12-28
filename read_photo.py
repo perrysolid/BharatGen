@@ -18,6 +18,8 @@ HEAD = {"SAME": "SAME MEDICINE ON THE OFFICIAL LIST", "ASK": "THERE MAY BE A TWI
 
 
 def show(kind, raw):
+    if kind == "front":
+        return f"{raw['text']}\n\nRead the back too: the S Twin website compares the two sides."
     if kind == "food":
         x = label_out(food.judge(raw))
         return "\n".join([*(f"{k.replace('_', ' ')}: {v:g}" for k, v in x["values"].items()), *(f"LABEL DISAGREES WITH ITSELF: {c}" for c in x["conflicts"]),

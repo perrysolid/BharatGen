@@ -6,8 +6,10 @@ services:
     plan: free
     region: singapore
     buildCommand: pip install -r requirements.txt && python scripts/import_brands.py
-    startCommand: python app/server.py --host 0.0.0.0
+    startCommand: python app/server.py --host 0.0.0.0 --patram space
     healthCheckPath: /api/status
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
+      - key: HF_TOKEN          # a Hugging Face read token, typed into the Render dashboard
+        sync: false

@@ -2,9 +2,10 @@
 
   python app/server.py                                   no model: saved photos and typed details only
   python app/server.py --patram bf16                     Patram on this computer's GPU (also 8bit, 4bit)
+  python app/server.py --patram space                    full-size Patram in our Hugging Face Space; needs HF_TOKEN
   python app/server.py --patram mac --mac-model FOLDER   the 4-bit conversion on an Apple computer
 
-Photos are read in memory and never stored.
+This server reads photos in memory and never stores them.
 """
 import argparse
 import csv
@@ -22,9 +23,10 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from stwin import bag, brands, food, prescription, reader     # noqa: E402
+from stwin import bag, brands, claims, food, prescription, reader     # noqa: E402
 from stwin.composition import Unparsed                        # noqa: E402
 from stwin.match import find, load                            # noqa: E402
+from stwin.space import PatramSpace, SpaceError               # noqa: E402
 
 STATIC = Path(__file__).parent / "static"
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".ttf": "font/ttf", ".svg": "image/svg+xml"}
@@ -34,7 +36,7 @@ PRODUCTS, _ = load()
 BRANDS = brands.load()
 LIST_DATE = "27 December 2026"
 READ = {"medicine": (reader.PROMPTS, reader.MAX_TOKENS), "food": (food.PROMPTS, food.MAX_TOKENS),
-        "prescription": (prescription.PROMPTS, prescription.MAX_TOKENS)}
+        "prescription": (prescription.PROMPTS, prescription.MAX_TOKENS), "front": (claims.PROMPTS, claims.MAX_TOKENS)}
 
 
 UNSURE = "a slow-release version of this medicine also exists, and the brand list does not say which one this is"
@@ -127,6 +129,14 @@ def typed_label(d):
                                  ingredients=str(d.get("ingredients") or "")[:3000]))
 
 
+def check_claims(d):
+    """Front readings against the back as the person has confirmed it."""
+    front, text = d.get("front"), d.get("back_text")
+    if not isinstance(front, dict) or not all(isinstance(front.get(k), str) and len(front[k]) < 20_000 for k in ("text", "fields")):
+        raise BadRequest("Read the front of the pack first")
+    return dict(claims=claims.check(front, typed_label(d), str(text or "")[:20_000]))
+
+
 def compare_foods(d):
     items = d.get("items")
     if not isinstance(items, list) or len(items) > 20:
@@ -194,7 +204,7 @@ class Examples:
 
 
 def make_handler(patram, examples):
-    lock = threading.Lock()
+    lock = threading.Semaphore(3 if isinstance(patram, PatramSpace) else 1)
 
     class Handler(BaseHTTPRequestHandler):
         def reply(self, body, kind="application/json", code=200):
@@ -210,7 +220,7 @@ def make_handler(patram, examples):
         def do_GET(self):
             path = urlparse(self.path).path
             if path == "/api/status":
-                return self.reply(dict(patram=patram.precision if patram else None, products=len(PRODUCTS),
+                return self.reply(dict(patram=patram.precision if patram else None, away=isinstance(patram, PatramSpace), products=len(PRODUCTS),
                                        list_date=LIST_DATE, examples=list(examples.items), pages=list(examples.pages)))
             if path.startswith("/api/example/"):
                 name = path.rsplit("/", 1)[1]
@@ -249,6 +259,8 @@ def make_handler(patram, examples):
                     return self.reply(prescription_out(examples.pages[d["id"]][1]))
                 if url.path == "/api/food":
                     return self.reply(label_out(typed_label(d)))
+                if url.path == "/api/claims":
+                    return self.reply(check_claims(d))
                 if url.path == "/api/bag":
                     return self.reply(check_bag(d))
                 if url.path == "/api/compare":
@@ -266,13 +278,22 @@ def make_handler(patram, examples):
             if not patram:
                 raise BadRequest("Patram is not running on this computer. Type the details instead, or start the app with --patram.")
             try:
-                reader.prepare(io.BytesIO(body))
+                image = reader.prepare(io.BytesIO(body))
             except Exception:
                 raise BadRequest("That file is not a photo this app can open")
             with lock:
                 t = time.perf_counter()
-                raw = patram.read(io.BytesIO(body), *READ[kind])
-            out = (medicine_from(raw, f"Patram, {patram.precision}") if kind == "medicine" else prescription_out(raw) if kind == "prescription"
+                if isinstance(patram, PatramSpace):
+                    small = io.BytesIO()
+                    image.save(small, "JPEG", quality=95)         # smaller to send, and without the phone's location data
+                    try:
+                        raw = patram.read_kind(small.getvalue(), kind)
+                    except SpaceError as e:
+                        print("space:", e, file=sys.stderr, flush=True)
+                        raise BadRequest("Patram is busy or has used its free time for today. Try again in a minute, or type the details.")
+                else:
+                    raw = patram.read(io.BytesIO(body), *READ[kind])
+            out = (dict(raw=raw) if kind == "front" else medicine_from(raw, f"Patram, {patram.precision}") if kind == "medicine" else prescription_out(raw) if kind == "prescription"
                    else {**label_out(food.judge(raw)), "raw": raw})
             return {**out, "seconds": round(time.perf_counter() - t, 1)}
 
@@ -284,14 +305,14 @@ def make_handler(patram, examples):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument("--patram", choices=["bf16", "8bit", "4bit", "mac"])
+    a.add_argument("--patram", choices=["bf16", "8bit", "4bit", "mac", "space"])
     a.add_argument("--mac-model", type=Path, help="folder of the MLX conversion")
     a.add_argument("--host", default="127.0.0.1", help="0.0.0.0 lets other computers open the app")
     a.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8200)))
     o = a.parse_args()
     if o.patram == "mac" and not o.mac_model:
         a.error("--patram mac needs --mac-model")
-    patram = reader.PatramMac(o.mac_model) if o.patram == "mac" else reader.Patram(o.patram) if o.patram else None
+    patram = reader.PatramMac(o.mac_model) if o.patram == "mac" else PatramSpace() if o.patram == "space" else reader.Patram(o.patram) if o.patram else None
     ThreadingHTTPServer.request_queue_size = 64          # a page of photos opens many connections at once
     server = ThreadingHTTPServer((o.host, o.port), make_handler(patram, Examples()))
     print(f"S Twin is ready at http://{o.host}:{o.port}", flush=True)

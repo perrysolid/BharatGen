@@ -1,0 +1,352 @@
+{
+ "f000": {
+  "title": "FLUOXETINE CAPSULES IP 20 mg",
+  "text": "Industrial Growth Center,\nSamba - 184 121, State of J & K.\nRx\nFLUOXETINE\nCAPSULES IP 20 mg\nFLUDAC\nFludac\nManufactured by\nCADILA\nPHARMACEUTICALS\nIndustrial Growth Center,\nSamba - 184 121, State of J & K.\nFLUOXETINE\nCAPSULES IP 20 mg\nFLUDAC\nMfg. Lic. No. JK/01/08-07/110\nFLUDAC FLUDAC FLUDAC\nEach Tablet Contains:\nFluoxetine Hydrochloride I.P.\nequivalent to Fluoxetine 20 mg\nApproved Colours are used\nin capsules.\nKEEP IN A COOL, DRY PLACE.\nDOSAGE:\nAs directed by the Physician\nSCHEDULE H DRUG\nWarning : To be sold by\nretail on the prescription\nof a Registered Medical\nPractitioner only\nMfg. Lic. No. JK/01/08-07/110\nFLUDAC FLUDAC FLUDAC\nEach Hard Gelatin Capsule\nContains:\nFluoxetine Hydrochloride I.P.\nequivalent to Fluoxetine 20 mg\nApproved Colours are used\nin capsules.\nMfg. AUG. 2011\nMRP Rs. 48.45\nS No JK/1035\nEXP. JUL. 2014\nSER 10 CAPS. (INCL. OF ALL TAXES)",
+  "fields": "{\"ingredients\": [{\"name\": \"Fluoxetine Hydrochloride I.P.\", \"strength\": \"20 mg\", \"unit\": null, \"release\": null}], \"form\": \"capsule\", \"tablets_in_pack\": \"10\", \"mrp_rupees\": \"48.45\"}",
+  "seconds": {
+   "title": 0.95,
+   "text": 9.4,
+   "fields": 2.29
+  }
+ },
+ "f007": {
+  "title": "Zolpidem Tablets IP",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Zolpidem Tartrate\", \"strength\": \"10 mg\", \"unit\": \"tab\", \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"10\", \"mrp_rupees\": \"95.31\"}",
+  "seconds": {
+   "title": 1.27,
+   "text": 0.57,
+   "fields": 2.11
+  }
+ },
+ "f010": {
+  "title": "Loperamide Hydrochloride Tablets IP 2 mg",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Loperamide\", \"strength\": \"2 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"100\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 1.33,
+   "text": 0.5,
+   "fields": 1.8
+  }
+ },
+ "f012": {
+  "title": "Metformin Hydrochloride Tablets IP 500 mg",
+  "text": "Cipla\nM.L. 27/UA/LL/af 2006\nMfd. by Cipla LTD.\n112, Village Matlabpur,\nRoorkee, Haridwar (U.A.)\nMetformin Hydrochloride\nTablets IP 500 mg\nOkamet-500\nEach uncoated tablet contains\nMetformin Hydrochloride IP 500 mg\nDosage: As directed by the physician\nStore in a cool dry place\nCaution: It is dangerous to\ntake this preparation except\nunder medical supervision\nCipla\nM.L. 27/UA/LL/af 2006\nMfd. by Cipla LTD.\n112, Village Matlabpur,\nRoorkee, Haridwar (U.A.)\nMetformin Hydrochloride\nNOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Metformin Hydrochloride\", \"strength\": \"500 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"20\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 1.29,
+   "text": 4.91,
+   "fields": 1.84
+  }
+ },
+ "f015": {
+  "title": "Loratadine Tablets 10 mg",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Loratadine\", \"strength\": \"10\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"10 x 10\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 1.38,
+   "text": 0.57,
+   "fields": 2.0
+  }
+ },
+ "f017": {
+  "title": "Pregabalin Capsules IP 75 mg",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Pregabalin\", \"strength\": \"75 mg\", \"unit\": null, \"release\": null}], \"form\": \"Capsules\", \"tablets_in_pack\": \"10 X 15 Capsules\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 1.46,
+   "text": 0.58,
+   "fields": 2.07
+  }
+ },
+ "f019": {
+  "title": "NOT VISIBLE",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Allopurinol\", \"strength\": \"100 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablet\", \"tablets_in_pack\": \"10\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.68,
+   "text": 0.67,
+   "fields": 2.11
+  }
+ },
+ "f024": {
+  "title": "Carboplatin Injection IP",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Carboplatin\", \"strength\": \"450mg\", \"unit\": \"ml\", \"release\": null}], \"form\": \"Injection\", \"tablets_in_pack\": null, \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.64,
+   "text": 0.56,
+   "fields": 1.88
+  }
+ },
+ "f026": {
+  "title": "Terbinafine Tablets IP",
+  "text": "Rx Terbinafine Tablets IP\nTerkey-250\n10 x 7 Tablets\nRx Terbinafine Tablets IP\nTerkey-250\nEach tablet contains 250 mg\n10 x 7 Tablets\n[unclear]",
+  "fields": "{\"ingredients\": [{\"name\": \"Terbinafine\", \"strength\": \"250\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"10 x 7\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.66,
+   "text": 1.77,
+   "fields": 2.04
+  }
+ },
+ "f028": {
+  "title": "Sodium Chloride Injection USP",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Sodium Chloride\", \"strength\": \"0.9%\", \"unit\": null, \"release\": null}], \"form\": \"Injection\", \"tablets_in_pack\": null, \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.58,
+   "text": 0.46,
+   "fields": 1.74
+  }
+ },
+ "f030": {
+  "title": "Citalopram Hydrobromide Tablets I.P. 20 mg.",
+  "text": "Rx\nCitalopram Hydrobromide\nTablets I.P. 20 mg.\nCitalan\n20\n20 x 10 Tablets\nAMERICAN\nREMEDIES\nEach tablet contains 20 mg Citalopram Hydrobromide\nEach capsule contains 20 mg Citalopram Hydrobromide\nCitalan 20\nCitalopram Hydrobromide Tablets I.P. 20 mg\nCitalan 20\nCitalopram Hydrobromide Tablets I.P. 20 mg\nM.D. AUG. 21\nE.D. JUL. 24\nMRP. Rs. 9000\nFOR 10'STAL",
+  "fields": "{\"ingredients\": [{\"name\": \"Citalopram Hydrobromide\", \"strength\": \"20 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"20\", \"mrp_rupees\": \"900\"}",
+  "seconds": {
+   "title": 1.02,
+   "text": 4.48,
+   "fields": 2.24
+  }
+ },
+ "f036": {
+  "title": "NOT VISIBLE",
+  "text": "Amlodipine & Atenolol Tablets\nAMLOD-AT\nएमलोड-एटि\nNOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Amlodipine\", \"strength\": null, \"unit\": null, \"release\": null}, {\"name\": \"Atenolol\", \"strength\": null, \"unit\": null, \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": 10, \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.67,
+   "text": 1.53,
+   "fields": 2.74
+  }
+ },
+ "f038": {
+  "title": "Oxazepam Tablets IP",
+  "text": "NR Oxazepam Tablets IP\n5 Strips of 10 Tablets each\nANXOZAP® 10\nEach tablet contains Oxazepam 10 mg\nEach capsule contains Oxazepam 10 mg\nMRP: [unclear]",
+  "fields": "{\"ingredients\": [{\"name\": \"Oxazepam\", \"strength\": \"10\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"50\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.74,
+   "text": 1.99,
+   "fields": 2.02
+  }
+ },
+ "f040": {
+  "title": "Levothyroxine Tablets IP 50 mcg",
+  "text": "Each uncoated tablet contains:\nL-Thyroxine sodium IP equivalent to\nanhydrous L-Thyroxine Sodium...50 mcg\nExcipients q.s.\nCategory-Synthetic Thyroid hormone\nDosage : As directed by the Physician.\nKeep out of reach of children.\nReplace cap tightly after use\n\nRx\nLevothyroxine\nTablets IP 50 mcg\n50 mcg\nEuthyroox\n100 Tablets\n\nCAUTION :\nNot to be sold by retail without the\nprescription of a Registered Medical\nPractitioner.\n\nManufactured by : ACME GENERICS LLP\nPlot no. 115, HPSIDC Industrial Area,\nDavni, P.O. Gurumajra, Tehsil Nalagarh,\nDist. Solan, H.P.-174 101\n(Under technical guidance of Merck)\n\nNOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"L-Thyroxine sodium IP\", \"strength\": \"50 mcg\", \"unit\": \"q.s.\", \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"100\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.89,
+   "text": 5.63,
+   "fields": 2.39
+  }
+ },
+ "f042": {
+  "title": "Metoclopramide Hydrochloride Tablets IP",
+  "text": "equivalent to Anhydrous\nMetoclopramide\nHydrochloride 10 mg\nExcipients Q.S.\nDosage:\nAs directed by the Physician.\nStorage:\nStore in a cool and dry\nplace. Protect from light.\nKeep the medicines out of reach of children.\nComposition:\nEach uncoated\ntablet contains:\nMetoclopramide\nHydrochloride IP\nequivalent to Anhydrous\nMetoclopramide\nHydrochloride 10 mg\nExcipients Q.S.\nDosage:\nAs directed by the Physician.\nStorage:\nStore in a cool and dry\nplace. Protect from light.\nKeep the medicines out of reach of children.\nMfg. Lic. No. G250613\nManufactured by:\nEris Therapeutics Limited\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan\nReglan",
+  "fields": "{\"ingredients\": [{\"name\": \"Metoclopramide Hydrochloride\", \"strength\": \"10 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"10\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.75,
+   "text": 19.42,
+   "fields": 2.08
+  }
+ },
+ "f046": {
+  "title": "Losartan Potassium & Amlodipine Besilate Tablets I.P.",
+  "text": "Losartan Potassium & Amlodipine Besilate Tablets I.P.\nLOSAR-A®\nEach tablet contains 50 mg Losartan Potassium and 5 mg Amlodipine Besilate\nEach capsule contains 50 mg Losartan Potassium and 5 mg Amlodipine Besilate\nColour: Yellow & White\nTitanium Dioxide\nDose: As directed by the Physician\nSTORE IN A COOL AND DRY PLACE\nPROTECTED FROM LIGHT\nRx\nLosartan Potassium & Amlodipine Besilate Tablets I.P.\nLOSAR-A®\nWARNING: FETAL TOXICITY\nWhen pregnancy is detected, discontinue the product as soon as possible. Drugs that act directly on the fetal angiotensin system can cause injury and death to the developing fetus.\nKeep all medicines out of reach of children.\ntorrent PHARMA\nManufactured by TORRENT PHARMACEUTICALS LTD.\n32 No. Middle Camp, NH-10,\nEast District, Gurgaon, Haryana-737 135.\nMRP: Rs. 10.00\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®\nLOSAR-A®",
+  "fields": "{\"ingredients\": [{\"name\": \"Losartan Potassium\", \"strength\": \"50 mg\", \"unit\": \"mg\", \"release\": null}, {\"name\": \"Amlodipine Besilate\", \"strength\": \"5 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"15\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 1.49,
+   "text": 19.45,
+   "fields": 2.75
+  }
+ },
+ "f048": {
+  "title": "Alendronate Sodium Tablets USP 70 mg",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Alendronate Sodium\", \"strength\": \"70 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"10 x 1 x 4\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 1.36,
+   "text": 0.57,
+   "fields": 2.13
+  }
+ },
+ "f050": {
+  "title": "Frusemide Tablets I.P. 40 mg",
+  "text": "Manufactured by\nSANOFI INDIA LIMITED\n3501 3503-15, 6310 B-14, G.I.D.C. Estate,\nAnkleshwar-391002 Mfg. Lic. No. 67811\nMediBuddy\nFrusemide Tablets I.P. 40 mg\nLasix 40 mg\nEach tablet contains:\nFrusemide I.P. 40 mg\nWarning: To be sold by retail on\nprescription of a Registered Medical\nPractitioner only\nStore protected from light\nDosage: As directed by the physician\nManufactured by\nSANOFI INDIA LIMITED\n3501 3503-15, 6310 B-14, G.I.D.C. Estate,\nAnkleshwar-391002 Mfg. Lic. No. 67811\nMediBuddy\nFrusemide Tablets I.P. 40 mg\nLasix 40 mg\nEach tablet contains:\nFrusemide I.P. 40 mg\nWarning: To be sold by retail on\nprescription of a Registered Medical\nPractitioner only\nStore protected from light\nDosage: As directed by the physician\nManufactured by\nSANOFI INDIA LIMITED\n3501 3503-15, 6310 B-14, G.I.D.C. Estate,\nAnkleshwar-391002 Mfg. Lic. No. 67811\nMediBuddy\nFrusemide Tablets I.P. 40 mg\nLasix 40 mg\nEach tablet contains:\nFrusemide I.P. 40 mg\nWarning: To be sold by retail on\nprescription of a Registered Medical\nPractitioner only\nStore protected from light\nDosage: As directed by the physician\nManufactured by\nSANOFI INDIA LIMITED\n3501 3503-15, 6310 B-14, G.I.D.C. Estate,\nAnkleshwar-391002 Mfg. Lic. No. 67811\nMediBuddy\n[unclear]",
+  "fields": "{\"ingredients\": [{\"name\": \"Frusemide\", \"strength\": \"40 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": null, \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.73,
+   "text": 12.14,
+   "fields": 1.84
+  }
+ },
+ "f057": {
+  "title": "Diltiazem Hydrochloride Tablets I.P. (Conventional Release)",
+  "text": "Dilazem Hydrochloride Tablets I.P.\n(Conventional Release)\n\nDILZEM-60\n\nEach tablet contains:\nDilazem Hydrochloride I.P. 60 mg\nColour: Erythrosine, Titanium Dioxide I.P.\nDose: As directed by the Physician\nSTORE AT A TEMPERATURE NOT EXCEEDING 25°C, PROTECTED FROM LIGHT AND MOISTURE.\nKeep all medicines out of reach of children.\n\nSCHEDULE X PRESCRIPTION\nCAUTION\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]",
+  "fields": "{\"ingredients\": [{\"name\": \"Diltiazem Hydrochloride\", \"strength\": \"60 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"15\", \"mrp_rupees\": \"82.05\"}",
+  "seconds": {
+   "title": 1.6,
+   "text": 19.59,
+   "fields": 2.07
+  }
+ },
+ "f061": {
+  "title": "K-Tab Potassium Chloride Tablets 600 mg",
+  "text": "K-7AB\nEach tablet contains\nPotassium Chloride 1 P\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg\n[unclear] mg",
+  "fields": "{\"ingredients\": [{\"name\": \"Potassium Chloride\", \"strength\": \"600 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"10\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.87,
+   "text": 20.2,
+   "fields": 2.04
+  }
+ },
+ "f068": {
+  "title": "Amloclodipine Tablets IP 5 mg",
+  "text": "Each tablet contains 5 mg of Amlodipine\nAmlodipine Tablets IP 5 mg\nAMLO-5\n10 x 15 Tablets\nMRP: [unclear]",
+  "fields": "{\"ingredients\": [{\"name\": \"Amlodipine\", \"strength\": \"5 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"<illegible_partial>10x15</illegible_partial>\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.73,
+   "text": 1.85,
+   "fields": 2.04
+  }
+ },
+ "f072": {
+  "title": "FEBUXOSTAT Tablets 40 mg",
+  "text": "FURIC 40 mg\nEach tablet contains:\nFebruxostat 40 mg\nColour: Yellow shade of Iron and Titanium dioxide (1)\nDosage: As directed by the physician.\n15 tablets\nWarning: To be sold by retail on the prescription of a Registered Medical Practitioner only.\nTo report drug product complaint or adverse drug reaction call Toll Free no. 1800-200-2505\nManufactured by\nLUPIN LTD\nEPF, SIDCO Industrial Complex,\nKarnal, Haryana, India\nFEBUXOSTAT TABLETS 40 mg\nEndeavour's\nFURIC 40 mg\nEach tablet contains:\nFebruxostat 40 mg\nColour: Yellow shade of Iron and Titanium dioxide (1)\nDosage: As directed by the physician.\n15 tablets\nWarning: To be sold by retail on the prescription of a Registered Medical Practitioner only.\nTo report drug product complaint or adverse drug reaction call Toll Free no. 1800-200-2505\nNOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Ferrous fumarate\", \"strength\": \"40 mg\", \"unit\": null, \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"15\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.64,
+   "text": 6.02,
+   "fields": 1.8
+  }
+ },
+ "f076": {
+  "title": "Ezetimibe Tablets IP 10 mg",
+  "text": "Each film coated tablet contains:\nEzetimibe IP 10 mg\nColour: Titanium Dioxide IP\nDosage: As directed by the Physician.\nStorage: Store in a cool, dry & dark place. Protect from light.\nKeep out of reach of children.\nKeep out of reach of children.\nMfg. I/c. No: 18 13 4286\nManufactured by: LIFE LINE PHARMA\n(An ISO 9001:2015 & GMP Certified Organisation)\n1801, Syamal Koli Road,\nMettupalayam, Puducherry - 605 006\nMarked by: 10 Tablets\nMagdani Labs Private Limited\n17-145/121, Bhuvaneshwari Nagar Colony,\nMuthurajapuram, Hyderabad - 500020\nTelangana State\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim\nEzetim",
+  "fields": "{\"ingredients\": [{\"name\": \"Ezetimibe\", \"strength\": \"10 mg\", \"unit\": \"mg\", \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"10\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.61,
+   "text": 18.82,
+   "fields": 1.78
+  }
+ },
+ "f079": {
+  "title": "Hydrochlorothiazide 12.5mg Tablets",
+  "text": "Hydrochlorothiazide 12.5mg\nTablets\nHctzide 12.5mg\nEach tablet contains [unclear]\nHealing Pharma\n10 x 10 Tablets\n[unclear]",
+  "fields": "{\"ingredients\": [{\"name\": \"Hydrochlorothiazide\", \"strength\": \"12.5mg\", \"unit\": null, \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"10 x 10 Tablets\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 1.29,
+   "text": 1.68,
+   "fields": 1.96
+  }
+ },
+ "f081": {
+  "title": "Isosorbide Mononitrate Tablets I.P.",
+  "text": "Rx\nIsosorbide Mononitrate\nTablets I.P.\nIsmo®20\n20 mg\n20 x 30 Tablets\nAbbott",
+  "fields": "{\"ingredients\": [{\"name\": \"Isosorbide Mononitrate\", \"strength\": \"20 mg\", \"unit\": null, \"release\": null}], \"form\": \"Tablets I.P.\", \"tablets_in_pack\": \"20 x 30 Tablets\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.7,
+   "text": 1.23,
+   "fields": 2.03
+  }
+ },
+ "f084": {
+  "title": "Loratadine Tablets U.S.P.",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Loratadine\", \"strength\": \"10\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"10X10\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.64,
+   "text": 0.47,
+   "fields": 1.88
+  }
+ },
+ "f086": {
+  "title": "LOSARTAN POTASSIUM TABLETS IP 50 mg",
+  "text": "10 x 15 Tablets\nRx\nLOSARTAN POTASSIUM\nTABLETS IP 50 mg\nLOSARTAS-50\n[unclear]-40\nINTAS",
+  "fields": "{\"ingredients\": [{\"name\": \"LOSARTAN POTASSIUM\", \"strength\": \"50\", \"unit\": \"mg\", \"release\": null}], \"form\": \"TABLETS\", \"tablets_in_pack\": \"10 x 15\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.74,
+   "text": 1.34,
+   "fields": 1.91
+  }
+ },
+ "f092": {
+  "title": "Metronidazole Tablets I.P. 400 mg",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Metronidazole\", \"strength\": \"400\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"40\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.67,
+   "text": 0.47,
+   "fields": 1.76
+  }
+ },
+ "f094": {
+  "title": "Oxazepam IP",
+  "text": "Composition :\nEach tablet contains\nOfloxacin IP 200 mg\nOrnidazole IP 500 mg\nExcipients\nColour : Burnt Yellow\nDosage : As directed by the Physician.\nStorage : Store at a temperature not exceeding 25°C, protected from moisture.\nMedicine : Keep all medicines out of reach of children.\nCaution : This drug may cause severe liver and kidney health related side effects.\n10 x 10 Tablets\nRx\nOfloxacin &\nOrnidazole Tablets IP\nROVO\nMRP [unclear]",
+  "fields": "{\"ingredients\": [{\"name\": \"Ofloxacin IP\", \"strength\": \"200 mg\", \"unit\": null, \"release\": null}, {\"name\": \"Ornidazole IP\", \"strength\": \"500 mg\", \"unit\": null, \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"10 x 10\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.55,
+   "text": 3.26,
+   "fields": 2.49
+  }
+ },
+ "f101": {
+  "title": "Rosuvastatin Calcium Tablets IP",
+  "text": "10x10 Tablets\nRx\nRosuvastatin Calcium Tablets IP\nOKROSTIN-10\nTABLETS\nOakred",
+  "fields": "{\"ingredients\": [{\"name\": \"Rosuvastatin Calcium\", \"strength\": \"10\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"100\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.59,
+   "text": 1.08,
+   "fields": 1.78
+  }
+ },
+ "f103": {
+  "title": "Spironolactone Tablets IP",
+  "text": "NOT VISIBLE",
+  "fields": "{\"ingredients\": [{\"name\": \"Spironolactone\", \"strength\": \"25\", \"unit\": \"mg\", \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"10 x 15\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.57,
+   "text": 0.46,
+   "fields": 2.09
+  }
+ },
+ "f106": {
+  "title": "TACROLIMUS CAPSULES IP 1 mg",
+  "text": "6 x 10 Capsules\nTACROLIMUS\nCAPSULES IP 1 mg\nTAKFA 1\n[unclear] १\nINTAS",
+  "fields": "{\"ingredients\": [{\"name\": \"TACROLIMUS\", \"strength\": \"1\", \"unit\": \"mg\", \"release\": null}], \"form\": \"CAPSULES\", \"tablets_in_pack\": \"6 x 10\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.81,
+   "text": 1.39,
+   "fields": 1.95
+  }
+ },
+ "f111": {
+  "title": "Venlafaxine Extended Release Tablets 37.5 mg",
+  "text": "Venlafaxine Extended Release Tablets 37.5 mg\nVenlaf ER-37.5\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear] 10 Tablets\n[unclear]",
+  "fields": "{\"ingredients\": [{\"name\": \"Venlafaxine\", \"strength\": \"37.5\", \"unit\": \"mg\", \"release\": \"Extended Release\"}], \"form\": \"Tablets\", \"tablets_in_pack\": \"<illegible_partial>10</illegible_partial>\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.75,
+   "text": 19.35,
+   "fields": 1.97
+  }
+ },
+ "f114": {
+  "title": "Warfarin Sodium Tablets IP 3 mg",
+  "text": "Cipla\nWarfarin Sodium Tablets IP 3 mg\nWARF-3\nEach tablet contains Warfarin Sodium Citrate IP equivalent to Warfarin Sodium [unclear] 3 mg\nColour: Lake Indigo Carmine\nDosage:\nAs directed by the Physician\nStore in a cool dry place\nProtect from light\nKeep out of reach of children\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unclear]\n[unc",
+  "fields": "{\"ingredients\": [{\"name\": \"Warfarin Sodium\", \"strength\": \"3 mg\", \"unit\": null, \"release\": null}], \"form\": \"tablet\", \"tablets_in_pack\": \"30\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.64,
+   "text": 18.71,
+   "fields": 1.8
+  }
+ },
+ "f117": {
+  "title": "Irbesartan Tablets I.P.",
+  "text": "Irbesartan Tablets I.P.\nIRBPEX\n10 x 10 Tablets",
+  "fields": "{\"ingredients\": [{\"name\": \"Irbesartan\", \"strength\": null, \"unit\": null, \"release\": null}], \"form\": \"Tablets\", \"tablets_in_pack\": \"10 x 10\", \"mrp_rupees\": null}",
+  "seconds": {
+   "title": 0.69,
+   "text": 0.99,
+   "fields": 1.92
+  }
+ }
+}

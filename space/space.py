@@ -6,10 +6,11 @@ import spaces                                              # must come before to
 import gradio as gr
 
 from app.server import READ
+from benchmark_handwriting import MAX_TOKENS as WORD_TOKENS, PROMPTS as WORD_PROMPTS
 from read_photo import show
 from stwin.reader import Patram, prepare
 
-KINDS = {"Medicine strip": "medicine", "Prescription": "prescription", "Protein or food label": "food"}
+KINDS = {"Medicine strip": "medicine", "Prescription": "prescription", "Protein or food label": "food", "Front of a food pack": "front"}
 PATRAM = Patram("bf16", device_map="cuda")
 
 
@@ -22,6 +23,18 @@ def ask(image, kind):
         out[key] = PATRAM.ask(image, prompt, limits[key])
         seconds[key] = round(time.perf_counter() - t, 2)
     return {**out, "seconds": seconds}
+
+
+@spaces.GPU(duration=15)
+def ask_word(image):
+    return {k: PATRAM.ask(image, p, WORD_TOKENS[k]) for k, p in WORD_PROMPTS.items()}
+
+
+def read_word(photo: gr.FileData) -> str:
+    """For benchmark_handwriting.py: one handwritten medicine name, read twice."""
+    t = time.perf_counter()
+    raw = ask_word(prepare(photo["path"]))
+    return json.dumps({**raw, "seconds": {"both": round(time.perf_counter() - t, 2)}}, ensure_ascii=False)
 
 
 def read(photo, kind):
@@ -53,6 +66,7 @@ with gr.Blocks(title="S Twin: Patram reads your photo", delete_cache=(600, 600))
             with gr.Accordion("Exactly what Patram said", open=False):
                 said = gr.Code(language="json", label="")
     go.click(read, [photo, kind], [answer, took, said], api_name="read", concurrency_limit=2)
+    gr.api(read_word, api_name="read_word", concurrency_limit=4)
 
 if __name__ == "__main__":
     demo.queue(max_size=20).launch()

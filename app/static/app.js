@@ -270,7 +270,7 @@ $('#bagform').onsubmit = e => {
     for (const id of ['photo', 'foodphoto', 'rxphoto']) { $('#' + id).disabled = true; $('#' + id).parentElement.classList.add('off'); }
     $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Photo reading is off here because Patram needs a GPU. Type a medicine, or try a page Patram has already read.';
     $('#typed').open = true;
-  }
+  } else if (status.away) $('#modelnote').textContent = $('#foodnote').textContent = $('#rxnote').textContent = 'Hide any names first. Your photo is sent to our Hugging Face page, where Patram reads it in about 15 seconds.';
   if (status.pages.length) {
     $('#pages').hidden = false;
     $('#pages .thumbs').append(...status.pages.map((id, n) => el('button', { type: 'button', className: 'page', onclick: () => run($('#bagresult'), () => post('/api/page', { id }), d => drawPrescription(d, `/api/example/${id}`), 'Reading') },

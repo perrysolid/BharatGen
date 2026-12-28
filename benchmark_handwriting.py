@@ -13,6 +13,7 @@ import json
 import re
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -80,6 +81,7 @@ def shortlist(raw, names, n=3):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--live", choices=["bf16", "8bit", "4bit"])
+    a.add_argument("--space", action="store_true", help="read with full-size Patram in our Hugging Face Space (needs HF_TOKEN)")
     o = a.parse_args()
     store = HERE / "eval" / "readings" / f"handwriting_{o.live or 'bf16'}{'_live' if o.live else ''}.json"
     raw = json.loads(store.read_text()) if store.exists() else {}
@@ -91,6 +93,13 @@ def main():
                 raw[file] = {**patram.read(io.BytesIO(blob), PROMPTS, MAX_TOKENS), "truth": name}
                 save_json(store, raw)
         print(len(raw), "words read", flush=True)
+    if o.space:
+        from stwin.space import PatramSpace
+        patram, todo = PatramSpace(), [w for w in load()[0] if w[0] not in raw]
+        with ThreadPoolExecutor(4) as pool:
+            for (file, _, name), got in zip(todo, pool.map(lambda w: patram.read_word(w[1]), todo)):
+                raw[file] = {**got, "truth": name}
+                save_json(store, raw)
     if not raw:
         raise SystemExit(f"No readings at {store}. Run with --live bf16 on a GPU.")
     names = sorted({flat(r["truth"]) for r in raw.values()})

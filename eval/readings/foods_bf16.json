@@ -1,0 +1,98 @@
+{
+ "fd01.jpg": {
+  "text": "SAMPLE PROTEIN 1 (made up)\nServing size: 30 g Servings per pack: 33\nNutrition Per 100 g Per serving\nEnergy (kcal) 397 119\nProtein (g) 80 24\nCarbohydrate (g) 8 2.4\nFat (g) 5 1.5\nIngredients: Whey protein concentrate, cocoa powder, sweetener (sucralose).\nNet weight: 990 g\nMRP: Rs. 1899.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 1 (made up)\", \"protein_g_per_100g\": \"80\", \"protein_g_per_serving\": \"24\", \"serving_size_g\": \"30\", \"servings_per_pack\": \"33\", \"energy_kcal_per_100g\": \"397\", \"carbohydrate_g_per_100g\": \"8\", \"fat_g_per_100g\": \"5\", \"net_weight_g\": \"990\", \"mrp_rupees\": \"1899.00\", \"ingredients\": \"Whey protein concentrate, cocoa powder, sweetener (sucralose).\"}",
+  "seconds": {
+   "text": 4.68,
+   "fields": 4.0
+  }
+ },
+ "fd02.jpg": {
+  "text": "SAMPLE PROTEIN 2 (made up)\nServing size: 30 g    Servings per pack: 30\nNutrition    Per 100 g    Per serving\nEnergy (kcal)    377    113\nProtein (g)    90    27\nCarbohydrate (g)    2    0.6\nFat (g)    1    0.3\nIngredients: Whey protein isolate, flavour.\nNet weight: 900 g\nMRP: Rs. 1549.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 2 (made up)\", \"protein_g_per_100g\": \"90\", \"protein_g_per_serving\": \"27\", \"serving_size_g\": \"30\", \"servings_per_pack\": \"30\", \"energy_kcal_per_100g\": \"377\", \"carbohydrate_g_per_100g\": \"2\", \"fat_g_per_100g\": \"1\", \"net_weight_g\": \"900\", \"mrp_rupees\": \"1549.00\", \"ingredients\": \"Whey protein isolate, flavour.\"}",
+  "seconds": {
+   "text": 4.7,
+   "fields": 3.8
+  }
+ },
+ "fd03.jpg": {
+  "text": "SAMPLE PROTEIN 3 (made up)\nServing size: 25 g    Servings per pack: 20\nNutrition    Per 100 g    Per serving\nEnergy (kcal)    349    87\nProtein (g)    52    13\nCarbohydrate (g)    33    8.2\nFat (g)    1    0.2\nIngredients: Defatted soya flour.\nNet weight: 500 g\nMRP: Rs. 1499.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 3 (made up)\", \"protein_g_per_100g\": \"52\", \"protein_g_per_serving\": \"13\", \"serving_size_g\": \"25\", \"servings_per_pack\": \"20\", \"energy_kcal_per_100g\": \"349\", \"carbohydrate_g_per_100g\": \"33\", \"fat_g_per_100g\": \"1\", \"net_weight_g\": \"500\", \"mrp_rupees\": \"1499.00\", \"ingredients\": \"Defatted soya flour.\"}",
+  "seconds": {
+   "text": 3.96,
+   "fields": 3.69
+  }
+ },
+ "fd04.jpg": {
+  "text": "SAMPLE PROTEIN 4 (made up)\nServing size: 32 g    Servings per pack: 15\nNutrition\nEnergy (kcal)    Per 100 g    Per serving\n612    196\nProtein (g)    25    8\nCarbohydrate (g)    20    6.4\nFat (g)    48    15.4\nIngredients: Roasted peanuts, salt.\nNet weight: 480 g\nMRP: Rs. 2149.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 4 (made up)\", \"protein_g_per_100g\": \"25\", \"protein_g_per_serving\": \"8\", \"serving_size_g\": \"32\", \"servings_per_pack\": \"15\", \"energy_kcal_per_100g\": \"612\", \"carbohydrate_g_per_100g\": \"20\", \"fat_g_per_100g\": \"48\", \"net_weight_g\": \"480\", \"mrp_rupees\": \"2149.00\", \"ingredients\": \"Roasted peanuts, salt.\"}",
+  "seconds": {
+   "text": 3.91,
+   "fields": 3.7
+  }
+ },
+ "fd05.jpg": {
+  "text": "SAMPLE PROTEIN 5 (made up)\nServing size: 35 g    Servings per pack: 28\nNutrition    Per 100 g    Per serving\nEnergy (kcal)    399    140\nProtein (g)    78    27.3\nCarbohydrate (g)    6    2.1\nFat (g)    7    2.5\nIngredients: Whey protein concentrate, glycine, taurine, flavour.\nNet weight: 980 g\nMRP: Rs. 3849.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 5 (made up)\", \"protein_g_per_100g\": \"78\", \"protein_g_per_serving\": \"27.3\", \"serving_size_g\": \"35 g\", \"servings_per_pack\": \"28\", \"energy_kcal_per_100g\": \"399\", \"carbohydrate_g_per_100g\": \"6\", \"fat_g_per_100g\": \"7\", \"net_weight_g\": \"980 g\", \"mrp_rupees\": \"Rs. 3849.00\", \"ingredients\": \"Whey protein concentrate, glycine, taurine, flavour.\"}",
+  "seconds": {
+   "text": 5.08,
+   "fields": 4.1
+  }
+ },
+ "fd06.jpg": {
+  "text": "SAMPLE PROTEIN 6 (made up)\nServing size: 30 g    Servings per pack: 16\nNutrition\nPer 100 g\nPer serving\nEnergy (kcal)\n398\n119\nProtein (g)\n82\n24.6\nCarbohydrate (g)\n4\n1.2\nFat (g)\n6\n1.8\nIngredients: Pea protein, salt, flavour.\nNet weight: 480 g\nMRP: Rs. 1799.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 6 (made up)\", \"protein_g_per_100g\": \"82\", \"protein_g_per_serving\": \"24.6\", \"serving_size_g\": \"30\", \"servings_per_pack\": \"16\", \"energy_kcal_per_100g\": \"398\", \"carbohydrate_g_per_100g\": \"4\", \"fat_g_per_100g\": \"6\", \"net_weight_g\": \"480\", \"mrp_rupees\": \"1799.00\", \"ingredients\": \"Pea protein, salt, flavour.\"}",
+  "seconds": {
+   "text": 4.36,
+   "fields": 3.79
+  }
+ },
+ "fd07.jpg": {
+  "text": "SAMPLE PROTEIN 7 (made up)\nServing size: 30 g    Servings per pack: 33\nNutrition\nPer 100 g\nPer serving\nEnergy (kcal)    387    116\nProtein (g)    85    25.5\nCarbohydrate (g)    5    1.5\nFat (g)    3    0.9\nIngredients: Milk protein, flavour.\nNet weight: 990 g\nMRP: Rs. 3849.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 7 (made up)\", \"protein_g_per_100g\": \"85\", \"protein_g_per_serving\": \"25.5\", \"serving_size_g\": \"30\", \"servings_per_pack\": \"33\", \"energy_kcal_per_100g\": \"387\", \"carbohydrate_g_per_100g\": \"5\", \"fat_g_per_100g\": \"3\", \"net_weight_g\": \"990\", \"mrp_rupees\": \"3849.00\", \"ingredients\": \"Milk protein, flavour.\"}",
+  "seconds": {
+   "text": 4.52,
+   "fields": 3.74
+  }
+ },
+ "fd08.jpg": {
+  "text": "SAMPLE PROTEIN 8 (made up)\nServing size: 33 g    Servings per pack: 30\nNutrition\nPer 100 g\nPer serving\nEnergy (kcal)\n394\n130\nProtein (g)\n75\n24.8\nCarbohydrate (g)\n10\n3.3\nFat (g)\n6\n2.0\nIngredients: Whey protein concentrate, cocoa powder.\nNet weight: 990 g\nMRP: Rs. 3499.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 8 (made up)\", \"protein_g_per_100g\": \"75\", \"protein_g_per_serving\": \"24.8\", \"serving_size_g\": \"33\", \"servings_per_pack\": \"30\", \"energy_kcal_per_100g\": \"394\", \"carbohydrate_g_per_100g\": \"10\", \"fat_g_per_100g\": \"6\", \"net_weight_g\": \"990\", \"mrp_rupees\": \"3499.00\", \"ingredients\": \"Whey protein concentrate, cocoa powder.\"}",
+  "seconds": {
+   "text": 3.73,
+   "fields": 3.83
+  }
+ },
+ "fd09.jpg": {
+  "text": "SAMPLE PROTEIN 9 (made up)\nServing size: 30 g    Servings per pack: 33\nNutrition\nEnergy (kcal)    Per 100 g    Per serving\n394    118\nProtein (g)    Per 100 g    Per serving\n70    27\nCarbohydrate (g)    Per 100 g    Per serving\n15    4.5\nFat (g)    Per 100 g    Per serving\n6    1.8\nIngredients: Whey protein concentrate, sugar.\nNet weight: 990 g\nMRP: Rs. 2049.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 9 (made up)\", \"protein_g_per_100g\": \"70\", \"protein_g_per_serving\": \"27\", \"serving_size_g\": \"30\", \"servings_per_pack\": \"33\", \"energy_kcal_per_100g\": \"394\", \"carbohydrate_g_per_100g\": \"15\", \"fat_g_per_100g\": \"6\", \"net_weight_g\": \"990\", \"mrp_rupees\": \"2049.00\", \"ingredients\": \"Whey protein concentrate, sugar.\"}",
+  "seconds": {
+   "text": 4.48,
+   "fields": 3.82
+  }
+ },
+ "fd10.jpg": {
+  "text": "SAMPLE PROTEIN 10 (made up)\nServing size: 30 g    Servings per pack: 33\nNutrition    Per 100 g    Per serving\nEnergy (kcal)    389    117\nProtein (g)    80    24\nCarbohydrate (g)    6    1.8\nFat (g)    5    1.5\nIngredients: Whey protein isolate, flavour.\nNet weight: 1390 g\nMRP: Rs. 3449.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 10 (made up)\", \"protein_g_per_100g\": \"80\", \"protein_g_per_serving\": \"24\", \"serving_size_g\": \"30\", \"servings_per_pack\": \"33\", \"energy_kcal_per_100g\": \"389\", \"carbohydrate_g_per_100g\": \"6\", \"fat_g_per_100g\": \"5\", \"net_weight_g\": \"1390\", \"mrp_rupees\": \"3449.00\", \"ingredients\": \"Whey protein isolate, flavour.\"}",
+  "seconds": {
+   "text": 3.97,
+   "fields": 3.83
+  }
+ },
+ "fd11.jpg": {
+  "text": "SAMPLE PROTEIN 11 (made up)\nServing size: 32 g    Servings per pack: 31\nNutrition\nPer 100 g\nPer serving\nEnergy (kcal)\n564\n180\nProtein (g)\n76\n24.3\nCarbohydrate (g)\n9\n2.9\nFat (g)\n6\n1.9\nIngredients: Soya protein, cocoa powder.\nNet weight: 992 g\nMRP: Rs. 1499.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 11 (made up)\", \"protein_g_per_100g\": \"76\", \"protein_g_per_serving\": \"24.3\", \"serving_size_g\": \"32\", \"servings_per_pack\": \"31\", \"energy_kcal_per_100g\": \"564\", \"carbohydrate_g_per_100g\": \"9\", \"fat_g_per_100g\": \"6\", \"net_weight_g\": \"992\", \"mrp_rupees\": \"1499.00\", \"ingredients\": \"Soya protein, cocoa powder.\"}",
+  "seconds": {
+   "text": 3.76,
+   "fields": 3.77
+  }
+ },
+ "fd12.jpg": {
+  "text": "SAMPLE PROTEIN 12 (made up)\nServing size: 40 g Servings per pack: 25\nNutrition Per 100 g Per serving\nEnergy (kcal) 385 154\nProtein (g) 60 30\nCarbohydrate (g) 25 10.0\nFat (g) 5 2.0\nIngredients: Whey protein concentrate, sugar.\nNet weight: 1000 g\nMRP: Rs. 2749.00 (incl. of all taxes)\nSynthetic label. Not a real product.",
+  "fields": "{\"product\": \"SAMPLE PROTEIN 12 (made up)\", \"protein_g_per_100g\": \"60\", \"protein_g_per_serving\": \"30\", \"serving_size_g\": \"40 g\", \"servings_per_pack\": \"25\", \"energy_kcal_per_100g\": \"385\", \"carbohydrate_g_per_100g\": \"25\", \"fat_g_per_100g\": \"5\", \"net_weight_g\": \"1000 g\", \"mrp_rupees\": \"2749.00\", \"ingredients\": \"Whey protein concentrate, sugar.\"}",
+  "seconds": {
+   "text": 3.71,
+   "fields": 3.8
+  }
+ }
+}

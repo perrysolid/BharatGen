@@ -1,0 +1,418 @@
+{
+ "0.png": {
+  "word": "Acetazolam",
+  "letters": "A c e t k",
+  "seconds": {
+   "both": 6.76
+  },
+  "truth": "Aceta"
+ },
+ "1.png": {
+  "word": "Acetazolam",
+  "letters": "A c e t ?",
+  "seconds": {
+   "both": 7.81
+  },
+  "truth": "Aceta"
+ },
+ "10.png": {
+  "word": "Aten",
+  "letters": "A t u",
+  "seconds": {
+   "both": 5.57
+  },
+  "truth": "Ace"
+ },
+ "11.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? u ?",
+  "seconds": {
+   "both": 8.51
+  },
+  "truth": "Ace"
+ },
+ "20.png": {
+  "word": "Alurol",
+  "letters": "A l u h n o l",
+  "seconds": {
+   "both": 2.89
+  },
+  "truth": "Alatrol"
+ },
+ "21.png": {
+  "word": "Alatrco",
+  "letters": "A l a t r c o l",
+  "seconds": {
+   "both": 2.4
+  },
+  "truth": "Alatrol"
+ },
+ "30.png": {
+  "word": "Amoxil",
+  "letters": "Am?",
+  "seconds": {
+   "both": 1.67
+  },
+  "truth": "Amodis"
+ },
+ "31.png": {
+  "word": "Amoxil",
+  "letters": "Am?d?",
+  "seconds": {
+   "both": 2.36
+  },
+  "truth": "Amodis"
+ },
+ "40.png": {
+  "word": "Atizin",
+  "letters": "A t i z i n",
+  "seconds": {
+   "both": 1.74
+  },
+  "truth": "Atrizin"
+ },
+ "41.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? for ? m",
+  "seconds": {
+   "both": 1.48
+  },
+  "truth": "Atrizin"
+ },
+ "50.png": {
+  "word": "Axodin",
+  "letters": "A x o d i n",
+  "seconds": {
+   "both": 1.69
+  },
+  "truth": "Axodin"
+ },
+ "51.png": {
+  "word": "Axodin",
+  "letters": "c Axodin",
+  "seconds": {
+   "both": 1.51
+  },
+  "truth": "Axodin"
+ },
+ "60.png": {
+  "word": "Azithromycin",
+  "letters": "A z i t h r o c i n",
+  "seconds": {
+   "both": 17.98
+  },
+  "truth": "Azithrocin"
+ },
+ "61.png": {
+  "word": "Azithromycin",
+  "letters": "c A z i t h r o c i n",
+  "seconds": {
+   "both": 17.39
+  },
+  "truth": "Azithrocin"
+ },
+ "70.png": {
+  "word": "Azyth",
+  "letters": "A z y t h",
+  "seconds": {
+   "both": 16.52
+  },
+  "truth": "Azyth"
+ },
+ "71.png": {
+  "word": "Azith",
+  "letters": "A z y t h",
+  "seconds": {
+   "both": 16.95
+  },
+  "truth": "Azyth"
+ },
+ "80.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?",
+  "seconds": {
+   "both": 11.27
+  },
+  "truth": "Az"
+ },
+ "81.png": {
+  "word": "NOT VISIBLE",
+  "letters": "?",
+  "seconds": {
+   "both": 10.35
+  },
+  "truth": "Az"
+ },
+ "90.png": {
+  "word": "Benzodil",
+  "letters": "B e a d i d",
+  "seconds": {
+   "both": 12.08
+  },
+  "truth": "Bacaid"
+ },
+ "91.png": {
+  "word": "Becoid",
+  "letters": "B e c a u d",
+  "seconds": {
+   "both": 11.88
+  },
+  "truth": "Bacaid"
+ },
+ "100.png": {
+  "word": "Bredione",
+  "letters": "B r e a d t o n e",
+  "seconds": {
+   "both": 2.03
+  },
+  "truth": "Backtone"
+ },
+ "101.png": {
+  "word": "Backtone",
+  "letters": "Backtone",
+  "seconds": {
+   "both": 2.01
+  },
+  "truth": "Backtone"
+ },
+ "110.png": {
+  "word": "Benzofen",
+  "letters": "B a c l f e n",
+  "seconds": {
+   "both": 2.03
+  },
+  "truth": "Baclofen"
+ },
+ "111.png": {
+  "word": "Buclofen",
+  "letters": "B u c l o f e n",
+  "seconds": {
+   "both": 2.27
+  },
+  "truth": "Baclofen"
+ },
+ "120.png": {
+  "word": "Borax",
+  "letters": "B o e l m",
+  "seconds": {
+   "both": 1.9
+  },
+  "truth": "Baclon"
+ },
+ "121.png": {
+  "word": "Baclofen",
+  "letters": "B a c l u r",
+  "seconds": {
+   "both": 1.9
+  },
+  "truth": "Baclon"
+ },
+ "130.png": {
+  "word": "Dacmyn",
+  "letters": "D a e m t h a",
+  "seconds": {
+   "both": 1.86
+  },
+  "truth": "Bacmax"
+ },
+ "131.png": {
+  "word": "Pacmay",
+  "letters": "p a c m a y",
+  "seconds": {
+   "both": 1.74
+  },
+  "truth": "Bacmax"
+ },
+ "140.png": {
+  "word": "Gololo",
+  "letters": "G a l l e",
+  "seconds": {
+   "both": 2.23
+  },
+  "truth": "Beklo"
+ },
+ "141.png": {
+  "word": "Benzodiazepine",
+  "letters": "B e r e x o",
+  "seconds": {
+   "both": 1.91
+  },
+  "truth": "Beklo"
+ },
+ "150.png": {
+  "word": "Bicillin",
+  "letters": "B i c w z i n",
+  "seconds": {
+   "both": 2.24
+  },
+  "truth": "Bicozin"
+ },
+ "151.png": {
+  "word": "Bieolion",
+  "letters": "B i e o l i o n",
+  "seconds": {
+   "both": 1.73
+  },
+  "truth": "Bicozin"
+ },
+ "160.png": {
+  "word": "Canaazole",
+  "letters": "C a n a z o l e",
+  "seconds": {
+   "both": 1.64
+  },
+  "truth": "Canazole"
+ },
+ "161.png": {
+  "word": "Canazole",
+  "letters": "C a n a z o l e",
+  "seconds": {
+   "both": 1.6
+  },
+  "truth": "Canazole"
+ },
+ "170.png": {
+  "word": "condin",
+  "letters": "e o n d i r ?",
+  "seconds": {
+   "both": 1.42
+  },
+  "truth": "Candinil"
+ },
+ "171.png": {
+  "word": "Condium",
+  "letters": "C o m d i n u l",
+  "seconds": {
+   "both": 1.55
+  },
+  "truth": "Candinil"
+ },
+ "180.png": {
+  "word": "Cefuroxime",
+  "letters": "C h i n o f t",
+  "seconds": {
+   "both": 1.87
+  },
+  "truth": "Cetisoft"
+ },
+ "181.png": {
+  "word": "Cefdinof",
+  "letters": "C a t i n o f t",
+  "seconds": {
+   "both": 2.13
+  },
+  "truth": "Cetisoft"
+ },
+ "190.png": {
+  "word": "Conval",
+  "letters": "C o n m l",
+  "seconds": {
+   "both": 2.07
+  },
+  "truth": "Conaz"
+ },
+ "191.png": {
+  "word": "Cotamaz",
+  "letters": "C o m a z",
+  "seconds": {
+   "both": 1.75
+  },
+  "truth": "Conaz"
+ },
+ "200.png": {
+  "word": "Damecl",
+  "letters": "D a n e e l",
+  "seconds": {
+   "both": 1.78
+  },
+  "truth": "Dancel"
+ },
+ "201.png": {
+  "word": "Dancel",
+  "letters": "D a n c e l",
+  "seconds": {
+   "both": 1.84
+  },
+  "truth": "Dancel"
+ },
+ "210.png": {
+  "word": "Dermoxil",
+  "letters": "D u m i x i l",
+  "seconds": {
+   "both": 1.91
+  },
+  "truth": "Denixil"
+ },
+ "211.png": {
+  "word": "NOT VISIBLE",
+  "letters": "? e n i x i ?",
+  "seconds": {
+   "both": 1.93
+  },
+  "truth": "Denixil"
+ },
+ "220.png": {
+  "word": "Pitul",
+  "letters": "p i h u",
+  "seconds": {
+   "both": 1.97
+  },
+  "truth": "Diflu"
+ },
+ "221.png": {
+  "word": "Diflu",
+  "letters": "D i b l u",
+  "seconds": {
+   "both": 1.86
+  },
+  "truth": "Diflu"
+ },
+ "230.png": {
+  "word": "Dinofex",
+  "letters": "D i n o f e x",
+  "seconds": {
+   "both": 1.99
+  },
+  "truth": "Dinafex"
+ },
+ "231.png": {
+  "word": "Fixad",
+  "letters": "F u x a l",
+  "seconds": {
+   "both": 2.06
+  },
+  "truth": "Dinafex"
+ },
+ "240.png": {
+  "word": "Disopan",
+  "letters": "D i s o p a n",
+  "seconds": {
+   "both": 1.91
+  },
+  "truth": "Disopan"
+ },
+ "241.png": {
+  "word": "Disopan",
+  "letters": "D i s o p a n",
+  "seconds": {
+   "both": 2.12
+  },
+  "truth": "Disopan"
+ },
+ "250.png": {
+  "word": "Epanix",
+  "letters": "? p m i x",
+  "seconds": {
+   "both": 1.75
+  },
+  "truth": "Esonix"
+ },
+ "251.png": {
+  "word": "EbdNix",
+  "letters": "E b D N I X",
+  "seconds": {
+   "both": 1.64
+  },
+  "truth": "Esonix"
+ }
+}

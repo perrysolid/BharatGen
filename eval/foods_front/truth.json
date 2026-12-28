@@ -1,0 +1,206 @@
+{
+ "fd01.jpg": [
+  {
+   "claim": "24 g protein",
+   "agrees": true
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "High Protein",
+   "agrees": true
+  },
+  {
+   "claim": "No Added Sugar",
+   "agrees": true
+  },
+  {
+   "claim": "Vegan",
+   "agrees": false
+  }
+ ],
+ "fd02.jpg": [
+  {
+   "claim": "27 g protein",
+   "agrees": true
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "100% Whey Isolate",
+   "agrees": true
+  },
+  {
+   "claim": "Soy Free",
+   "agrees": true
+  }
+ ],
+ "fd03.jpg": [
+  {
+   "claim": "52 g protein",
+   "agrees": true
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "Plant Based",
+   "agrees": true
+  },
+  {
+   "claim": "High Protein",
+   "agrees": true
+  }
+ ],
+ "fd04.jpg": [
+  {
+   "claim": "30 g protein",
+   "agrees": false
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "No Palm Oil",
+   "agrees": true
+  },
+  {
+   "claim": "Vegan",
+   "agrees": true
+  }
+ ],
+ "fd05.jpg": [
+  {
+   "claim": "27.3 g protein",
+   "agrees": true
+  },
+  {
+   "claim": "Net weight",
+   "agrees": false
+  },
+  {
+   "claim": "Gluten Free",
+   "agrees": true
+  }
+ ],
+ "fd06.jpg": [
+  {
+   "claim": "24.6 g protein",
+   "agrees": true
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "Vegan",
+   "agrees": true
+  },
+  {
+   "claim": "No Soy",
+   "agrees": true
+  }
+ ],
+ "fd07.jpg": [
+  {
+   "claim": "30 g protein",
+   "agrees": false
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "Plant Based",
+   "agrees": false
+  }
+ ],
+ "fd08.jpg": [
+  {
+   "claim": "24.8 g protein",
+   "agrees": true
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "100% Whey Isolate",
+   "agrees": false
+  },
+  {
+   "claim": "High Protein",
+   "agrees": true
+  }
+ ],
+ "fd09.jpg": [
+  {
+   "claim": "27 g protein",
+   "agrees": true
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "No Added Sugar",
+   "agrees": false
+  }
+ ],
+ "fd10.jpg": [
+  {
+   "claim": "24 g protein",
+   "agrees": true
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "100% Whey Isolate",
+   "agrees": true
+  }
+ ],
+ "fd11.jpg": [
+  {
+   "claim": "28 g protein",
+   "agrees": false
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "Soy Free",
+   "agrees": false
+  },
+  {
+   "claim": "Plant Based",
+   "agrees": true
+  }
+ ],
+ "fd12.jpg": [
+  {
+   "claim": "60 g protein",
+   "agrees": true
+  },
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "No Added Sugar",
+   "agrees": false
+  },
+  {
+   "claim": "High Protein",
+   "agrees": true
+  }
+ ]
+}
