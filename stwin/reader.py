@@ -196,7 +196,7 @@ def prepare(path):
 class Patram:
     """The open weights through Transformers. precision: bf16, 8bit or 4bit."""
 
-    def __init__(self, precision="bf16", model=MODEL):
+    def __init__(self, precision="bf16", model=MODEL, device_map="auto"):
         import torch
         from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig
         self.torch, self.precision = torch, precision
@@ -210,7 +210,7 @@ class Patram:
             keep = ["model.vision_tower", "model.adapter", "lm_head"]
             opts["quantization_config"] = BitsAndBytesConfig(llm_int8_skip_modules=keep, **quant[precision])
         self.model = AutoModelForImageTextToText.from_pretrained(
-            model, torch_dtype=torch.bfloat16, device_map="auto", **opts).eval()
+            model, torch_dtype=torch.bfloat16, device_map=device_map, **opts).eval()
         self.device = self.model.get_input_embeddings().weight.device
 
     def ask(self, image, prompt, max_tokens):
