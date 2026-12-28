@@ -47,3 +47,13 @@ def test_a_perfect_reading_of_the_test_packs_scores_perfectly():
         for t in expected:
             hit = next(g for g in got if g["claim"].startswith(t["claim"]))
             assert (hit["verdict"] == claims.OK) == t["agrees"], (pack, hit)
+
+
+def test_everyday_packs_are_checked_as_patram_read_them():
+    get = lambda n: json.loads((ROOT / "eval" / "readings" / f"{n}_bf16.json").read_text())
+    truth, fronts, backs = json.loads((ROOT / "eval" / "everyday_front" / "truth.json").read_text()), get("everyday_front"), get("everyday")
+    for pack, expected in truth.items():
+        got = claims.check(fronts[pack], food.judge(backs[pack]), backs[pack]["text"])
+        for t in expected:
+            hit = next(g for g in got if g["claim"].lower().startswith(t["claim"].lower()))
+            assert (hit["verdict"] == claims.OK) == t["agrees"], (pack, hit)

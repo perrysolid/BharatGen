@@ -21,6 +21,7 @@ JOBS = [("Second test set: 69 photos labelled before Patram read them", ["evalua
         ("Prescriptions in handwriting-style fonts, phone-photo look", ["evaluate_prescriptions.py", "--hard"]),
         ("Protein labels", ["evaluate_foods.py"]),
         ("Food packs, front against back", ["evaluate_claims.py"]),
+        ("Everyday packs: biscuits, a drink, namkeen and cookies", ["evaluate_claims.py", "--everyday"]),
         ("Public benchmark: real handwritten medicine names", ["benchmark_handwriting.py"]),
         ("How each past version of our checks scored", ["scripts/replay_versions.py"]),
         ("Public benchmark: CORD v2 receipts", ["benchmark_cord.py"]),

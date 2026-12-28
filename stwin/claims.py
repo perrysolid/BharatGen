@@ -97,7 +97,8 @@ def check(front, label, back_text):
                 if not inside:
                     say(c, UNSURE, "the ingredients could not be read")
                 elif found:
-                    say(c, BAD, f"the ingredients list {found.group(0).lower()}, which is {what}")
+                    word = found.group(0).lower()
+                    say(c, BAD, f"the ingredients list {word}" + ("" if word in what else f", which is {what}"))
                 else:
                     say(c, OK, f"no {what.removeprefix('an ').removeprefix('a ')} was found in the ingredients")
         if re.search(r"sugar[\s-]*free|zero\s+sugar", c, re.I):

@@ -212,12 +212,14 @@ class Examples:
         hard = folder / "readings" / "prescriptions_hard_bf16.json"
         if hard.exists():
             self.pages = {**{k: (folder / "prescriptions_hard" / k, v) for k, v in json.loads(hard.read_text()).items()}, **self.pages}
-        self.packs, sides = {}, [folder / "readings" / f"{n}_bf16.json" for n in ("foods_front", "foods")]
-        if all(s.exists() for s in sides):
-            front, back = (json.loads(s.read_text()) for s in sides)
-            for k in front:
-                self.packs[k] = (front[k], back[k])
-                self.pictures.update({f"front-{k}": folder / "foods_front" / k, f"back-{k}": folder / "foods" / k})
+        self.packs = {}
+        for name in ("everyday", "foods"):
+            sides = [folder / "readings" / f"{n}_bf16.json" for n in (f"{name}_front", name)]
+            if all(s.exists() for s in sides):
+                front, back = (json.loads(s.read_text()) for s in sides)
+                for k in front:
+                    self.packs[k] = (front[k], back[k])
+                    self.pictures.update({f"front-{k}": folder / f"{name}_front" / k, f"back-{k}": folder / name / k})
         self.words, self.salts, hand = {}, {}, folder / "readings" / "handwriting_bf16.json"
         if hand.exists():
             saved = json.loads(hand.read_text())

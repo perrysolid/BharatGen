@@ -1,0 +1,9 @@
+{
+ "claims": 12,
+ "true_claims": 7,
+ "true_confirmed": 7,
+ "false_claims": 5,
+ "false_caught": 5,
+ "wrong_verdicts": 0,
+ "no_verdict": 0
+}

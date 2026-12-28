@@ -35,7 +35,7 @@ const HINDI = {
   '“No added sugar”? Check the back.': '“No added sugar”? पीछे देखें।', 'S Twin scans both sides and checks every claim.': 'S Twin दोनों तरफ़ स्कैन करके हर दावा जाँचता है।', '21 g protein': '21 g प्रोटीन', 'No added sugar': 'No added sugar',
   'Photograph the back of the strip to see the government price for the same drug, strength and form.': 'पत्ते के पीछे की फ़ोटो लें और उसी दवा, मात्रा और रूप का सरकारी दाम देखें।',
   'Photograph a printed prescription to find repeated drugs and set reminders.': 'छपे हुए पर्चे की फ़ोटो लें, दोहराई गई दवाएँ पकड़ें और रिमाइंडर लगाएँ।',
-  'Photograph both sides to check every claim and see what the protein really costs.': 'दोनों तरफ़ की फ़ोटो लें, हर दावा जाँचें और प्रोटीन की असली क़ीमत देखें।',
+  'Biscuits, drinks, namkeen or protein: photograph both sides to check claims like “No Maida” and “No Added Sugar”.': 'बिस्किट, ड्रिंक, नमकीन या प्रोटीन: दोनों तरफ़ की फ़ोटो लें और “No Maida” या “No Added Sugar” जैसे दावे जाँचें।',
   'Or try a sample strip': 'या नमूना पत्ता आज़माएँ', 'Or try a sample prescription': 'या नमूना पर्चा आज़माएँ', 'Or try a sample pack': 'या नमूना पैक आज़माएँ',
   'Patram runs on a shared GPU, so this can take up to a minute.': 'Patram साझा GPU पर चलता है, इसलिए इसमें एक मिनट तक लग सकता है।', 'Did you know?': 'क्या आप जानते हैं?', 'The connection was lost. Try the photo again.': 'कनेक्शन टूट गया। फ़ोटो फिर से आज़माएँ।',
   'Government stores sell medicines about 50% to 80% cheaper than branded ones.': 'सरकारी जन औषधि केंद्रों पर दवाएँ ब्रांडेड दवाओं से लगभग 50% से 80% सस्ती मिलती हैं।',

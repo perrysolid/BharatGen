@@ -35,7 +35,7 @@ In our Hugging Face Space, full-size Patram reads a strip in about 9 GPU seconds
 |---|---|
 | 12 printed prescriptions, made up | 30 of 34 usable medicines accepted, all right; 8 of 8 unusable lines refused |
 | 12 prescriptions in handwriting-style fonts, phone-photo look | 33 of 36 accepted, all right; 6 of 6 refused |
-| 12 food packs, front against back, 45 claims, made up | 35 of 35 true claims confirmed, 10 of 10 false ones caught |
+| 16 food packs (12 protein, 4 everyday), front against back, 57 claims, made up | 42 of 42 true claims confirmed, 15 of 15 false ones caught |
 | 156 names handwritten by doctors (public benchmark) | right salt among the three choices 145 times (121 before training), right name 140 (109 before) |
 | 95 CORD v2 receipts, 4-bit (public benchmark) | cross-checking cuts wrong totals from 6 to 1, and right ones from 88 to 61 |
 | Attack tests | 31,156 altered or real medicines, 0 wrong matches; one of three readings corrupted, 0 of 685 accepted |

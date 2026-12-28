@@ -456,9 +456,9 @@ $('#bagform').onsubmit = e => {
 const EXAMPLES = {
   medicine: ['#result', 'Amlong 5', () => post('/api/medicine', { text: 'Amlong 5' }, false), d => drawMedicine(d)],
   bag: ['#bagresult', 'a word written by a real doctor', () => post('/api/word', { id: status.words[0] }, false), d => { drawWord(d, `/api/example/${status.words[0]}`); $('#bagresult .choices button').click(); }],
-  food: ['#foodresult', 'a sample pack', () => post('/api/pack', { id: 'fd09.jpg' }, false), d => {
+  food: ['#foodresult', 'a sample pack', () => post('/api/pack', { id: 'ev01.jpg' }, false), d => {
     const mine = sides;
-    sides = { front: '/api/example/front-fd09.jpg', back: '/api/example/back-fd09.jpg' };
+    sides = { front: '/api/example/front-ev01.jpg', back: '/api/example/back-ev01.jpg' };
     drawPack(d.back, d.claims);
     sides = mine;
     $('#foodresult > .hint').remove();
@@ -509,7 +509,7 @@ async function example(tab) {
       sample = true;
       back = d.back; front = d.front; sides = { front: `/api/example/front-${id}`, back: `/api/example/back-${id}` };
       fillFood(d.back);
-      $('#foodform').elements.product.value = `Sample protein ${n + 1}`;
+      $('#foodform').elements.product.value = ['Atta Biscuits', 'Mango Drink', 'Besan Sev', 'Ragi Cookies'][id.startsWith('ev') ? id[3] - 1 : -1] || `Sample protein ${id.slice(2, 4) * 1}`;
       drawPack(d.back, d.claims);
     }, 'Reading') }, el('img', { src: `/api/example/front-${id}`, alt: `Made-up pack ${n + 1}`, loading: 'lazy' }))));
   }
