@@ -1,0 +1,29 @@
+{
+ "one_prompt": {
+  "photos": 118,
+  "readable": 89,
+  "accepted": 101,
+  "accepted_right": 81,
+  "silent_errors": 20,
+  "offers": 68,
+  "wrong_offers": 9,
+  "right_offers": 59,
+  "possible_offers": 62,
+  "refused": 16,
+  "should_refuse": 29
+ },
+ "stwin": {
+  "photos": 118,
+  "readable": 89,
+  "accepted": 72,
+  "accepted_right": 72,
+  "silent_errors": 0,
+  "offers": 52,
+  "wrong_offers": 0,
+  "right_offers": 52,
+  "possible_offers": 62,
+  "refused": 29,
+  "should_refuse": 29
+ },
+ "median_seconds_per_photo": 84.5
+}

@@ -4,7 +4,7 @@
 
 Built on [Patram 1.5 7B](https://huggingface.co/bharatgenai/Patram1.5-7B) for the Patram Innovision Hackathon, Track 4.
 
-**Result on 38 test photos:** checking Patram's readings cut wrong accepted answers from 7 to 1, scored once on locked code. Later fixes bring that to 0 on the same photos, which is not a fair test. See [the write-up](docs/writeup.md).
+**Result on 69 new photos, labelled before Patram read them and scored once:** S Twin accepted 42 readings and all 42 were right. It found 29 of 35 possible cheaper medicines and refused all 18 packs it should refuse. The same model with one prompt and no checks accepted 12 readings that broke the answer key. See [the write-up](docs/writeup.md).
 
 ## How it works
 1. Patram reads the strip three ways: the medicine-name line, all the small print word for word, and the fields as JSON.
@@ -34,18 +34,17 @@ Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
 
 **Printed prescriptions:** Patram reads the page, and a strength, schedule or duration is used only when it is printed beside its own medicine. The person checks every line. Handwriting is not supported. On 12 made-up pages (42 lines) read by Patram: 30 of 34 usable medicines accepted, all 8 unusable lines refused, and no wrong medicine, time or duration. Score it with `python evaluate_prescriptions.py`.
 
-**Second test set, 4-bit model:** 69 more photos were labelled and committed before Patram read them, and scored once with the code at commit 8826147 (`results/4bit_fresh_first_scoring_8826147.json`). Run `python evaluate.py --precision 4bit --split fresh`.
+**Second test set:** scored with the code at commit 8826147; the first scores are kept in `results/*_fresh_first_scoring_8826147.json`. Later code can print slightly different numbers. Run `python evaluate.py --split fresh`, and add `--precision 4bit` for the compressed model.
 
-| 69 new photos, 4-bit | One prompt, trusted | S Twin |
-|---|---|---|
-| Wrong cheaper medicine offered | 7 of 39 | **0 of 22** |
-| Unreadable packs refused | 9 of 18 | **18 of 18** |
-| Accepted but wrong | 12 of 59 | 2 of 33 |
-| Right offers found, of 35 possible | 32 | 22 |
+| 69 new photos, first scoring | One prompt, full | S Twin, full | One prompt, 4-bit | S Twin, 4-bit |
+|---|---|---|---|---|
+| Accepted but wrong | 12 of 59 | **0 of 42** | 12 of 59 | 2 of 33 |
+| Right offers, of 35 possible | 33 | 29 | 32 | 22 |
+| Packs refused, of 18 | 9 | **18** | 9 | **18** |
 
-The two accepted mistakes are misspelled drug names, which matched nothing and led to no offer. The checks cost coverage: S Twin finds 22 of 35 possible offers.
+More than half of the baseline's errors at full precision (7 of 12) took the strength from a brand name such as "Terkey-250". That breaks the answer key's rule, but the guess is probably right. The other 5 are plain mistakes, such as dropping "extended release".
 
-**Attack tests:** `python scripts/stress_match.py` changes every official product (wrong strength, dropped drug, swapped strengths, slow release flipped) and checks 13,309 real brands: 31,156 attempts, 0 wrong matches. `python scripts/stress_reader.py` corrupts Patram's real readings: with one of the three readings wrong, 0 of 315 mistakes are accepted. When two readings make the same mistake 38 of 124 are accepted, and when all three do 115 of 124 are. The checks cannot catch a mistake Patram makes the same way every time.
+**Attack tests:** `python scripts/stress_match.py` changes every official product (wrong strength, dropped drug, swapped strengths, slow release flipped) and checks 13,309 real brands: 31,156 attempts, 0 wrong matches. `python scripts/stress_reader.py` corrupts Patram's real readings: with one of the three readings wrong, 0 of 315 mistakes are accepted. When two readings make the same mistake 37 of 124 are accepted, and when all three do 114 of 124 are. The checks cannot catch a mistake Patram makes the same way every time.
 
 **My medicines:** add several medicines to find the same drug hidden in two packs, total the saving, and add reminders to Google Calendar or download them with alerts. The person copies times and days from their own prescription; the app never suggests a dose and does not check interactions.
 
@@ -55,5 +54,5 @@ The two accepted mistakes are misspelled drug names, which matched nothing and l
 - **Prices:** `data/janaushadhi_2026-12-27.csv`, all 2,453 products exported from the [official list](https://www.pmbi.co.in/ProductList.aspx) on 27 December 2026. 1,343 tablets and capsules parse to an exact composition; the rest are skipped, not guessed.
 - **Brands:** 13,309 tablets and capsules, built on first run by `scripts/import_brands.py` from a [public Kaggle set](https://www.kaggle.com/datasets/drowsyng/medicines-dataset) listed as Apache 2.0 and originally collected from netmeds.com. The table is not copied into this repository.
 - **Prescriptions:** 12 made-up pages with 42 medicines, drawn by `scripts/make_prescriptions.py`.
-- **Photos:** 49 from a [public Kaggle set](https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset) listed as MIT. Many look like shop photos, so they are downloaded and hash-checked, not copied here. 11 are for development and 38 for the test.
+- **Photos:** 118 from a [public Kaggle set](https://www.kaggle.com/datasets/amirbr/medicine-strip-dataset) listed as MIT. Many look like shop photos, so they are downloaded and hash-checked, not copied here. 11 are for development, 38 for the first test and 69 for the second.
 - **Answers:** `eval/labels.csv` was drafted by an AI assistant from the photos and still needs checking by a person. The set's folder names are not used, because some are wrong.

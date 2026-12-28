@@ -3,48 +3,54 @@
 Track 4, Built for Bharat. **Draft: items marked PENDING are not finished.**
 
 ## Problem
-A brand-name strip and a Jan Aushadhi generic can hold the same drug at very different prices. The proof is printed on the strip, but in small technical words: salt, strength, release type. A patient cannot easily tell a true match from a near miss, and a near miss can harm. S Twin reads the strip and answers only when it can show why.
+A brand-name strip and a Jan Aushadhi generic can hold the same drug at very different prices. The proof is printed on the strip, but in small technical words: salt, strength, release type. A near miss can harm. S Twin reads the strip and answers only when it can show why.
 
 ## Approach
 1. **Patram 1.5 reads the photo three ways:** the medicine-name line, all the small print word for word, and the fields as JSON with null for anything not printed.
-2. **Code cross-checks the readings.** A drug name or strength must also appear in the word-for-word text and must not contradict the name line. A strength that appears only inside a brand name is refused. Patram's own confidence is not used.
-3. **An exact matcher searches the official list** of 2,453 Jan Aushadhi products, of which 1,343 tablets and capsules parse to an exact composition. There is no fuzzy matching.
-4. **Four answers:** same, ask your doctor, no match, or not sure enough to answer. Medicines where small changes matter, such as warfarin, always go to a doctor.
+2. **Code cross-checks the readings.** Drug, strength, release type and form must agree with the word-for-word text and the name line. A strength that appears only inside a brand name is refused. Patram's own confidence is not used.
+3. **An exact matcher searches the official list:** 2,453 Jan Aushadhi products, of which 1,343 tablets and capsules parse to an exact composition. There is no fuzzy matching.
+4. **Four answers:** same, ask your doctor, no match, or not sure. Medicines where small changes matter, such as warfarin, always go to a doctor.
 
-The app also checks a list of medicines for the same drug in two packs, makes calendar reminders from times the person enters, and compares protein packs by the price of 25 g of protein after checking that the label agrees with itself.
+The app also lists cheaper brands with links to shops, finds the same drug hidden in two packs, reads printed prescriptions into calendar reminders that the person checks, and compares protein packs by the price of 25 g of protein.
+
+We did not fine-tune Patram. The errors we saw could be caught by checks, and we had too few labelled photos to train on without weakening the test.
 
 ## Evaluation
-- **Test set:** 49 public photos of real packs. 11 were used for development and 38 kept for the test. 11 of the 49 should be refused.
-- **Main measure:** silent errors, meaning a wrong composition that the app accepted.
-- **Baseline:** the same Patram model with one prompt and every answer trusted.
-- **Re-run it:** `python evaluate.py` scores saved readings without a GPU; `--live bf16` reads every photo again.
+The baseline is the same Patram model with one prompt and every answer trusted. The main measure is silent errors: a wrong composition that the app accepted. All photos are public. The 69 photos were labelled and committed to GitHub before Patram read them, then scored once on locked code (commit `8826147`).
 
-**38 test photos, full precision, scored once on code locked beforehand (commit `1da81d0`):**
+| 69 new photos, first scoring | One prompt, full | S Twin, full | One prompt, 4-bit | S Twin, 4-bit |
+|---|---|---|---|---|
+| Compositions accepted | 59 | 42 | 59 | 33 |
+| Accepted but wrong (silent errors) | 12 | **0** | 12 | **2** |
+| Correct twins offered, of 35 possible | 33 | 29 | 32 | 22 |
+| Packs refused, of 18 that should be | 9 | **18** | 9 | **18** |
+| Median seconds a photo (two T4 GPUs) | not timed alone | 84 | not timed alone | 38 |
+| Photos a minute | | 0.6 | | 1.4 |
+| GPU cost per 1,000 photos | | $19 | | $8 |
 
-| | One prompt, trusted | S Twin |
-|---|---|---|
-| Compositions accepted | 32 | 23 |
-| Accepted but wrong (silent errors) | **7** | **1** |
-| Correct twins offered, of 18 possible | 17 | 14 |
-| Wrong offers | 2 | 1 |
-| Unreadable photos refused, of 9 | 6 | 8 |
+**Reading the baseline fairly:** 7 of its 12 errors at full precision took the strength from a brand name, such as "Terkey-250". That breaks our rule, but the guess is probably right. The other 5 are plain mistakes: slow release dropped three times, an animal medicine read as a tablet, and one of two different strengths chosen.
 
-Median time was 84 s a photo on two T4 GPUs, for three questions. 4-bit: PENDING.
+**First test, 38 other photos, full precision (commit `1da81d0`):** silent errors fell from 7 to 1, and twins offered from 17 to 14 of 18. One of its 15 offers was wrong: dabigatran shown as "same" when it should have said "ask your doctor". We added checks after seeing these errors. Later code gives 0 silent errors on all 118 photos at full precision, but that is not a fair test, because we had seen them.
 
-**What went wrong.** On one box, Patram copied metformin's 500 mg onto linagliptin in two readings, so the cross-check agreed with itself. No twin was offered for it. The one wrong offer was the right medicine, dabigatran, shown as "same" when it should have said "ask your doctor".
+**4-bit** is about twice as fast and finds fewer twins. Its 2 errors were misspelled drug names, which matched nothing. The app now refuses names that are not on its lists.
 
-**After seeing these errors** we added a check for each. The same photos now give 22 accepted, 0 silent errors, 14 twins and 9 of 9 refusals. `evaluate.py` prints these later numbers. They are not a fair test, because we had seen the photos; the table above is.
+**Printed prescriptions:** on 12 made-up pages, 30 of 34 usable lines were accepted, all 8 unusable lines were refused, and no medicine, time or duration was wrong.
 
-**The cost of caution:** 4 real twins were missed. In most, Patram's word-for-word reading came back empty, repeated the brand name or skipped a strength, so the code had nothing to confirm the answer with.
+**Attack tests:** 31,156 altered or real medicines gave no wrong match. With one of Patram's three readings corrupted, 0 of 315 mistakes were accepted. With all three corrupted the same way, 114 of 124 were.
 
-Public benchmark: PENDING.
+**Public benchmark:** PENDING (CORD v2 receipts).
+
+Cost uses average time and Google Cloud's listed $0.35 an hour for each T4, December 2026, without the computer around it.
+
+Re-run: `python evaluate.py --split fresh` scores saved readings without a GPU; add `--live bf16` to read the photos again.
 
 ## Limits
 - The photos are clear pack shots found online, not phone photos taken at home.
 - The answer key was drafted by an AI assistant. PENDING: check by a person.
-- Only tablets and capsules are covered. The list shows official prices, not stock at a nearby store.
-- The protein mode has been tested on numbers, not yet on label photos.
-- S Twin compares what is printed. It cannot show that two products work equally well, or that a pack contains what it claims.
+- The checks cannot catch a mistake that Patram makes the same way every time.
+- Handwritten prescriptions are not supported. The prescription pages are clean and made up.
+- Brand prices are from March 2025. The protein mode has not been tested on label photos.
+- S Twin compares what is printed. It cannot show that two products work equally well.
 
 ## Next steps
 Phone photos from real homes, a pharmacist's review of the matching rules, and Indian-language output.
