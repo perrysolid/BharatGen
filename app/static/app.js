@@ -159,7 +159,7 @@ function drawWord(d, url) {
     answer.replaceChildren(el('h3', { textContent: `The salt in ${c.name} is ${c.salt}` }), ...(c.products.length ? [
       el('p', { textContent: 'The government list has it in these strengths. Choose the one on the paper.' }),
       ...c.products.map(p => el('button', { type: 'button', className: 'offer', onclick: () => { go('medicine'); $('#medform').elements.text.value = p.name; $('#typed').open = true; $('#medform').requestSubmit(); } },
-        el('span', { textContent: p.name }), el('b', { textContent: rupees(p.mrp) }), el('small', { textContent: `Pack of ${p.pack.replace("'s", '')}` })))]
+        el('span', { textContent: p.name }), el('b', { textContent: rupees(p.mrp) }), el('small', { textContent: `Pack of ${p.pack.replace("'s", '')}` }))), stores(c.products.length === 1 && c.products[0])]
       : [el('p', { textContent: 'The government list has no price for this salt on its own.' })]));
   };
   $('#bagresult').replaceChildren(el('img', { className: 'word', src: url, alt: 'A medicine name written by a doctor' }), el('h2', { textContent: `Patram reads “${d.read}”` }),
@@ -204,6 +204,12 @@ function speaker(box) {
 
 const out = (text, url) => el('a', { className: 'button', href: url, target: '_blank', rel: 'noopener', textContent: text });
 
+// Where to get the government price: the name to ask for, a map of nearby stores (the map asks for location, not us), and the official list.
+const stores = twin => el('div', { className: 'stores' }, el('h3', { textContent: 'Get it at a Jan Aushadhi store' }),
+  twin && el('p', {}, el('span', { textContent: 'Ask for' }), ' ', el('b', { textContent: twin.name }), twin.code ? ` (${twin.code})` : ''),
+  el('p', { className: 'shops' }, out('Stores near me', 'https://www.google.com/maps/search/?api=1&query=Jan+Aushadhi+Kendra+near+me'), out('Official store list', 'https://janaushadhi.gov.in/near-by-kendra')),
+  el('p', { className: 'hint', textContent: 'Call the store first to check that it is in stock.' }));
+
 function drawChoices(d) {
   $('#result').className = '';
   $('#result').replaceChildren(el('h2', { textContent: 'Which one is it?' }), el('p', { textContent: 'Pick the exact name printed on your pack.' }),
@@ -241,7 +247,7 @@ function drawMedicine(d, photo) {
     box.append(el('p', { textContent: 'S Twin gives no answer when its readings of the strip do not agree. Photograph the printed side in good light, or type the details.' }), list(d.problems));
   } else if (d.decision !== 'SAME') box.append(el('div', { className: 'answer' }, list(d.reasons)));
 
-  if (d.decision === 'SAME') box.append(prices(d));
+  if (d.decision === 'SAME') box.append(prices(d), stores(d.twin));
   if (d.shops && d.decision !== 'UNREAD') box.append(buying(d));
   if (d.decision === 'SAME' && d.your_unit_price && d.twin.unit_price < d.your_unit_price) {
     const n = Math.floor(d.mrp / d.twin.unit_price + 1e-9);

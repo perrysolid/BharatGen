@@ -55,7 +55,7 @@ python app/server.py --patram bf16                    # photos, on a GPU
 ```
 Then open http://127.0.0.1:8200. Photos are read in memory and never stored.
 
-**Other brands and shops:** type or scan a brand to see others with the same composition, with their March 2025 MRPs, and open four online pharmacies for today's price.
+**Other brands and shops:** type or scan a brand to see others with the same composition, with their March 2025 MRPs, and open four online pharmacies for today's price. When there is a government twin, the app shows the exact name to ask for and opens a map of nearby Jan Aushadhi stores.
 
 **Printed prescriptions:** Patram reads the page, and a strength, schedule or duration is used only when it is printed beside its own medicine. The person checks every line. On 12 made-up pages, 30 of 34 usable medicines were accepted, all right, and all 8 unusable lines were refused (`python evaluate_prescriptions.py`). On 12 harder pages, in handwriting-style fonts with a phone-photo look, 33 of 36 were accepted, all right, and all 6 unusable lines were refused (`--hard`).
 

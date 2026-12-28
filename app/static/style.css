@@ -167,3 +167,4 @@ img.word { height: 9rem; max-width: 100%; object-fit: contain; background: #fff;
 .versus { margin-top: 1.6rem; max-width: 46rem; } .versus p:not(.hint) { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .2rem 1rem; max-width: none; margin: 0 0 .9rem; }
 .versus span { grid-column: 1 / -1; font-size: 1.15rem; } .versus i { height: 1.4rem; min-width: 4px; background: var(--rx); border-radius: 0 4px 4px 0; } .versus b { font-size: 1.7rem; font-weight: 800; font-stretch: 78%; color: var(--ink); }
 .versus .ours { grid-template-columns: 4px auto 1fr !important; } .versus .ours i { background: var(--leaf); } .versus .ours b { color: var(--leaf); }
+.stores { margin: 0 0 1.6rem; padding: 1rem 1.2rem; border-radius: .6rem; background: #e0f2e6; } .stores h3 { color: var(--leaf); } .stores p { margin: 0 0 .5rem; } .stores .hint { margin: 0; }
