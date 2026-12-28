@@ -2,6 +2,7 @@
 
   python evaluate_prescriptions.py                 score the saved Patram readings (no GPU)
   python evaluate_prescriptions.py --live bf16     read the pages again with Patram, then score (GPU)
+  python evaluate_prescriptions.py --hard          the harder set: handwriting-style fonts, phone-photo look
 """
 import argparse
 import json
@@ -11,7 +12,6 @@ from stwin import brands, match, prescription
 from stwin.reader import Patram, save_json
 
 HERE = Path(__file__).parent
-PAGES = HERE / "eval" / "prescriptions"
 
 
 def meaning(text, table):
@@ -23,9 +23,12 @@ def meaning(text, table):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--live", choices=["bf16", "8bit", "4bit"])
+    a.add_argument("--hard", action="store_true")
     o = a.parse_args()
+    kind = "prescriptions_hard" if o.hard else "prescriptions"
+    PAGES = HERE / "eval" / kind
     truth = json.loads((PAGES / "truth.json").read_text())
-    store = HERE / "eval" / "readings" / f"prescriptions_{o.live or 'bf16'}{'_live' if o.live else ''}.json"
+    store = HERE / "eval" / "readings" / f"{kind}_{o.live or 'bf16'}{'_live' if o.live else ''}.json"
     raw = json.loads(store.read_text()) if store.exists() else {}
     if o.live:
         todo = [p for p in truth if p not in raw]
@@ -62,10 +65,10 @@ def main():
                     n[f"{part}_right" if value == x[part] else f"{part}_wrong"] += 1
                     if value != x[part]:
                         print("  WRONG", part, page, x, value)
-    print(f"{len(truth)} made-up printed prescriptions")
+    print(f"{len(truth)} made-up prescriptions, {'handwriting-style fonts, phone-photo look' if o.hard else 'printed'}")
     for k, v in n.items():
         print(f"  {k.replace('_', ' '):24} {v}")
-    save_json(HERE / "results" / f"prescriptions_{o.live or 'bf16'}.json", n)
+    save_json(HERE / "results" / f"{kind}_{o.live or 'bf16'}.json", n)
 
 
 if __name__ == "__main__":

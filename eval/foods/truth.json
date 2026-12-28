@@ -1,0 +1,170 @@
+{
+ "fd01.jpg": {
+  "conflict": null,
+  "values": {
+   "protein_g_per_100g": 80,
+   "protein_g_per_serving": 24.0,
+   "serving_size_g": 30,
+   "servings_per_pack": 33,
+   "energy_kcal_per_100g": 397,
+   "carbohydrate_g_per_100g": 8,
+   "fat_g_per_100g": 5,
+   "net_weight_g": 990,
+   "mrp_rupees": 1899
+  }
+ },
+ "fd02.jpg": {
+  "conflict": null,
+  "values": {
+   "protein_g_per_100g": 90,
+   "protein_g_per_serving": 27.0,
+   "serving_size_g": 30,
+   "servings_per_pack": 30,
+   "energy_kcal_per_100g": 377,
+   "carbohydrate_g_per_100g": 2,
+   "fat_g_per_100g": 1,
+   "net_weight_g": 900,
+   "mrp_rupees": 1549
+  }
+ },
+ "fd03.jpg": {
+  "conflict": null,
+  "values": {
+   "protein_g_per_100g": 52,
+   "protein_g_per_serving": 13.0,
+   "serving_size_g": 25,
+   "servings_per_pack": 20,
+   "energy_kcal_per_100g": 349,
+   "carbohydrate_g_per_100g": 33,
+   "fat_g_per_100g": 1,
+   "net_weight_g": 500,
+   "mrp_rupees": 1499
+  }
+ },
+ "fd04.jpg": {
+  "conflict": null,
+  "values": {
+   "protein_g_per_100g": 25,
+   "protein_g_per_serving": 8.0,
+   "serving_size_g": 32,
+   "servings_per_pack": 15,
+   "energy_kcal_per_100g": 612,
+   "carbohydrate_g_per_100g": 20,
+   "fat_g_per_100g": 48,
+   "net_weight_g": 480,
+   "mrp_rupees": 2149
+  }
+ },
+ "fd05.jpg": {
+  "conflict": null,
+  "values": {
+   "protein_g_per_100g": 78,
+   "protein_g_per_serving": 27.3,
+   "serving_size_g": 35,
+   "servings_per_pack": 28,
+   "energy_kcal_per_100g": 399,
+   "carbohydrate_g_per_100g": 6,
+   "fat_g_per_100g": 7,
+   "net_weight_g": 980,
+   "mrp_rupees": 3849
+  }
+ },
+ "fd06.jpg": {
+  "conflict": null,
+  "values": {
+   "protein_g_per_100g": 82,
+   "protein_g_per_serving": 24.6,
+   "serving_size_g": 30,
+   "servings_per_pack": 16,
+   "energy_kcal_per_100g": 398,
+   "carbohydrate_g_per_100g": 4,
+   "fat_g_per_100g": 6,
+   "net_weight_g": 480,
+   "mrp_rupees": 1799
+  }
+ },
+ "fd07.jpg": {
+  "conflict": null,
+  "values": {
+   "protein_g_per_100g": 85,
+   "protein_g_per_serving": 25.5,
+   "serving_size_g": 30,
+   "servings_per_pack": 33,
+   "energy_kcal_per_100g": 387,
+   "carbohydrate_g_per_100g": 5,
+   "fat_g_per_100g": 3,
+   "net_weight_g": 990,
+   "mrp_rupees": 3849
+  }
+ },
+ "fd08.jpg": {
+  "conflict": null,
+  "values": {
+   "protein_g_per_100g": 75,
+   "protein_g_per_serving": 24.8,
+   "serving_size_g": 33,
+   "servings_per_pack": 30,
+   "energy_kcal_per_100g": 394,
+   "carbohydrate_g_per_100g": 10,
+   "fat_g_per_100g": 6,
+   "net_weight_g": 990,
+   "mrp_rupees": 3499
+  }
+ },
+ "fd09.jpg": {
+  "conflict": "serving",
+  "values": {
+   "protein_g_per_100g": 70,
+   "protein_g_per_serving": 27.0,
+   "serving_size_g": 30,
+   "servings_per_pack": 33,
+   "energy_kcal_per_100g": 394,
+   "carbohydrate_g_per_100g": 15,
+   "fat_g_per_100g": 6,
+   "net_weight_g": 990,
+   "mrp_rupees": 2049
+  }
+ },
+ "fd10.jpg": {
+  "conflict": "weight",
+  "values": {
+   "protein_g_per_100g": 80,
+   "protein_g_per_serving": 24.0,
+   "serving_size_g": 30,
+   "servings_per_pack": 33,
+   "energy_kcal_per_100g": 389,
+   "carbohydrate_g_per_100g": 6,
+   "fat_g_per_100g": 5,
+   "net_weight_g": 1390,
+   "mrp_rupees": 3449
+  }
+ },
+ "fd11.jpg": {
+  "conflict": "energy",
+  "values": {
+   "protein_g_per_100g": 76,
+   "protein_g_per_serving": 24.3,
+   "serving_size_g": 32,
+   "servings_per_pack": 31,
+   "energy_kcal_per_100g": 564,
+   "carbohydrate_g_per_100g": 9,
+   "fat_g_per_100g": 6,
+   "net_weight_g": 992,
+   "mrp_rupees": 1499
+  }
+ },
+ "fd12.jpg": {
+  "conflict": "serving",
+  "values": {
+   "protein_g_per_100g": 60,
+   "protein_g_per_serving": 30.0,
+   "serving_size_g": 40,
+   "servings_per_pack": 25,
+   "energy_kcal_per_100g": 385,
+   "carbohydrate_g_per_100g": 25,
+   "fat_g_per_100g": 5,
+   "net_weight_g": 1000,
+   "mrp_rupees": 2749
+  }
+ }
+}

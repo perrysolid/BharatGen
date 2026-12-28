@@ -9,7 +9,7 @@ from pathlib import Path
 
 from stwin.composition import Unparsed, parse
 from stwin.match import Result, find, load
-from stwin.reader import MODEL, Patram, fields_to_composition, first_json, judge, save_json
+from stwin.reader import MODEL, Patram, fields_to_composition, first_json, judge, prepare, save_json
 
 HERE = Path(__file__).parent
 IMAGES = HERE / "eval" / "images"
@@ -35,14 +35,23 @@ def fetch(rows):
             raise SystemExit(f"{r['file']} differs from the labelled photo")
 
 
-def read_live(rows, precision, store):
+def phone_rows(rows):
+    """Every second photo of the second test set, for the harder phone-photo run."""
+    return [r for r in rows if r["split"] == "fresh"][::2]
+
+
+def read_live(rows, precision, store, phone=False):
     fetch(rows)
     done = json.loads(store.read_text()) if store.exists() else {}
     todo = [r for r in rows if r["id"] not in done]
     if todo:
         patram = Patram(precision)
         for n, r in enumerate(todo, 1):
-            done[r["id"]] = patram.read(IMAGES / r["file"])
+            photo = IMAGES / r["file"]
+            if phone:
+                from scripts.phone_look import phone_look
+                photo = phone_look(prepare(photo), int(r["id"][1:]))
+            done[r["id"]] = patram.read(photo)
             save_json(store, done)
             print(f"{n}/{len(todo)} {r['id']} {sum(done[r['id']]['seconds'].values()):.1f}s", flush=True)
     return done
@@ -116,12 +125,14 @@ def main():
     a.add_argument("--split", choices=["dev", "test", "fresh", "all"], default="test",
                    help="fresh is the second test set, labelled before Patram read it")
     a.add_argument("--read-only", action="store_true", help="with --live: save readings without showing any score")
+    a.add_argument("--phone", action="store_true", help="35 photos of the second test set, tilted, shaded, blurred and with glare")
     o = a.parse_args()
     precision = o.live or o.precision
-    rows = labels(o.split)
-    store = HERE / "eval" / "readings" / f"{precision}{'_live' if o.live else ''}.json"
+    rows = phone_rows(labels("all")) if o.phone else labels(o.split)
+    tag = f"{precision}_phone" if o.phone else precision
+    store = HERE / "eval" / "readings" / f"{tag}{'_live' if o.live else ''}.json"
     if o.live:
-        readings = read_live(rows, precision, store)
+        readings = read_live(rows, precision, store, o.phone)
         if o.read_only:
             return print(f"Saved {len(readings)} readings to {store}")
     elif store.exists():
@@ -132,13 +143,13 @@ def main():
     if missing:
         raise SystemExit(f"Readings are missing for {missing}")
     products, _ = load()
-    print(f"Model {MODEL}, {precision}. {o.split} split: {len(rows)} photos. Price list: {len(products)} matchable products.")
+    print(f"Model {MODEL}, {precision}. {'Phone-look' if o.phone else o.split} split: {len(rows)} photos. Price list: {len(products)} matchable products.")
     out = {"one_prompt": score("Patram, one prompt, everything trusted (baseline)", rows, readings, one_prompt, products),
            "stwin": score("S Twin: three readings, checked by code", rows, readings, stwin, products)}
     secs = sorted(sum(readings[r["id"]]["seconds"].values()) for r in rows)
     out["median_seconds_per_photo"] = secs[len(secs) // 2]
     print(f"\nMedian time per photo {out['median_seconds_per_photo']:.1f} s, {60 / out['median_seconds_per_photo']:.1f} photos a minute")
-    save_json(HERE / "results" / f"{precision}_{o.split}.json", out)
+    save_json(HERE / "results" / f"{tag}.json" if o.phone else HERE / "results" / f"{precision}_{o.split}.json", out)
 
 
 if __name__ == "__main__":

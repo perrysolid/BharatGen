@@ -1,0 +1,369 @@
+{
+ "hx01.jpg": [
+  {
+   "name": "Telmisartan",
+   "means": "Telmisartan 40 mg tablet",
+   "times": [
+    "20:00"
+   ],
+   "days": 30
+  },
+  {
+   "name": "Atorvastatin",
+   "means": "Atorvastatin 10 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": null
+  },
+  {
+   "name": "Azithromycin",
+   "means": "Azithromycin 500 mg tablet",
+   "times": [
+    "08:00",
+    "20:00"
+   ],
+   "days": null
+  }
+ ],
+ "hx02.jpg": [
+  {
+   "name": "Glimepiride",
+   "means": "Glimepiride 2 mg tablet",
+   "times": [],
+   "days": 10
+  },
+  {
+   "name": "Pantocid",
+   "means": "Pantoprazole 40 mg tablet",
+   "times": [
+    "08:00",
+    "20:00"
+   ],
+   "days": null
+  },
+  {
+   "name": "Cetirizine",
+   "means": "Cetirizine 10 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 5
+  },
+  {
+   "name": "Telmisartan",
+   "means": "Telmisartan 40 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 14
+  }
+ ],
+ "hx03.jpg": [
+  {
+   "name": "Dolo",
+   "means": "Paracetamol 650 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 5
+  },
+  {
+   "name": "Amlodipine",
+   "means": "Amlodipine 5 mg tablet",
+   "times": [],
+   "days": 30
+  },
+  {
+   "name": "Fluconazole",
+   "means": "Fluconazole 150 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 5
+  }
+ ],
+ "hx04.jpg": [
+  {
+   "name": "Atorvastatin",
+   "means": "Atorvastatin 10 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": null
+  },
+  {
+   "name": "Fluconazole",
+   "means": "Fluconazole 150 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 14
+  },
+  {
+   "name": "Cetirizine",
+   "means": "Cetirizine 10 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Quixolar",
+   "means": null,
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": null
+  }
+ ],
+ "hx05.jpg": [
+  {
+   "name": "Losartan",
+   "means": "Losartan 50 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 5
+  },
+  {
+   "name": "Telmisartan",
+   "means": "Telmisartan 40 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 14
+  },
+  {
+   "name": "Fluconazole",
+   "means": "Fluconazole 150 mg tablet",
+   "times": [],
+   "days": 5
+  }
+ ],
+ "hx06.jpg": [
+  {
+   "name": "Pantocid",
+   "means": "Pantoprazole 40 mg tablet",
+   "times": [
+    "08:00",
+    "20:00"
+   ],
+   "days": 14
+  },
+  {
+   "name": "Fluconazole",
+   "means": "Fluconazole 150 mg tablet",
+   "times": [],
+   "days": 30
+  },
+  {
+   "name": "Cetirizine",
+   "means": "Cetirizine 10 mg tablet",
+   "times": [
+    "08:00",
+    "20:00"
+   ],
+   "days": 14
+  },
+  {
+   "name": "Losartan",
+   "means": null,
+   "times": [],
+   "days": 5
+  }
+ ],
+ "hx07.jpg": [
+  {
+   "name": "Glimepiride",
+   "means": "Glimepiride 2 mg tablet",
+   "times": [
+    "20:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Azithromycin",
+   "means": "Azithromycin 500 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 5
+  },
+  {
+   "name": "Fluconazole",
+   "means": "Fluconazole 150 mg tablet",
+   "times": [
+    "20:00"
+   ],
+   "days": 10
+  }
+ ],
+ "hx08.jpg": [
+  {
+   "name": "Cetirizine",
+   "means": "Cetirizine 10 mg tablet",
+   "times": [],
+   "days": 14
+  },
+  {
+   "name": "Losartan",
+   "means": null,
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": null
+  },
+  {
+   "name": "Atorvastatin",
+   "means": "Atorvastatin 10 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Glimepiride",
+   "means": "Glimepiride 2 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": null
+  }
+ ],
+ "hx09.jpg": [
+  {
+   "name": "Fluconazole",
+   "means": "Fluconazole 150 mg tablet",
+   "times": [],
+   "days": 5
+  },
+  {
+   "name": "Cetirizine",
+   "means": "Cetirizine 10 mg tablet",
+   "times": [
+    "20:00"
+   ],
+   "days": 5
+  },
+  {
+   "name": "Dolo",
+   "means": "Paracetamol 650 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 5
+  }
+ ],
+ "hx10.jpg": [
+  {
+   "name": "Quixolar",
+   "means": null,
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 30
+  },
+  {
+   "name": "Cetirizine",
+   "means": "Cetirizine 10 mg tablet",
+   "times": [],
+   "days": 14
+  },
+  {
+   "name": "Azithromycin",
+   "means": "Azithromycin 500 mg tablet",
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 5
+  },
+  {
+   "name": "Telmisartan",
+   "means": "Telmisartan 40 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 30
+  }
+ ],
+ "hx11.jpg": [
+  {
+   "name": "Losartan",
+   "means": "Losartan 50 mg tablet",
+   "times": [],
+   "days": 5
+  },
+  {
+   "name": "Glimepiride",
+   "means": "Glimepiride 2 mg tablet",
+   "times": [],
+   "days": null
+  },
+  {
+   "name": "Quixolar",
+   "means": null,
+   "times": [],
+   "days": 14
+  }
+ ],
+ "hx12.jpg": [
+  {
+   "name": "Amlodipine",
+   "means": "Amlodipine 5 mg tablet",
+   "times": [
+    "08:00"
+   ],
+   "days": 10
+  },
+  {
+   "name": "Atorvastatin",
+   "means": "Atorvastatin 10 mg tablet",
+   "times": [
+    "08:00",
+    "20:00"
+   ],
+   "days": null
+  },
+  {
+   "name": "Fluconazole",
+   "means": "Fluconazole 150 mg tablet",
+   "times": [],
+   "days": 5
+  },
+  {
+   "name": "Losartan",
+   "means": null,
+   "times": [
+    "08:00",
+    "14:00",
+    "20:00"
+   ],
+   "days": 10
+  }
+ ]
+}
