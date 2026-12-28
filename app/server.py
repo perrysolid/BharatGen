@@ -118,6 +118,14 @@ def prescription_out(raw):
     return dict(items=prescription.judge(raw, BRANDS, PRODUCTS), raw=raw)
 
 
+def judged(kind, raw, precision):
+    if kind == "front":
+        return dict(raw=raw)
+    if kind == "medicine":
+        return medicine_from(raw, f"Patram, {precision}")
+    return prescription_out(raw) if kind == "prescription" else {**label_out(food.judge(raw)), "raw": raw}
+
+
 def label_out(x):
     return dict(values=x.values, ingredients=x.ingredients, kinds=list(x.kinds), unread=x.unread, conflicts=x.conflicts,
                 notes=x.notes, protein_percent=x.protein_percent, price_per_25g=x.price_per_25g)
@@ -239,7 +247,7 @@ def make_handler(patram, examples):
             self.send_header("Content-Type", kind)
             self.send_header("Content-Length", str(len(data)))
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' blob:")
+            self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' blob:; connect-src 'self' https://perrysolidd-s-twin.hf.space")
             self.end_headers()
             self.wfile.write(data)
 
@@ -274,6 +282,11 @@ def make_handler(patram, examples):
                     raise BadRequest("Expected a JSON object")
                 if url.path == "/api/medicine":
                     return self.reply(medicine_typed(d))
+                if url.path == "/api/judge":                  # the visitor's browser asked our Space to read the photo
+                    kind, raw = d.get("kind"), d.get("raw")
+                    if kind not in READ or not isinstance(raw, dict) or not all(isinstance(raw.get(k), str) and len(raw[k]) < 20_000 for k in READ[kind][0]):
+                        raise BadRequest("Expected Patram's readings")
+                    return self.reply(judged(kind, raw, "bf16 on Hugging Face"))
                 if url.path == "/api/example":
                     if d.get("id") not in examples.items:
                         raise BadRequest("That example is not available")
@@ -329,9 +342,7 @@ def make_handler(patram, examples):
                         raise BadRequest("Patram is busy or has used its free time for today. Try again in a minute, or type the details.")
                 else:
                     raw = patram.read(io.BytesIO(body), *READ[kind])
-            out = (dict(raw=raw) if kind == "front" else medicine_from(raw, f"Patram, {patram.precision}") if kind == "medicine" else prescription_out(raw) if kind == "prescription"
-                   else {**label_out(food.judge(raw)), "raw": raw})
-            return {**out, "seconds": round(time.perf_counter() - t, 1)}
+            return {**judged(kind, raw, patram.precision), "seconds": round(time.perf_counter() - t, 1)}
 
         def log_message(self, *args):
             pass

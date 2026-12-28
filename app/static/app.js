@@ -18,6 +18,36 @@ async function post(url, body) {
   return d;
 }
 
+// The browser asks our Space itself, so each visitor uses their own free GPU time. If that fails, our server asks instead.
+const SPACE = 'https://perrysolidd-s-twin.hf.space/gradio_api';
+const KINDS = { medicine: 'Medicine strip', prescription: 'Prescription', food: 'Protein or food label', front: 'Front of a food pack' };
+
+async function smaller(file) {                          // also drops the photo's location
+  const im = await createImageBitmap(file), k = Math.min(1, 2000 / Math.max(im.width, im.height));
+  const c = el('canvas', { width: Math.round(im.width * k), height: Math.round(im.height * k) });
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  return new Promise((done, fail) => c.toBlob(b => b ? done(b) : fail(Error('no picture')), 'image/jpeg', .95));
+}
+
+async function askSpace(file, kind) {
+  const form = new FormData();
+  form.append('files', await smaller(file), 'photo.jpg');
+  const [path] = await (await fetch(SPACE + '/upload', { method: 'POST', body: form })).json();
+  const { event_id } = await (await fetch(SPACE + '/call/read', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ data: [{ path, meta: { _type: 'gradio.FileData' } }, KINDS[kind]] }) })).json();
+  const said = await (await fetch(`${SPACE}/call/read/${event_id}`, { signal: AbortSignal.timeout(100000) })).text();
+  const done = said.match(/event: complete\s+data: (.+)/);
+  if (!done) throw Error('The Space could not read it');
+  return JSON.parse(JSON.parse(done[1])[2]);
+}
+
+async function readPhoto(file, kind) {
+  if (!status.away) return post('/api/read?kind=' + kind, file);
+  let raw;
+  try { raw = await askSpace(file, kind); } catch { return post('/api/read?kind=' + kind, file); }
+  return post('/api/judge', { kind, raw });
+}
+
 // Only the newest request may draw, so a slow old photo cannot replace a newer answer.
 async function run(box, job, draw, waiting) {
   const mine = ++turn, start = Date.now();
@@ -250,12 +280,12 @@ $('#medform').onsubmit = e => {
 $('#photo').onchange = e => {
   const f = e.target.files[0];
   e.target.value = '';
-  if (f) run($('#result'), () => post('/api/read?kind=medicine', f), d => drawMedicine(d, URL.createObjectURL(f)), 'Patram is reading the strip.');
+  if (f) run($('#result'), () => readPhoto(f, 'medicine'), d => drawMedicine(d, URL.createObjectURL(f)), 'Patram is reading the strip.');
 };
 $('#rxphoto').onchange = e => {
   const f = e.target.files[0];
   e.target.value = '';
-  if (f) run($('#bagresult'), () => post('/api/read?kind=prescription', f), d => drawPrescription(d, URL.createObjectURL(f)), 'Patram is reading the prescription.');
+  if (f) run($('#bagresult'), () => readPhoto(f, 'prescription'), d => drawPrescription(d, URL.createObjectURL(f)), 'Patram is reading the prescription.');
 };
 const VERDICT = { 'matches': 'yes', 'does not match': 'no', 'cannot tell': 'maybe' };
 let back = null, front = null, sides = {};
@@ -286,7 +316,7 @@ function side(input, kind, take) {
   $(input).onchange = e => {
     const f = e.target.files[0];
     e.target.value = '';
-    if (f) run($('#foodresult'), async () => { const d = await post('/api/read?kind=' + kind, f); return { d, url: URL.createObjectURL(f) }; }, async ({ d, url }) => {
+    if (f) run($('#foodresult'), async () => { const d = await readPhoto(f, kind); return { d, url: URL.createObjectURL(f) }; }, async ({ d, url }) => {
       take(d, url);
       try {
         if (back) drawPack(back, front && await bothSides());
