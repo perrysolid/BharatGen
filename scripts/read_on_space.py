@@ -1,6 +1,6 @@
 """Read a test set with full-size Patram in our Hugging Face Space, instead of on a local GPU. Saves readings, shows no score.
 
-  HF_TOKEN=... python scripts/read_on_space.py phone|prescriptions_hard|foods|foods_front
+  HF_TOKEN=... python scripts/read_on_space.py phone|prescriptions_hard|foods|foods_front|everyday|everyday_front
 """
 import json
 import sys
@@ -20,7 +20,7 @@ if which == "phone":
     fetch(rows)
     jobs = {r["id"]: lambda r=r: phone_look(prepare(IMAGES / r["file"]), int(r["id"][1:])).getvalue() for r in rows}
 else:
-    folder, kind, store = ROOT / "eval" / which, {"foods": "food", "foods_front": "front"}.get(which) or "prescription", f"{which}_bf16"
+    folder, kind, store = ROOT / "eval" / which, {"foods": "food", "foods_front": "front", "everyday": "food", "everyday_front": "front"}.get(which) or "prescription", f"{which}_bf16"
     jobs = {p: (folder / p).read_bytes for p in json.loads((folder / "truth.json").read_text())}
 store = ROOT / "eval" / "readings" / f"{store}.json"
 done = json.loads(store.read_text()) if store.exists() else {}

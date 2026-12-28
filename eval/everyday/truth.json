@@ -1,0 +1,58 @@
+{
+ "ev01.jpg": [
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "No Maida",
+   "agrees": false
+  },
+  {
+   "claim": "No Palm Oil",
+   "agrees": false
+  }
+ ],
+ "ev02.jpg": [
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "No Added Sugar",
+   "agrees": false
+  },
+  {
+   "claim": "No Preservatives",
+   "agrees": false
+  }
+ ],
+ "ev03.jpg": [
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "Gluten Free",
+   "agrees": true
+  },
+  {
+   "claim": "No Palm Oil",
+   "agrees": true
+  }
+ ],
+ "ev04.jpg": [
+  {
+   "claim": "Net weight",
+   "agrees": true
+  },
+  {
+   "claim": "Vegan",
+   "agrees": false
+  },
+  {
+   "claim": "No Maida",
+   "agrees": true
+  }
+ ]
+}
